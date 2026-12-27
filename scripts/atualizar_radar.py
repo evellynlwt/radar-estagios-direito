@@ -1,0 +1,1973 @@
+#!/usr/bin/env python3
+"""
+Radar de Estágios em Direito (Porto Alegre + Remoto Brasil)
+Coletor automatizado gratuito em Python 3.12 stdlib pura (zero dependências externas).
+
+Critérios estritos:
+  - Porto Alegre/RS: Presencial, Híbrido ou Remoto.
+  - Região metropolitana e demais localidades: EXCLUSIVAMENTE Remoto.
+  - Instituições públicas e privadas sem preferência.
+  - Separação explícita entre fatos verificados e estimativas.
+"""
+
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+OUT_DIR = ROOT_DIR / "docs" / "data"
+INSTITUICOES_PATH = DATA_DIR / "instituicoes.json"
+VAGAS_OUT = OUT_DIR / "vagas.json"
+WIDGET_OUT = OUT_DIR / "widget.json"
+NOTA_OUT = OUT_DIR / "nota-diaria.txt"
+
+SITE_URL = os.environ.get(
+    "RADAR_SITE_URL", "https://evellynlwt.github.io/radar-estagios-direito/"
+)
+
+BRT = dt.timezone(dt.timedelta(hours=-3))
+USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+)
+
+GUPY_CAREER_SUBDOMAINS = [
+    "soutocorrea",
+    "silveiroadvogados",
+    "tozzinifreire",
+    "veirano",
+    "machadomeyer",
+    "mattosfilho",
+    "pinheironeto",
+    "demarest",
+    "bmalaw",
+    "lefosse",
+    "lbca",
+    "qca",
+    "sicredi",
+    "banrisul",
+    "jusbrasil",
+    "villelabrasilbank",
+    "ativagr",
+    "capemisa",
+]
+
+GUPY_SEARCH_QUERIES = [
+    "term=Est%C3%A1gio%20Direito&state=Rio%20Grande%20do%20Sul",
+    "term=Estagi%C3%A1rio%20Direito&state=Rio%20Grande%20do%20Sul",
+    "term=Est%C3%A1gio%20Jur%C3%ADdico&state=Rio%20Grande%20do%20Sul",
+    "term=Est%C3%A1gio%20Direito&workplaceTypes[]=remote",
+    "term=Direito&workplaceTypes[]=remote",
+    "term=Jur%C3%ADdico&workplaceTypes[]=remote",
+    "term=Est%C3%A1gio%20Jur%C3%ADdico&workplaceTypes[]=remote",
+]
+
+REMOTAR_SEARCHES = [
+    ("direito", 3),
+    ("juridico", 2),
+    ("estagio", 2),
+]
+
+TERMOS_DIREITO = [
+    "direito",
+    "juridic",
+    "advocac",
+    "advogad",
+    "contencioso",
+    "consultivo jurid",
+    "tributar",
+    "trabalhist",
+    "civel",
+    "penal",
+    "criminal",
+    "societar",
+    "compliance",
+    "lgpd",
+    "protecao de dados",
+    "propriedade intelectual",
+    "contratos",
+    "defensoria",
+    "promotoria",
+    "juizado",
+    "procuradoria",
+    "tribunal",
+    "legal",
+    "m&a",
+    "familia e sucessoes",
+    "bancario",
+    "recuperacao de credito",
+    "securitario",
+    "consumidor",
+    "digital",
+    "pi & digital",
+    "onboarding",
+]
+
+TERMOS_DIREITO_FORTE = [
+    "direito",
+    "juridic",
+    "advocac",
+    "contencioso",
+    "defensoria",
+    "promotoria",
+    "procuradoria",
+    "residencia juridica",
+    "ciencias juridicas",
+    "tributar",
+    "trabalhist",
+    "civel",
+    "penal",
+    "societar",
+    "compliance",
+    "propriedade intelectual",
+    "recuperacao de credito",
+    "contratos",
+]
+
+TERMOS_OUTRAS_AREAS = [
+    "engenharia",
+    "tecnologia da informacao",
+    "desenvolvedor",
+    "software",
+    "dados",
+    "data ",
+    "bi ",
+    "esteticista",
+    "enfermagem",
+    "farmacia",
+    "medicina",
+    "auxiliar medico",
+    "arquitetura",
+    "musculacao",
+    "educacao fisica",
+    "psicologia",
+    "pedagogia",
+    "contabilidade",
+    "contabil",
+    "comunicacao",
+    "marketing",
+    "jornalismo",
+    "publicidade",
+    "rh ",
+    "recursos humanos",
+    "recrutamento",
+    "setor de obras",
+    "manutencao",
+    "vendas",
+    "comercial",
+    "administracao",
+    "design",
+    "financeiro",
+    "professor",
+    "tutor",
+    "docente",
+    "coordenador curso",
+]
+
+TERMOS_NAO_ESTAGIO = [
+    "advogado",
+    "advogada",
+    "analista",
+    "assistente juridico",
+    "assistente juridica",
+    "auxiliar juridico",
+    "professor",
+    "professora",
+    "docente",
+    "coordenador",
+    "coordenadora",
+    "gerente",
+    "diretor",
+    "diretora",
+    "jovem aprendiz",
+    "aprendiz",
+    "socio ",
+    "trainee",
+    "tutor",
+    "paralegal pleno",
+    "paralegal senior",
+    "secretaria",
+    "especialista",
+]
+
+TERMOS_ESTAGIO = [
+    "estagio",
+    "estagiario",
+    "estagiaria",
+    "estag ",
+    "intern",
+    "internship",
+    "residencia juridica",
+    "residente juridic",
+]
+
+PRESENCIAL_EXIGIDO_PATTERNS = [
+    r"\bpresencial\b",
+    r"\bmodelo\s+h[ií]brido\b",
+    r"\btrabalho\s+h[ií]brido\b",
+    r"\bsistema\s+h[ií]brido\b",
+    r"\b\d+\s*(?:x|vezes|dias)\s*(?:por\s+semana|na\s+semana|/sem)?\s*(?:presencial|no\s+escrit[oó]rio|em\s+escrit[oó]rio)\b",
+    r"\bh[ií]brido\s+(?:em|na|no)\s+(?!porto\s+alegre)",
+    r"\bresidir\s+(?:em|no|na)\s+(?!rio\s+grande\s+do\s+sul|rs\b|porto\s+alegre)",
+    r"\bdisponibilidade\s+para\s+(?:atuar|comparecer|estar|ir)\s+(?:presencialmente|no\s+escrit[oó]rio|em\s+s[aã]o\s+paulo|no\s+rio|em\s+curitiba|em\s+belo\s+horizonte|em\s+bras[ií]lia|em\s+recife|em\s+salvador|em\s+fortaleza)",
+]
+
+
+# ---------------------------------------------------------------------------
+# Utilitários
+# ---------------------------------------------------------------------------
+
+def norm_text(val: str | None) -> str:
+    if not val:
+        return ""
+    s = html.unescape(str(val))
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = re.sub(r"\s+", " ", s).strip().lower()
+    return s
+
+
+def strip_html(raw: str | None) -> str:
+    if not raw:
+        return ""
+    text = re.sub(r"<\s*(br|p|div|li|h[1-6])\b[^>]*>", "\n", raw, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
+def extract_bullets(raw: str | None, max_items: int = 8) -> list[str]:
+    if not raw:
+        return []
+    items = []
+    li_matches = re.findall(r"<li[^>]*>(.*?)</li>", raw, flags=re.I | re.S)
+    if li_matches:
+        for m in li_matches:
+            txt = strip_html(m).replace("\n", " ").strip(" ;•-–—")
+            if 6 <= len(txt) <= 280:
+                items.append(txt)
+    else:
+        plain = strip_html(raw)
+        for ln in plain.splitlines():
+            ln = re.sub(r"^[\s•\-*–—·✔️✅►▪]+", "", ln).strip(" ;")
+            if 8 <= len(ln) <= 260:
+                items.append(ln)
+    seen = set()
+    out = []
+    for it in items:
+        k = norm_text(it)
+        if k not in seen:
+            seen.add(k)
+            out.append(it)
+        if len(out) >= max_items:
+            break
+    return out
+
+
+def http_get(url: str, timeout: int = 18, headers: dict[str, str] | None = None) -> tuple[int | None, str]:
+    req_headers = {"User-Agent": USER_AGENT, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.5"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read()
+            charset = resp.headers.get_content_charset() or "utf-8"
+            return resp.status, raw.decode(charset, errors="replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception:
+        return None, ""
+
+
+def extract_next_data(page_html: str) -> dict[str, Any] | None:
+    m = re.search(
+        r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',
+        page_html,
+        flags=re.S | re.I,
+    )
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return None
+
+
+def decode_gupy_job_id(url: str | None) -> str | None:
+    if not url:
+        return None
+    m = re.search(r"/jobs/(\d+)", url)
+    if m:
+        return m.group(1)
+    m2 = re.search(r"/job/([A-Za-z0-9_\-=]+)", url)
+    if m2:
+        token = m2.group(1)
+        pad = "=" * ((4 - len(token) % 4) % 4)
+        try:
+            decoded = base64.b64decode(token + pad).decode("utf-8", errors="ignore")
+            data = json.loads(decoded)
+            if "jobId" in data:
+                return str(data["jobId"])
+        except Exception:
+            pass
+    return None
+
+
+def canonical_url(url: str | None) -> str:
+    if not url:
+        return ""
+    parsed = urllib.parse.urlsplit(url.strip())
+    drop_keys = {"jobboardsource", "origem", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "ref"}
+    if "=" in parsed.query:
+        qs = [
+            (k, v)
+            for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+            if k.lower() not in drop_keys
+        ]
+        query = urllib.parse.urlencode(qs)
+    else:
+        # Preserva tokens sem chave=valor (ex.: DPE-RS logincandidato.aspx?<token>)
+        query = parsed.query
+    path = re.sub(r"/{2,}", "/", parsed.path).rstrip("/")
+    return urllib.parse.urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), path, query, ""))
+
+
+def iso_date(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    s = str(raw).strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    if m:
+        return m.group(1)
+    m2 = re.match(r"^(\d{2})/(\d{2})/(\d{4})", s)
+    if m2:
+        d, mo, y = m2.groups()
+        return f"{y}-{mo}-{d}"
+    return None
+
+
+def fmt_date_br(iso: str | None) -> str:
+    if not iso:
+        return "Não informado"
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", iso)
+    if not m:
+        return iso
+    y, mo, d = m.groups()
+    return f"{d}/{mo}/{y}"
+
+
+def fmt_brl(val: float | int) -> str:
+    s = f"{float(val):,.2f}"
+    return "R$ " + s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def today_brt() -> dt.date:
+    return dt.datetime.now(BRT).date()
+
+
+def now_brt_iso() -> str:
+    return dt.datetime.now(BRT).isoformat(timespec="seconds")
+
+
+def now_brt_label() -> str:
+    return dt.datetime.now(BRT).strftime("%d/%m/%Y às %H:%M (Brasília)")
+
+
+def make_id(prefix: str, raw_key: str) -> str:
+    clean = re.sub(r"[^a-zA-Z0-9_-]+", "-", raw_key).strip("-").lower()
+    if len(clean) > 64:
+        clean = hashlib.sha1(raw_key.encode("utf-8")).hexdigest()[:16]
+    return f"{prefix}:{clean}"
+
+
+# ---------------------------------------------------------------------------
+# Filtros estritos e regras de negócio
+# ---------------------------------------------------------------------------
+
+def is_porto_alegre(city: str | None, title: str = "", address: str = "") -> bool:
+    c = norm_text(city)
+    if c in {"porto alegre", "porto alegre - rs", "porto alegre/rs", "poa"} or "porto alegre" in c:
+        return True
+    t = norm_text(title)
+    if not c and (re.search(r"\bpoa\b", t) or "porto alegre" in t or "porto alegre" in norm_text(address)):
+        return True
+    return False
+
+
+def passa_criterio_geografico(
+    modalidade: str,
+    cidade: str | None,
+    titulo: str = "",
+    descricao: str = "",
+    requisitos: str = "",
+) -> bool:
+    """
+    Porto Alegre: Presencial, Híbrido ou Remoto.
+    Qualquer outra cidade ou cidade não informada: EXCLUSIVAMENTE Remoto,
+    sem exigência de presencialidade/hibridismo no texto.
+    """
+    mod = norm_text(modalidade)
+    em_poa = is_porto_alegre(cidade, titulo)
+
+    if em_poa:
+        return mod in {"presencial", "hibrido", "remoto"}
+
+    if mod != "remoto":
+        return False
+
+    # Bloqueio de falso-remoto: título/requisitos/descrição exigem presencial ou híbrido fora de POA
+    texto_titulo = norm_text(titulo)
+    if re.search(r"\b(presencial|hibrido)\b", texto_titulo):
+        return False
+
+    texto_verif = norm_text(f"{requisitos}\n{descricao[:1800]}")
+    # Remove menções negativas comuns ("sem necessidade presencial", "não presencial", "100% remoto")
+    texto_verif = re.sub(r"\b(nao\s+presencial|sem\s+(?:necessidade\s+de\s+)?presencial|100%\s+remoto|totalmente\s+remoto|remoto\s+ou\s+presencial|presencial,\s*hibrido\s+ou\s+remoto|desafio\s+em\s+grupo\s*-\s*remoto\s+ou\s+presencial|entrevista\s*(?:online|remota)\s*ou\s*presencial)\b", " ", texto_verif)
+
+    # Se a descrição mencionar explicitamente que o modelo/regime de trabalho é híbrido ou presencial fora de POA
+    for pat in PRESENCIAL_EXIGIDO_PATTERNS:
+        if re.search(pat, texto_verif):
+            return False
+
+    # Se a vaga lista uma cidade/UF específica fora de POA/RS no título, só aceita se reforçar remoto
+    cidade_ou_uf_fora = re.search(
+        r"\b(?:sao paulo|barueri|campinas|curitiba|belo horizonte|rio de janeiro|recife|salvador|fortaleza|joao pessoa|brasilia|florianopolis|uberlandia|belem|vitoria|goiania|manaus)\b"
+        r"|(?:[-/|]\s*(?:sp|rj|mg|pr|sc|df|ba|pe|ce|pb|go|es|pa|am|mt|ms|rn|al|se|ma|pi|to|ro|ac|rr|ap)\b)",
+        texto_titulo,
+    )
+    if cidade_ou_uf_fora:
+        if "remoto" not in texto_titulo and "home office" not in texto_titulo:
+            return False
+
+    # Bloqueia vaga rotulada como remota no agregador mas cujo corpo diz "time ... em São Paulo" sem confirmar home office/remoto
+    m_corpo_cidade = re.search(
+        r"\b(?:time|equipe|atuar|vaga|escritorio|unidade)\b[^.\n]{0,40}\bem\s+(?:sao paulo|barueri|campinas|curitiba|belo horizonte|rio de janeiro|recife|salvador|fortaleza|brasilia|florianopolis)\b",
+        texto_verif,
+    )
+    if m_corpo_cidade and not re.search(r"\b(remoto|home office|trabalho a distancia|teletrabalho|anywhere office)\b", norm_text(f"{titulo}\n{descricao[:1800]}")):
+        return False
+
+    return True
+
+
+def eh_estagio_direito(
+    titulo: str,
+    job_type: str | None = None,
+    descricao: str = "",
+    sector: str = "",
+) -> bool:
+    t = norm_text(titulo)
+    jt = norm_text(job_type)
+    sec = norm_text(sector)
+    d = norm_text(descricao[:1200])
+
+    # Rejeições imediatas por título não-estágio
+    if jt and jt not in {"vacancy_type_internship", "estagio", "intern", "residencia"}:
+        if not any(w in t for w in ["estag", "intern", "residencia juridica"]):
+            return False
+
+    if any(w in t for w in TERMOS_NAO_ESTAGIO):
+        # Evita rejeitar "Estágio para apoio ao Advogado" etc.
+        if not any(w in t for w in ["estag", "residencia juridica"]):
+            return False
+
+    e_estagio = (
+        jt in {"vacancy_type_internship", "estagio", "intern", "residencia"}
+        or any(w in t for w in TERMOS_ESTAGIO)
+    )
+    if not e_estagio:
+        return False
+
+    # Checa se é Direito/Jurídico
+    titulo_ou_setor = f"{t} {sec}".strip()
+    tem_direito_forte = any(w in titulo_ou_setor for w in TERMOS_DIREITO_FORTE)
+    tem_outra_area = any(w in titulo_ou_setor for w in TERMOS_OUTRAS_AREAS)
+
+    if tem_outra_area and not tem_direito_forte:
+        return False
+
+    if tem_direito_forte:
+        return True
+
+    # Casos como "Estágio - Onboarding" ou "Estágio em Legal Strategy" ou "Estágio em Contratos"
+    if any(w in titulo_ou_setor for w in ["legal", "lgpd", "bancario", "onboarding", "digital"]):
+        if any(w in d for w in ["direito", "juridic", "oab", "legislacao", "processo judicial", "pecas processuais"]):
+            return True
+
+    return False
+
+
+def extrair_valor_mensal_texto(texto: str) -> float | None:
+    """Extrai o maior valor monetário plausível de bolsa-auxílio (R$ 600 a R$ 6.000)."""
+    if not texto:
+        return None
+    clean = norm_text(texto)
+    # Procura contexto próximo a bolsa/auxílio/remuneração
+    matches = re.findall(
+        r"(?:bolsa(?:-|\s+)?aux[ií]lio|bolsa(?:\s+est[aá]gio)?|remunera[cç][aã]o|valor)[^.\n]{0,45}?r\$\s*(\d{1,2}\.?\d{3}(?:,\d{2})?|\d{3,4}(?:,\d{2})?)",
+        clean,
+    )
+    vals = []
+    for m in matches:
+        try:
+            v = float(m.replace(".", "").replace(",", "."))
+            if 500 <= v <= 6500:
+                vals.append(v)
+        except ValueError:
+            pass
+    return vals[0] if vals else None
+
+
+def extrair_carga_horaria(texto: str) -> str | None:
+    if not texto:
+        return None
+    t = norm_text(texto)
+    m = re.search(r"(\d{2})\s*h(?:oras)?\s*(?:/|por\s+)?sem(?:ana|anais)?", t)
+    if m:
+        h = int(m.group(1))
+        if 15 <= h <= 36:
+            return f"{h}h semanais ({h // 5}h/dia)" if h % 5 == 0 else f"{h}h semanais"
+    m2 = re.search(r"\b([456])\s*h(?:oras)?\s*(?:por\s+dia|diarias|/dia)\b", t)
+    if m2:
+        h = int(m2.group(1))
+        return f"{h * 5}h semanais ({h}h/dia)"
+    m3 = re.search(r"(\d{1,2}[:h]\d{0,2}\s*(?:as|a|-|ate)\s*\d{1,2}[:h]\d{0,2})", t)
+    if m3 and len(m3.group(1)) <= 22:
+        return m3.group(1).upper()
+    return None
+
+
+def extrair_semestre(texto: str) -> str | None:
+    if not texto:
+        return None
+    t = norm_text(texto)
+    m = re.search(r"(?:entre\s+(?:o\s+)?)?(\d{1,2})[º°o]?\s*(?:ao|a|e|ate|[-–])\s*(?:o\s+)?(\d{1,2})[º°o]?\s*(?:semestre|periodo|fase)", t)
+    if m:
+        return f"Direito do {m.group(1)}º ao {m.group(2)}º semestre"
+    m2 = re.search(r"a\s+partir\s+do\s+(\d{1,2})[º°o]?\s*(?:semestre|periodo|fase)", t)
+    if m2:
+        return f"Direito a partir do {m2.group(1)}º semestre"
+    m3 = re.search(r"cursando\s+direito[^.;\n]{0,40}(\d{1,2}[º°o]?\s*(?:semestre|periodo))", t)
+    if m3:
+        return f"Direito ({m3.group(1)})"
+    return None
+
+
+def extrair_beneficios_texto(texto: str) -> list[str]:
+    if not texto:
+        return []
+    t = norm_text(texto)
+    mapa = [
+        ("VR/VA flexível (Caju)", r"\bcaju\b"),
+        ("Vale-refeição (VR)", r"\b(vale[- ]?refeicao|\bvr\b)\b"),
+        ("Vale-alimentação (VA)", r"\b(vale[- ]?alimentacao|\bva\b|auxilio[- ]?alimentacao)\b"),
+        ("Auxílio-transporte / VT", r"\b(vale[- ]?transporte|auxilio[- ]?transporte|\bvt\b)\b"),
+        ("Auxílio home office", r"\bauxilio[- ]?(home office|remoto|internet|escritorio)\b"),
+        ("Ajuda de custo", r"\bajuda de custo\b"),
+        ("Seguro de vida", r"\bseguro de vida\b"),
+        ("Plano de saúde", r"\b(plano de saude|assistencia medica|unimed|bradesco saude)\b"),
+        ("Plano odontológico", r"\b(plano odontologico|assistencia odontologica|odontoprev)\b"),
+        ("Gympass / Wellhub", r"\b(gympass|wellhub|totalpass)\b"),
+        ("Day off de aniversário", r"\bday[- ]?off\b"),
+        ("Apoio psicológico / bem-estar", r"\b(moodar|zenklub|souto cuida|saude emocional|saude mental|psicolog)\b"),
+        ("Recesso remunerado", r"\brecesso remunerado\b"),
+        ("Treinamentos / academia interna", r"\b(universidade|treinamentos?|programa de acolhimento)\b"),
+        ("Competições de arbitragem", r"\barbitragem\b"),
+        ("Avaliação de desempenho / feedback", r"\b(avaliacao de desempenho|feedback)\b"),
+        ("Possibilidade de efetivação", r"\b(efetivacao|possibilidade de contratacao)\b"),
+        ("Equipamentos fornecidos", r"\b(notebook|equipamento)\b"),
+    ]
+    encontrados = []
+    for label, pat in mapa:
+        if re.search(pat, t):
+            encontrados.append(label)
+    return encontrados
+
+
+def inferir_area_e_rotina(titulo: str, descricao: str = "", natureza: str = "Privada") -> tuple[str, list[str]]:
+    ctx = norm_text(f"{titulo} {descricao[:800]}")
+    if "defensoria" in ctx:
+        return "Defensoria Pública (Cível / Criminal / Júri)", [
+            "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
+            "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
+            "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
+            "Pesquisar jurisprudência atualizada do TJRS, STJ e STF para fundamentar teses.",
+        ]
+    if "ministerio publico" in ctx or "promotoria" in ctx or "mprs" in ctx:
+        return "Ministério Público (Tutela Coletiva / Cível / Penal)", [
+            "Analisar inquéritos civis, procedimentos administrativos e autos judiciais no eproc.",
+            "Elaborar minutas de pareceres, promoções de arquivamento e requisições.",
+            "Pesquisar legislação e julgados para embasar atuação do Promotor de Justiça.",
+            "Apoiar preparação de audiências e acompanhamento de prazos processuais.",
+        ]
+    if "trabalhist" in ctx:
+        return "Direito do Trabalho", [
+            "Elaborar minutas de defesas, manifestações simples e recursos trabalhistas (PJe).",
+            "Pesquisar jurisprudência do TRT4 e TST sobre temas recorrentes (jornada, vínculo, danos).",
+            "Organizar documentos e roteiro de audiências para os advogados da equipe.",
+            "Atualizar sistemas jurídicos e relatórios gerenciais de risco e contingência.",
+        ]
+    if "tributar" in ctx:
+        return "Direito Tributário", [
+            "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+            "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+            "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+            "Participar de reuniões internas para discutir estratégias fiscais de clientes.",
+        ]
+    if "propriedade intelectual" in ctx or "pi & digital" in ctx or "lgpd" in ctx or "digital" in ctx:
+        return "PI, Direito Digital & LGPD", [
+            "Revisar termos de uso, políticas de privacidade e cláusulas de proteção de dados (LGPD).",
+            "Pesquisar jurisprudência sobre marcas, direitos autorais, IA e responsabilidade em plataformas.",
+            "Apoiar respostas a notificações extrajudiciais e consultivo de contratos de tecnologia.",
+            "Monitorar regulações da ANPD e tendências de direito digital.",
+        ]
+    if "civel" in ctx or "consumidor" in ctx or "contencioso" in ctx:
+        return "Contencioso Cível / Consumidor", [
+            "Acompanhar publicações, andamentos e prazos em portais eletrônicos (eproc/PJe).",
+            "Elaborar minutas de petições intermediárias, contestações e recursos cíveis.",
+            "Conferir documentos, guias de custas e alimentar o sistema interno do escritório/cliente.",
+            "Pesquisar jurisprudência sobre responsabilidade civil, contratos e direito do consumidor.",
+        ]
+    if "m&a" in ctx or "societar" in ctx or "empresarial" in ctx:
+        return "Empresarial / Societário & M&A", [
+            "Apoiar auditoria jurídica (due diligence) revisando contratos e atos societários.",
+            "Elaborar minutas de atas, alterações contratuais e checklists de fechamento de operações.",
+            "Pesquisar temas societários e regulatórios (Lei das S.A., CVM, Código Civil).",
+            "Comunicar-se com advogados e eventualmente clientes em operações estratégicas.",
+        ]
+    if "bancari" in ctx or "recuperacao de credito" in ctx or "securitar" in ctx or "onboarding" in ctx:
+        return "Bancário / Contratos & Seguros", [
+            "Analisar contratos bancários, garantias, apólices e documentação de clientes.",
+            "Acompanhar processos de execução, cobrança e defesas em demandas bancárias/securitárias.",
+            "Conferir conformidade regulatória e validar cadastros jurídicos (onboarding/KYC).",
+            "Alimentar relatórios de carteira e acompanhar prazos processuais.",
+        ]
+    if "compliance" in ctx or "riscos" in ctx:
+        return "Compliance & Governança", [
+            "Apoiar revisões de políticas internas, códigos de conduta e matrizes de risco.",
+            "Realizar pesquisas regulatórias e due diligence de terceiros/fornecedores.",
+            "Auxiliar na preparação de materiais de treinamento e controles de integridade.",
+            "Monitorar canais de dúvidas e documentar evidências de conformidade.",
+        ]
+    if natureza == "Pública":
+        return "Prática Forense (Setor Público)", [
+            "Analisar processos eletrônicos e preparar minutas sob supervisão técnica.",
+            "Realizar pesquisas de doutrina e jurisprudência atualizadas.",
+            "Apoiar audiências, atendimentos e controle de prazos da unidade.",
+            "Auxiliar em rotinas administrativas vinculadas aos feitos jurídicos.",
+        ]
+    return "Direito / Jurídico Geral", [
+        "Pesquisar legislação, doutrina e jurisprudência aplicada aos casos da equipe.",
+        "Redigir minutas de petições, notificações, contratos ou pareceres sob supervisão.",
+        "Controlar prazos, organizar dossiês digitais e alimentar sistemas jurídicos.",
+        "Acompanhar audiências e reuniões de alinhamento com os advogados orientadores.",
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Matching com Base Curada & Scoring 0-10
+# ---------------------------------------------------------------------------
+
+def carregar_instituicoes() -> list[dict[str, Any]]:
+    if not INSTITUICOES_PATH.exists():
+        return []
+    with open(INSTITUICOES_PATH, encoding="utf-8") as f:
+        return json.load(f).get("instituicoes", [])
+
+
+def encontrar_instituicao(nome: str, instituicoes: list[dict[str, Any]]) -> dict[str, Any] | None:
+    alvo = norm_text(nome)
+    if not alvo:
+        return None
+    for inst in instituicoes:
+        for alias in inst.get("aliases", []):
+            al = norm_text(alias)
+            if al and (al in alvo or alvo in al):
+                return inst
+    return None
+
+
+def calcular_score(
+    vaga: dict[str, Any],
+    inst: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """
+    Classificação transparente de 0 a 10:
+      - Aprendizado (40%)
+      - Crescimento (30%)
+      - Efetivação (30%)
+    """
+    natureza = vaga["instituicao"]["natureza"]
+    titulo_n = norm_text(vaga["titulo"])
+    desc_n = norm_text(" ".join(vaga.get("pratica", {}).get("atribuicoes_vaga", [])) + " " + vaga.get("descricao_resumo", ""))
+    benef_n = norm_text(" ".join(vaga.get("beneficios", {}).get("itens", [])))
+
+    if inst and inst.get("score_base"):
+        ap = float(inst["score_base"]["aprendizado"])
+        cr = float(inst["score_base"]["crescimento"])
+        ef = float(inst["score_base"]["efetivacao"])
+    elif natureza == "Pública":
+        ap, cr, ef = 8.7, 6.8, 2.0
+    else:
+        ap, cr, ef = 7.0, 6.8, 6.8
+
+    justificativas = []
+
+    # Ajustes de Aprendizado
+    if any(w in desc_n for w in ["alta complexidade", "multinaciona", "acoes civis publicas", "pareceres", "memorandos", "pesquisa de doutrina", "audiencia", "juri", "reforma tributaria", "due diligence"]):
+        ap += 0.4
+        justificativas.append("Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres).")
+    if "volume" in titulo_n or "controladoria" in titulo_n or "massificad" in desc_n:
+        ap -= 0.7
+        cr -= 0.4
+        justificativas.append("Foco em contencioso de volume/controladoria tende a ser mais repetitivo.")
+    if vaga.get("nivel") == "Pós-Graduação / Residência":
+        ap += 0.3
+        justificativas.append("Nível de Pós/Residência jurídica costuma entregar autonomia e casos mais densos.")
+
+    # Ajustes de Crescimento
+    if any(w in benef_n for w in ["universidade", "treinamento", "feedback", "avaliacao de desempenho", "arbitragem"]):
+        cr += 0.5
+        justificativas.append("Oferece trilha formal de treinamento, feedbacks ou desenvolvimento.")
+    if vaga.get("remuneracao", {}).get("valor_num"):
+        val = vaga["remuneracao"]["valor_num"]
+        if val >= 1900:
+            cr += 0.3
+            justificativas.append(f"Bolsa divulgada acima da média regional ({fmt_brl(val)}).")
+        elif val < 1200:
+            cr -= 0.3
+    if vaga.get("modalidade") == "Remoto":
+        cr += 0.2
+        justificativas.append("Modelo 100% remoto amplia acesso a bancas e empresas de outros polos.")
+
+    # Ajustes de Efetivação
+    if natureza == "Pública":
+        ef = min(ef, 2.5)
+        justificativas.append("Órgão público: efetivação direta não se aplica (ingresso via concurso); alto peso curricular.")
+    else:
+        if any(w in benef_n for w in ["efetivacao", "possibilidade de contratacao"]) or vaga.get("possibilidade_efetivacao") is True:
+            ef += 0.7
+            justificativas.append("Vaga sinaliza explicitamente possibilidade de efetivação.")
+        elif vaga.get("possibilidade_efetivacao") is False and "nao" in norm_text(vaga.get("observacao_efetivacao", "")):
+            ef -= 0.6
+
+    # Penalidade leve para banco de talentos (sem contratação imediata garantida)
+    if vaga.get("banco_talentos"):
+        cr -= 0.5
+        ef -= 0.5
+        justificativas.append("Banco de talentos sem vaga imediata ou prazo fixo divulgado.")
+
+    ap = round(max(1.0, min(10.0, ap)), 1)
+    cr = round(max(1.0, min(10.0, cr)), 1)
+    ef = round(max(1.0, min(10.0, ef)), 1)
+    geral = round(0.40 * ap + 0.30 * cr + 0.30 * ef, 1)
+
+    if not justificativas:
+        justificativas.append("Pontuação estimada com base no perfil da instituição, área de atuação e informações publicadas.")
+
+    return {
+        "nota_geral": geral,
+        "aprendizado": ap,
+        "crescimento": cr,
+        "efetivacao": ef,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": " ".join(justificativas),
+    }
+
+
+def enriquecer_vaga(vaga: dict[str, Any], instituicoes: list[dict[str, Any]]) -> dict[str, Any]:
+    inst_nome_bruto = vaga["instituicao"]["nome"]
+    inst = encontrar_instituicao(inst_nome_bruto, instituicoes)
+    if inst:
+        vaga["instituicao"]["nome"] = inst["nome_exibicao"]
+        vaga["instituicao"]["natureza"] = inst["natureza"]
+        vaga["instituicao"]["segmento"] = inst["segmento"]
+        vaga["instituicao"]["porte"] = inst.get("porte", "Não informado")
+        vaga["reputacao"] = json.loads(json.dumps(inst["reputacao"]))
+    else:
+        natureza = vaga["instituicao"].get("natureza") or "Privada"
+        q = urllib.parse.quote(inst_nome_bruto)
+        vaga["instituicao"]["natureza"] = natureza
+        vaga["instituicao"]["segmento"] = vaga["instituicao"].get("segmento") or ("Órgão público" if natureza == "Pública" else "Empresa / Escritório privado")
+        vaga["instituicao"]["porte"] = "Não informado"
+        vaga["reputacao"] = {
+            "glassdoor_disponivel": False,
+            "glassdoor_nota": None,
+            "glassdoor_resumo": "Avaliações do Glassdoor não estão abertas para coleta automática; clique no link abaixo para consultar relatos de funcionários e estagiários.",
+            "glassdoor_url": f"https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword={q}",
+            "destaques_verificados": [],
+            "relatos_funcionarios": [],
+            "fontes": [],
+        }
+
+    # Remuneração: fato vs estimativa
+    rem = vaga.get("remuneracao", {})
+    if not rem.get("texto"):
+        if inst and inst.get("bolsa_oficial_graduacao") and vaga.get("nivel") == "Graduação":
+            vaga["remuneracao"] = {
+                "texto": inst["bolsa_oficial_graduacao"],
+                "valor_num": extrair_valor_mensal_texto(inst["bolsa_oficial_graduacao"]),
+                "tipo": "fato",
+                "observacao": "Valor de referência oficial da tabela institucional vigente.",
+            }
+        elif inst and inst.get("bolsa_estimativa_faixa"):
+            is_oficial = "oficial" in inst["bolsa_estimativa_faixa"].lower()
+            vaga["remuneracao"] = {
+                "texto": inst["bolsa_estimativa_faixa"],
+                "valor_num": None,
+                "tipo": "fato" if is_oficial else "estimativa",
+                "observacao": "Valor exato não consta no texto da vaga." if not is_oficial else "Referência oficial do órgão.",
+            }
+        else:
+            faixa = "R$ 1.200 a R$ 2.000/mês" if vaga["modalidade"] == "Remoto" else "R$ 1.200 a R$ 1.900/mês"
+            vaga["remuneracao"] = {
+                "texto": f"Não informada — estimativa de mercado: {faixa}",
+                "valor_num": None,
+                "tipo": "estimativa",
+                "observacao": "Vaga não divulga o valor da bolsa; estimativa baseada na média de estágio em Direito no RS/BR.",
+            }
+
+    # Benefícios
+    itens_benef = list(vaga.get("beneficios", {}).get("itens") or [])
+    benef_tipo = vaga.get("beneficios", {}).get("tipo") or ("fato" if itens_benef else "estimativa")
+    if not itens_benef and inst and inst.get("beneficios_padrao"):
+        itens_benef = list(inst["beneficios_padrao"])
+        benef_tipo = "estimativa"
+    vaga["beneficios"] = {
+        "itens": itens_benef,
+        "tipo": benef_tipo,
+        "observacao": (
+            "Benefícios citados na publicação oficial."
+            if benef_tipo == "fato" and itens_benef
+            else ("Não detalhados na vaga — confirme na entrevista (pela Lei do Estágio, auxílio-transporte e recesso remunerado são obrigatórios)." if not itens_benef else "Benefícios padrão registrados na instituição.")
+        ),
+    }
+
+    # Horário
+    if not vaga.get("horario", {}).get("texto"):
+        vaga["horario"] = {
+            "texto": "Não informado — estimativa padrão Lei 11.788/08: 20h a 30h semanais (4h ou 6h/dia)",
+            "tipo": "estimativa",
+        }
+
+    # Área & Rotina prática
+    area, exemplos = inferir_area_e_rotina(
+        vaga["titulo"],
+        vaga.get("descricao_resumo", "") + " " + " ".join(vaga.get("pratica", {}).get("atribuicoes_vaga", [])),
+        vaga["instituicao"]["natureza"],
+    )
+    vaga["area"] = vaga.get("area") or area
+    vaga.setdefault("pratica", {})
+    vaga["pratica"]["atribuicoes_tipo"] = "fato" if vaga["pratica"].get("atribuicoes_vaga") else "nao_informado"
+    vaga["pratica"]["exemplos_rotina"] = exemplos
+    vaga["pratica"]["exemplos_tipo"] = "estimativa"
+
+    # Score 0-10
+    vaga["score"] = calcular_score(vaga, inst)
+    return vaga
+
+
+# ---------------------------------------------------------------------------
+# Coleta por fonte
+# ---------------------------------------------------------------------------
+
+def _gupy_fetch_job_detail(subdomain: str, job_id: str) -> dict[str, Any]:
+    if not subdomain or not job_id:
+        return {}
+    url = f"https://{subdomain}.gupy.io/jobs/{job_id}"
+    st, body = http_get(url, timeout=14)
+    if st != 200 or not body:
+        return {}
+    nd = extract_next_data(body)
+    if not nd:
+        return {}
+    return nd.get("props", {}).get("pageProps", {}).get("job") or {}
+
+
+def _gupy_subdomain_from_url(url: str | None) -> str | None:
+    if not url:
+        return None
+    m = re.match(r"https?://([a-zA-Z0-9-]+)\.gupy\.io", url)
+    if m and m.group(1).lower() != "portal":
+        return m.group(1).lower()
+    return None
+
+
+def _gupy_workplace_to_modalidade(wp: str | None, is_remote: bool | None = None) -> str:
+    w = norm_text(wp)
+    if w == "remote" or is_remote is True:
+        return "Remoto"
+    if w == "hybrid":
+        return "Híbrido"
+    if w in {"on-site", "onsite"}:
+        return "Presencial"
+    return "Não informado"
+
+
+def coletar_gupy(hoje: dt.date) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    raw_by_id: dict[str, dict[str, Any]] = {}
+    erros = 0
+
+    # 1. Buscas globais no portal Gupy
+    for qs in GUPY_SEARCH_QUERIES:
+        url = f"https://portal.gupy.io/job-search/{qs}"
+        st, body = http_get(url, timeout=15)
+        if st != 200 or not body:
+            erros += 1
+            continue
+        nd = extract_next_data(body)
+        if not nd:
+            erros += 1
+            continue
+        items = nd.get("props", {}).get("pageProps", {}).get("initialJobList", {}).get("data", []) or []
+        for it in items:
+            jid = str(it.get("id") or decode_gupy_job_id(it.get("jobUrl")) or "")
+            if jid and jid not in raw_by_id:
+                raw_by_id[jid] = {
+                    "id": jid,
+                    "name": it.get("name", ""),
+                    "careerPageName": it.get("careerPageName", ""),
+                    "type": it.get("type", ""),
+                    "workplaceType": it.get("workplaceType", ""),
+                    "isRemoteWork": it.get("isRemoteWork"),
+                    "city": it.get("city") or "",
+                    "state": it.get("state") or "",
+                    "publishedDate": it.get("publishedDate"),
+                    "applicationDeadline": it.get("applicationDeadline"),
+                    "jobUrl": it.get("jobUrl") or "",
+                    "subdomain": _gupy_subdomain_from_url(it.get("jobUrl")),
+                }
+        time.sleep(0.15)
+
+    # 2. Páginas de carreira monitoradas (grandes bancas POA & empresas remotas)
+    for sub in GUPY_CAREER_SUBDOMAINS:
+        url = f"https://{sub}.gupy.io/"
+        st, body = http_get(url, timeout=12)
+        if st != 200 or not body:
+            continue
+        nd = extract_next_data(body)
+        if not nd:
+            continue
+        pp = nd.get("props", {}).get("pageProps", {})
+        company_name = (pp.get("careerPage") or {}).get("name") or sub
+        jobs = pp.get("jobs") or []
+        for it in jobs:
+            jid = str(it.get("id") or "")
+            if not jid:
+                continue
+            jurl = f"https://{sub}.gupy.io/jobs/{jid}"
+            if jid not in raw_by_id:
+                raw_by_id[jid] = {
+                    "id": jid,
+                    "name": it.get("name", ""),
+                    "careerPageName": company_name,
+                    "type": it.get("type", ""),
+                    "workplaceType": it.get("workplaceType", ""),
+                    "isRemoteWork": it.get("isRemoteWork"),
+                    "city": it.get("city") or "",
+                    "state": it.get("state") or "",
+                    "publishedDate": it.get("publishedDate"),
+                    "applicationDeadline": it.get("applicationDeadline"),
+                    "jobUrl": jurl,
+                    "subdomain": sub,
+                }
+        time.sleep(0.1)
+
+    vagas: list[dict[str, Any]] = []
+    for jid, item in raw_by_id.items():
+        titulo = (item.get("name") or "").strip()
+        if not eh_estagio_direito(titulo, item.get("type")):
+            continue
+
+        prazo_iso = iso_date(item.get("applicationDeadline"))
+        if prazo_iso:
+            try:
+                p_dt = dt.date.fromisoformat(prazo_iso)
+                if p_dt < hoje:
+                    continue
+                if p_dt.year >= 2030:
+                    prazo_iso = None
+            except ValueError:
+                prazo_iso = None
+
+        modalidade = _gupy_workplace_to_modalidade(item.get("workplaceType"), item.get("isRemoteWork"))
+        cidade = (item.get("city") or "").strip()
+        estado = (item.get("state") or "").strip()
+
+        # Pré-filtro geográfico antes de buscar detalhe (economiza requisições)
+        if not passa_criterio_geografico(modalidade, cidade, titulo):
+            continue
+
+        sub = item.get("subdomain") or _gupy_subdomain_from_url(item.get("jobUrl"))
+        detail = _gupy_fetch_job_detail(sub, jid) if sub else {}
+        time.sleep(0.12)
+
+        desc_raw = (detail.get("description") or "") + "\n" + (detail.get("relevantExperiences") or "")
+        resp_raw = detail.get("responsibilities") or ""
+        prereq_raw = detail.get("prerequisites") or ""
+        full_text = strip_html(f"{desc_raw}\n{resp_raw}\n{prereq_raw}")
+
+        # Atualiza cidade/modalidade se vier mais preciso do detalhe
+        if not cidade and detail.get("addressCity"):
+            cidade = detail["addressCity"]
+        if not estado and detail.get("addressState"):
+            estado = detail["addressState"]
+        if detail.get("workplaceType"):
+            modalidade = _gupy_workplace_to_modalidade(detail["workplaceType"])
+
+        # Pós-filtro geográfico rigoroso com descrição completa
+        if not passa_criterio_geografico(modalidade, cidade, titulo, full_text, strip_html(prereq_raw)):
+            continue
+
+        if not prazo_iso and detail.get("expiresAt"):
+            cand_prazo = iso_date(detail.get("expiresAt"))
+            if cand_prazo:
+                try:
+                    c_dt = dt.date.fromisoformat(cand_prazo)
+                    if c_dt < hoje:
+                        continue
+                    if c_dt.year < 2030:
+                        prazo_iso = cand_prazo
+                except ValueError:
+                    pass
+
+        link_direto = f"https://{sub}.gupy.io/jobs/{jid}" if sub else item.get("jobUrl")
+        valor_num = extrair_valor_mensal_texto(full_text)
+        carga = extrair_carga_horaria(full_text)
+        semestre = extrair_semestre(strip_html(prereq_raw) + " " + full_text)
+        beneficios = extrair_beneficios_texto(full_text)
+        atribuicoes = extract_bullets(resp_raw, max_items=6)
+        requisitos_lista = extract_bullets(prereq_raw, max_items=6)
+        if not requisitos_lista and semestre:
+            requisitos_lista = [semestre]
+
+        is_bt = "banco de talentos" in norm_text(titulo)
+        local_label = "100% Remoto (Brasil)" if (modalidade == "Remoto" and not is_porto_alegre(cidade, titulo)) else (f"{cidade}{' - RS' if 'rio grande do sul' in norm_text(estado) else (f' - {estado}' if estado else '')}".strip(" -") or "Porto Alegre - RS")
+        if is_porto_alegre(cidade, titulo):
+            local_label = "Porto Alegre - RS"
+
+        pub_iso = iso_date(item.get("publishedDate") or detail.get("publishedAt"))
+
+        vagas.append(
+            {
+                "id": make_id("gupy", jid),
+                "chave_plataforma": f"gupy:{jid}",
+                "titulo": titulo,
+                "instituicao": {
+                    "nome": (item.get("careerPageName") or sub or "Instituição").strip(),
+                    "natureza": "Privada",
+                },
+                "localizacao": local_label,
+                "cidade": "Porto Alegre" if is_porto_alegre(cidade, titulo) else (cidade or "Brasil (Remoto)"),
+                "modalidade": modalidade,
+                "escopo_geo": "Porto Alegre" if is_porto_alegre(cidade, titulo) else "Remoto (BR/RMPOA)",
+                "nivel": "Pós-Graduação / Residência" if ("pos-graduacao" in norm_text(titulo) or "residencia" in norm_text(titulo)) else "Graduação",
+                "banco_talentos": is_bt,
+                "remuneracao": {
+                    "texto": f"{fmt_brl(valor_num)}/mês" if valor_num else None,
+                    "valor_num": valor_num,
+                    "tipo": "fato" if valor_num else "estimativa",
+                },
+                "beneficios": {
+                    "itens": beneficios,
+                    "tipo": "fato" if beneficios else "estimativa",
+                },
+                "horario": {
+                    "texto": carga,
+                    "tipo": "fato" if carga else "estimativa",
+                },
+                "requisitos": {
+                    "resumo": semestre or (requisitos_lista[0] if requisitos_lista else "Cursando graduação em Direito"),
+                    "lista": requisitos_lista,
+                    "tipo": "fato" if requisitos_lista else "estimativa",
+                },
+                "pratica": {
+                    "atribuicoes_vaga": atribuicoes,
+                },
+                "descricao_resumo": strip_html(desc_raw)[:550],
+                "prazo_iso": prazo_iso,
+                "prazo_label": fmt_date_br(prazo_iso) if prazo_iso else ("Fluxo contínuo (Banco de Talentos)" if is_bt else "Não informado (enquanto aberta)"),
+                "publicada_iso": pub_iso,
+                "link_candidatura": link_direto,
+                "fontes": [
+                    {
+                        "nome": "Gupy (Página oficial da vaga)",
+                        "url": link_direto,
+                    }
+                ],
+                "possibilidade_efetivacao": True if "efetivac" in norm_text(full_text) else None,
+            }
+        )
+
+    status = {
+        "nome": "Gupy (Busca Global + 18 páginas de carreira)",
+        "url": "https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito",
+        "status": "ok" if raw_by_id else "degradado",
+        "encontradas_brutas": len(raw_by_id),
+        "aprovadas": len(vagas),
+        "observacao": f"{len(vagas)} vagas válidas de {len(raw_by_id)} coletadas ({erros} falhas parciais)." if raw_by_id else "Não foi possível obter resultados da Gupy nesta execução.",
+    }
+    return vagas, status
+
+
+def coletar_remotar(hoje: dt.date) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    raw_by_id: dict[str, dict[str, Any]] = {}
+    erros = 0
+
+    for term, max_pages in REMOTAR_SEARCHES:
+        for page in range(1, max_pages + 1):
+            url = f"https://api.remotar.com.br/jobs?search={urllib.parse.quote(term)}&page={page}"
+            st, body = http_get(url, timeout=15, headers={"Accept": "application/json"})
+            if st != 200 or not body:
+                erros += 1
+                break
+            try:
+                data = json.loads(body)
+            except json.JSONDecodeError:
+                erros += 1
+                break
+            items = data.get("data") or []
+            for it in items:
+                rid = str(it.get("id") or "")
+                if rid and rid not in raw_by_id:
+                    raw_by_id[rid] = it
+            last_page = (data.get("meta") or {}).get("last_page") or 1
+            if page >= last_page or not items:
+                break
+            time.sleep(0.12)
+
+    vagas: list[dict[str, Any]] = []
+    for rid, it in raw_by_id.items():
+        if it.get("expired") or it.get("active") is False:
+            continue
+        titulo = (it.get("title") or "").strip()
+        desc = strip_html(it.get("description") or "")
+        req_text = strip_html(json.dumps(it.get("jobRequirements") or "", ensure_ascii=False))
+        if not eh_estagio_direito(titulo, it.get("type"), desc):
+            continue
+
+        prazo_iso = iso_date(it.get("expiresAt"))
+        if prazo_iso:
+            try:
+                if dt.date.fromisoformat(prazo_iso) < hoje:
+                    continue
+            except ValueError:
+                prazo_iso = None
+
+        if not passa_criterio_geografico("Remoto", "", titulo, desc, req_text):
+            continue
+
+        ext_link = (it.get("externalLink") or "").strip()
+        gupy_id = decode_gupy_job_id(ext_link) if "gupy.io" in ext_link else None
+        link_final = ext_link or f"https://remotar.com.br/job/{rid}"
+
+        empresa = (
+            it.get("companyDisplayName")
+            or (it.get("company") or {}).get("name")
+            or "Empresa (Remotar)"
+        ).strip()
+
+        # Extrair salário do campo estruturado ou texto
+        sal_obj = it.get("jobSalary")
+        sal_texto = None
+        sal_num = None
+        if isinstance(sal_obj, dict) and (sal_obj.get("value") or sal_obj.get("min")):
+            v = sal_obj.get("value") or sal_obj.get("min")
+            try:
+                sal_num = float(v)
+                if 500 <= sal_num <= 6500:
+                    sal_texto = f"{fmt_brl(sal_num)}/mês"
+            except (TypeError, ValueError):
+                pass
+        elif isinstance(sal_obj, str) and "r$" in sal_obj.lower():
+            sal_num = extrair_valor_mensal_texto(sal_obj)
+            sal_texto = sal_obj.strip() if sal_obj.strip() else (f"{fmt_brl(sal_num)}/mês" if sal_num else None)
+
+        if not sal_num:
+            sal_num = extrair_valor_mensal_texto(desc)
+            if sal_num:
+                sal_texto = f"{fmt_brl(sal_num)}/mês"
+
+        # Benefícios estruturados + texto
+        benefs = []
+        raw_benef = it.get("jobBenefits") or []
+        if isinstance(raw_benef, list):
+            for b in raw_benef:
+                if isinstance(b, dict) and b.get("name"):
+                    benefs.append(str(b["name"]).strip())
+                elif isinstance(b, str) and b.strip():
+                    benefs.append(b.strip())
+        for b2 in extrair_beneficios_texto(desc):
+            if b2 not in benefs:
+                benefs.append(b2)
+
+        requisitos_lista = []
+        raw_reqs = it.get("jobRequirements")
+        if isinstance(raw_reqs, list):
+            for r in raw_reqs:
+                if isinstance(r, dict) and r.get("name"):
+                    requisitos_lista.append(str(r["name"]).strip())
+                elif isinstance(r, str) and r.strip():
+                    requisitos_lista.append(r.strip())
+        if not requisitos_lista:
+            requisitos_lista = extract_bullets(it.get("description") or "", max_items=5)
+
+        carga = extrair_carga_horaria(desc)
+        semestre = extrair_semestre(desc)
+        pub_iso = iso_date(it.get("createdAt"))
+
+        vagas.append(
+            {
+                "id": make_id("gupy", gupy_id) if gupy_id else make_id("remotar", rid),
+                "chave_plataforma": f"gupy:{gupy_id}" if gupy_id else f"remotar:{rid}",
+                "titulo": titulo,
+                "instituicao": {"nome": empresa, "natureza": "Privada"},
+                "localizacao": "100% Remoto (Brasil)",
+                "cidade": "Brasil (Remoto)",
+                "modalidade": "Remoto",
+                "escopo_geo": "Remoto (BR/RMPOA)",
+                "nivel": "Pós-Graduação / Residência" if ("pos-graduacao" in norm_text(titulo) or "residencia" in norm_text(titulo)) else "Graduação",
+                "banco_talentos": "banco de talentos" in norm_text(titulo),
+                "remuneracao": {
+                    "texto": sal_texto,
+                    "valor_num": sal_num,
+                    "tipo": "fato" if sal_texto else "estimativa",
+                },
+                "beneficios": {
+                    "itens": benefs[:8],
+                    "tipo": "fato" if benefs else "estimativa",
+                },
+                "horario": {
+                    "texto": carga,
+                    "tipo": "fato" if carga else "estimativa",
+                },
+                "requisitos": {
+                    "resumo": semestre or (requisitos_lista[0] if requisitos_lista else "Cursando graduação em Direito"),
+                    "lista": requisitos_lista[:6],
+                    "tipo": "fato" if requisitos_lista else "estimativa",
+                },
+                "pratica": {
+                    "atribuicoes_vaga": extract_bullets(it.get("description") or "", max_items=5),
+                },
+                "descricao_resumo": desc[:550],
+                "prazo_iso": prazo_iso,
+                "prazo_label": fmt_date_br(prazo_iso) if prazo_iso else "Não informado (enquanto aberta)",
+                "publicada_iso": pub_iso,
+                "link_candidatura": link_final,
+                "fontes": [
+                    {
+                        "nome": "Remotar (API Pública)",
+                        "url": f"https://remotar.com.br/job/{rid}",
+                    }
+                ] + ([{"nome": "Link externo de candidatura", "url": ext_link}] if ext_link else []),
+                "possibilidade_efetivacao": True if "efetivac" in norm_text(desc) else None,
+            }
+        )
+
+    status = {
+        "nome": "Remotar (API JSON Pública — 100% Remoto)",
+        "url": "https://remotar.com.br/",
+        "status": "ok" if raw_by_id else "degradado",
+        "encontradas_brutas": len(raw_by_id),
+        "aprovadas": len(vagas),
+        "observacao": f"{len(vagas)} vagas remotas de estágio em Direito entre {len(raw_by_id)} verificadas." if raw_by_id else "Falha ao consultar API Remotar.",
+    }
+    return vagas, status
+
+
+def coletar_cieers() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    url = "https://cieers.org.br/conjuntos/vagas?cidades=14"
+    st, body = http_get(url, timeout=16)
+    if st != 200 or not body:
+        return [], {
+            "nome": "CIEE-RS (Porto Alegre)",
+            "url": url,
+            "status": "erro",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": f"Erro HTTP {st} ao consultar CIEE-RS.",
+        }
+
+    nd = extract_next_data(body)
+    items = (((nd or {}).get("props") or {}).get("pageProps") or {}).get("initialDataJobs", {}).get("page", {}).get("items", []) or []
+
+    vagas: list[dict[str, Any]] = []
+    for it in items:
+        if norm_text(it.get("type")) != "estagio":
+            continue
+        setor = (it.get("sector") or "").strip()
+        titulo = f"Estágio em {setor.title()}" if "estag" not in norm_text(setor) else setor
+        if not eh_estagio_direito(titulo, "estagio", sector=setor):
+            continue
+
+        cidade = (it.get("city") or "Porto Alegre").title()
+        mod_raw = norm_text(it.get("modality") or "presencial")
+        modalidade = "Remoto" if "remot" in mod_raw else ("Híbrido" if "hibrid" in mod_raw else "Presencial")
+        if not passa_criterio_geografico(modalidade, cidade, titulo):
+            continue
+
+        oid = str(it.get("jobOfferId") or it.get("code") or "")
+        code = (it.get("code") or "").strip()
+        aid = it.get("aid") or {}
+        aid_desc = (aid.get("description") or "").strip()
+        aid_val = aid.get("value")
+        aid_type = norm_text(aid.get("type"))
+        val_num = float(aid_val) if isinstance(aid_val, (int, float)) and aid_val >= 400 and aid_type == "mes" else None
+        if aid_desc and aid_type == "mes":
+            bolsa_txt = f"{aid_desc}/mês"
+        elif aid_desc and aid_type == "hora":
+            bolsa_txt = f"{aid_desc}/hora"
+        else:
+            bolsa_txt = aid_desc or None
+
+        benefs = []
+        tv = it.get("transportationVoucher") or {}
+        if tv.get("value"):
+            benefs.append(f"Vale-transporte ({fmt_brl(tv['value'])}/{'mês' if norm_text(tv.get('type')) == 'mes' else 'dia'})")
+        elif tv.get("paymentType"):
+            benefs.append("Vale-transporte integral")
+        ft = it.get("foodTicket") or {}
+        mt = it.get("mealTicket") or {}
+        if ft.get("value") and ft["value"] > 0:
+            benefs.append(f"Vale-alimentação ({fmt_brl(ft['value'])})")
+        if mt.get("value") and mt["value"] > 0:
+            benefs.append(f"Vale-refeição ({fmt_brl(mt['value'])})")
+        if it.get("hasPossibilityOfHiring"):
+            benefs.append("Possibilidade de efetivação")
+
+        bairro = (it.get("district") or "").title()
+        local_label = f"Porto Alegre - RS ({bairro})" if bairro else "Porto Alegre - RS"
+        horario = (it.get("schedule") or "").strip() or None
+        empresa = (it.get("businessName") or "").strip() or f"Escritório / Empresa confidencial via CIEE-RS ({bairro or 'POA'})"
+
+        vagas.append(
+            {
+                "id": make_id("cieers", oid),
+                "chave_plataforma": f"cieers:{oid}",
+                "titulo": f"{titulo} (Cód. {code})" if code else titulo,
+                "instituicao": {"nome": empresa, "natureza": "Privada"},
+                "localizacao": local_label,
+                "cidade": "Porto Alegre",
+                "modalidade": modalidade,
+                "escopo_geo": "Porto Alegre",
+                "nivel": "Graduação",
+                "banco_talentos": False,
+                "remuneracao": {
+                    "texto": bolsa_txt,
+                    "valor_num": val_num,
+                    "tipo": "fato" if bolsa_txt else "estimativa",
+                },
+                "beneficios": {
+                    "itens": benefs,
+                    "tipo": "fato" if benefs else "estimativa",
+                },
+                "horario": {
+                    "texto": horario,
+                    "tipo": "fato" if horario else "estimativa",
+                },
+                "requisitos": {
+                    "resumo": "Estudante de Direito matriculado com cadastro ativo no CIEE-RS (detalhes de semestre no portal)",
+                    "lista": [
+                        f"Código da vaga no CIEE-RS: {code}" if code else "Consulte o portal do CIEE-RS",
+                        "Matrícula ativa em Direito/Ciências Jurídicas e Sociais",
+                    ],
+                    "tipo": "fato",
+                },
+                "pratica": {
+                    "atribuicoes_vaga": [
+                        f"Atuação na área de {setor.title()} em {local_label}.",
+                    ],
+                },
+                "descricao_resumo": f"Vaga pública listada no painel CIEE-RS para {setor.title()} em {local_label}. Bolsa: {bolsa_txt or 'a confirmar'}.",
+                "prazo_iso": None,
+                "prazo_label": "Enquanto aberta no portal CIEE-RS",
+                "publicada_iso": None,
+                "link_candidatura": url,
+                "fontes": [
+                    {
+                        "nome": "CIEE-RS (Painel oficial POA)",
+                        "url": url,
+                    }
+                ],
+                "possibilidade_efetivacao": bool(it.get("hasPossibilityOfHiring")),
+            }
+        )
+
+    status = {
+        "nome": "CIEE-RS (Porto Alegre — 1ª página SSR de maior bolsa)",
+        "url": url,
+        "status": "ok",
+        "encontradas_brutas": len(items),
+        "aprovadas": len(vagas),
+        "observacao": f"{len(vagas)} vagas jurídicas filtradas entre {len(items)} listadas na página inicial do CIEE-RS POA (ordenadas por maior bolsa).",
+    }
+    return vagas, status
+
+
+def coletar_dpers(hoje: dt.date) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    url = "https://estagios.defensoria.rs.def.br/site"
+    st, body = http_get(url, timeout=22)
+    if st != 200 or not body:
+        return [], {
+            "nome": "Defensoria Pública do RS (DPE-RS)",
+            "url": url,
+            "status": "erro",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": f"Erro HTTP {st} ao consultar DPE-RS.",
+        }
+
+    # Quebra por cards contendo data-prazo-inscricao
+    blocks = re.split(r'(?=<div[^>]+data-prazo-inscricao-de=")', body)
+    total_cards = 0
+    vagas: list[dict[str, Any]] = []
+
+    for blk in blocks[1:]:
+        total_cards += 1
+        m_de = re.search(r'data-prazo-inscricao-de="(\d{4}-\d{2}-\d{2})"', blk)
+        m_ate = re.search(r'data-prazo-inscricao="(\d{4}-\d{2}-\d{2})"', blk)
+        if not m_ate:
+            continue
+        prazo_iso = m_ate.group(1)
+        try:
+            if dt.date.fromisoformat(prazo_iso) < hoje:
+                continue
+        except ValueError:
+            continue
+
+        # Status precisa ser Em Andamento (descarta Cancelado e Resultado Publicado)
+        if "em andamento" not in norm_text(blk[:1200]):
+            continue
+        if "cancelado" in norm_text(blk[:1000]) or "resultado publicado" in norm_text(blk[:1000]):
+            continue
+
+        m_title = re.search(r'font-size:\s*18px;">\s*(.*?)\s*</div>', blk, flags=re.S)
+        titulo_raw = html.unescape(re.sub(r"<[^>]+>", "", m_title.group(1))).strip() if m_title else ""
+        if not titulo_raw:
+            continue
+
+        t_norm = norm_text(titulo_raw)
+        if "direito" not in t_norm and "residencia juridica" not in t_norm:
+            continue
+        if "ensino medio" in t_norm or "tecnico" in t_norm:
+            continue
+
+        m_city = re.search(r'font-size:\s*17px;\s*margin-top:20px;">\s*(.*?)\s*</p>', blk, flags=re.S)
+        cidade = html.unescape(re.sub(r"<[^>]+>", "", m_city.group(1))).strip() if m_city else ""
+
+        # Determina modalidade
+        modalidade = "Presencial"
+        if "remoto" in t_norm and "presencial" not in t_norm:
+            modalidade = "Remoto"
+        if not passa_criterio_geografico(modalidade, cidade, titulo_raw):
+            continue
+
+        m_edital_id = re.match(r"^(\d{3,6})\s*-", titulo_raw)
+        edital_id = m_edital_id.group(1) if m_edital_id else hashlib.sha1(titulo_raw.encode()).hexdigest()[:8]
+
+        # Nível
+        if "pos graduacao" in t_norm or "pos-graduacao" in t_norm or "residencia juridica" in t_norm:
+            nivel = "Pós-Graduação / Residência"
+        else:
+            nivel = "Graduação"
+
+        # Links de Edital e Inscrição
+        m_edital_url = re.search(r'href="([^"]+)"[^>]*>\s*Ver Edital de Abertura\s*</a>', blk, flags=re.I)
+        m_insc_url = re.search(r'href="([^"]+)"[^>]*>\s*Inscreva-se\s*</a>', blk, flags=re.I)
+        edital_url = html.unescape(m_edital_url.group(1)) if m_edital_url else url
+        insc_url = html.unescape(m_insc_url.group(1)) if m_insc_url else edital_url
+
+        # Atribuições e requisitos
+        m_attr = re.search(r'<p style="text-align:\s*justify;">(.*?)</p>', blk, flags=re.S)
+        attr_txt = strip_html(m_attr.group(1)) if m_attr else ""
+        atribuicoes = [ln.strip() for ln in attr_txt.splitlines() if len(ln.strip()) > 10][:6]
+
+        m_req = re.search(r'Requisitos:\s*</h1>(.*?)</p>', blk, flags=re.S | re.I)
+        req_txt = strip_html(m_req.group(1)).replace("\n", " ").strip() if m_req else "Matrícula em instituição reconhecida pelo MEC e conveniada à DPE-RS"
+
+        m_local = re.search(r'Local da Prova:\s*</h1>(.*?)</p>', blk, flags=re.S | re.I)
+        local_prova = strip_html(m_local.group(1)).replace("\n", " ").strip() if m_local else ""
+
+        vagas.append(
+            {
+                "id": make_id("dpers", edital_id),
+                "chave_plataforma": f"dpers:{edital_id}",
+                "titulo": titulo_raw,
+                "instituicao": {"nome": "Defensoria Pública do Estado do RS (DPE-RS)", "natureza": "Pública"},
+                "localizacao": f"Porto Alegre - RS" + (f" ({local_prova})" if local_prova and len(local_prova) < 60 else ""),
+                "cidade": "Porto Alegre",
+                "modalidade": modalidade,
+                "escopo_geo": "Porto Alegre",
+                "nivel": nivel,
+                "banco_talentos": False,
+                "remuneracao": {
+                    "texto": None,
+                    "valor_num": None,
+                    "tipo": "estimativa",
+                },
+                "beneficios": {
+                    "itens": ["Auxílio-alimentação por dia efetivo", "Auxílio-transporte por dia efetivo", "Recesso remunerado"],
+                    "tipo": "fato",
+                },
+                "horario": {
+                    "texto": "30h semanais (turno manhã/tarde, podendo ser reduzida pela chefia)",
+                    "tipo": "fato",
+                },
+                "requisitos": {
+                    "resumo": req_txt[:180],
+                    "lista": [req_txt] + ([f"Local da prova: {local_prova}"] if local_prova else []),
+                    "tipo": "fato",
+                },
+                "pratica": {
+                    "atribuicoes_vaga": atribuicoes,
+                },
+                "descricao_resumo": attr_txt[:500] or f"Edital oficial DPE-RS ({edital_id}) com inscrições até {fmt_date_br(prazo_iso)}.",
+                "prazo_iso": prazo_iso,
+                "prazo_label": fmt_date_br(prazo_iso),
+                "publicada_iso": m_de.group(1) if m_de else None,
+                "link_candidatura": insc_url,
+                "fontes": [
+                    {"nome": "Portal de Estágios DPE-RS", "url": url},
+                    {"nome": "Edital de Abertura", "url": edital_url},
+                    {"nome": "Tabela de Bolsa-Auxílio DPE-RS", "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"},
+                ],
+                "possibilidade_efetivacao": False,
+                "observacao_efetivacao": "Órgão público: ingresso efetivo mediante concurso público.",
+            }
+        )
+
+    status = {
+        "nome": "Defensoria Pública do RS (DPE-RS)",
+        "url": url,
+        "status": "ok",
+        "encontradas_brutas": total_cards,
+        "aprovadas": len(vagas),
+        "observacao": f"{len(vagas)} editais abertos de Direito em Porto Alegre (entre {total_cards} editais no portal).",
+    }
+    return vagas, status
+
+
+def coletar_trf4() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    url = "https://www.trf4.jus.br/estagioportoalegre"
+    st, body = http_get(url, timeout=18)
+    if st != 200 or not body:
+        return [], {
+            "nome": "TRF4 / Justiça Federal (Porto Alegre)",
+            "url": url,
+            "status": "indisponivel_temporariamente",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": f"Portal respondeu HTTP {st or 'timeout'}; mantido como link de acompanhamento.",
+        }
+    text_n = norm_text(strip_html(body))
+    if "nao ha processos seletivos com inscricoes abertas" in text_n:
+        return [], {
+            "nome": "TRF4 / Justiça Federal (Porto Alegre)",
+            "url": url,
+            "status": "sem_editais_abertos",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": "Consultado com sucesso: nenhum edital com inscrições abertas em Porto Alegre hoje.",
+        }
+    return [], {
+        "nome": "TRF4 / Justiça Federal (Porto Alegre)",
+        "url": url,
+        "status": "verificar_pagina",
+        "encontradas_brutas": 0,
+        "aprovadas": 0,
+        "observacao": "Página atualizada — vale conferir diretamente no link oficial se há novo edital de Direito.",
+    }
+
+
+def coletar_mprs() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    url = "https://www.mprs.mp.br/concursos/estagiario/comarcas/96/"
+    st, body = http_get(url, timeout=25)
+    if st != 200 or not body:
+        return [], {
+            "nome": "Ministério Público do RS (MPRS — Porto Alegre)",
+            "url": url,
+            "status": "timeout_ou_indisponivel",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": "Página oficial muito extensa (3,4 MB+) ou lenta no momento; mantida para consulta direta.",
+        }
+
+    # Procura links de abertura recentes com menção a direito e "abertas"
+    hoje_ano = str(today_brt().year)
+    matches = re.findall(r'href="(/media/areas/concursos/arquivos/estagios_' + hoje_ano + r'/poa_[^"]*abertura\.pdf)"', body, flags=re.I)
+    return [], {
+        "nome": "Ministério Público do RS (MPRS — Porto Alegre)",
+        "url": url,
+        "status": "monitorado_com_pdf",
+        "encontradas_brutas": len(set(matches)),
+        "aprovadas": 0,
+        "observacao": f"{len(set(matches))} editais publicados em {hoje_ano} para POA (prazos em PDF; consulte diretamente para conferência).",
+    }
+
+
+def fontes_referencia_fixas() -> list[dict[str, Any]]:
+    return [
+        {
+            "nome": "TJRS (Estágios)",
+            "url": "https://www.tjrs.jus.br/novo/institucional/concursos-e-processos-seletivos/estagios/",
+            "status": "monitoramento_link_oficial",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": "Portal institucional sujeito a timeout fora do Brasil; acompanhe pelo link oficial.",
+        },
+        {
+            "nome": "TRT4 (Justiça do Trabalho RS)",
+            "url": "https://www.trt4.jus.br/portais/trt4/estagios",
+            "status": "monitoramento_link_oficial",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": "Protegido por firewall institucional (HTTP 403); mantido como link oficial de consulta.",
+        },
+        {
+            "nome": "PGE-RS (Procuradoria-Geral do Estado)",
+            "url": "https://www.pge.rs.gov.br/estagios",
+            "status": "monitoramento_link_oficial",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": "Link oficial para consulta de editais estaduais de graduação e pós-graduação.",
+        },
+        {
+            "nome": "CIEE Nacional — Processos Públicos (AGU, órgãos federais)",
+            "url": "https://pp.ciee.org.br/vitrine/processos-seletivos/publico",
+            "status": "monitoramento_link_oficial",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": "Consulte editais públicos federais (AGU, ministérios e autarquias).",
+        },
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Deduplicação e histórico de novidades
+# ---------------------------------------------------------------------------
+
+def _completeness_score(v: dict[str, Any]) -> int:
+    score = 0
+    if v.get("remuneracao", {}).get("tipo") == "fato":
+        score += 4
+    if v.get("beneficios", {}).get("tipo") == "fato":
+        score += 3
+    if v.get("horario", {}).get("tipo") == "fato":
+        score += 2
+    if v.get("pratica", {}).get("atribuicoes_vaga"):
+        score += len(v["pratica"]["atribuicoes_vaga"])
+    if v.get("prazo_iso"):
+        score += 2
+    score += len(v.get("fontes", []))
+    return score
+
+
+def deduplicar_vagas(vagas: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by_key: dict[str, dict[str, Any]] = {}
+    url_to_key: dict[str, str] = {}
+    sem_to_key: dict[str, str] = {}
+
+    def merge_into(dst: dict[str, Any], src: dict[str, Any]) -> dict[str, Any]:
+        primary, secondary = (dst, src) if _completeness_score(dst) >= _completeness_score(src) else (src, dst)
+        merged = json.loads(json.dumps(primary))
+        seen_urls = {canonical_url(f.get("url")) for f in merged.get("fontes", [])}
+        for f in secondary.get("fontes", []):
+            cu = canonical_url(f.get("url"))
+            if cu and cu not in seen_urls:
+                merged.setdefault("fontes", []).append(f)
+                seen_urls.add(cu)
+        return merged
+
+    generic_urls = {
+        canonical_url("https://cieers.org.br/conjuntos/vagas?cidades=14"),
+        canonical_url("https://estagios.defensoria.rs.def.br/site"),
+    }
+
+    for v in vagas:
+        plat_key = v.get("chave_plataforma") or v["id"]
+        c_url = canonical_url(v.get("link_candidatura"))
+        if c_url in generic_urls:
+            c_url = ""
+        # Remove código CIEE do título na assinatura semântica para pegar duplicatas exatas
+        tit_limpo = re.sub(r"\(cod\..*?\)", "", norm_text(v.get("titulo", "")))
+        tit_limpo = re.sub(r"\s+", " ", tit_limpo).strip()
+        inst_n = norm_text(v.get("instituicao", {}).get("nome", ""))
+        if "confidencial via ciee-rs" in inst_n:
+            inst_n = "ciee-rs-confidencial"
+        bolsa_n = str(v.get("remuneracao", {}).get("valor_num") or norm_text(v.get("remuneracao", {}).get("texto") or ""))
+        sem_sig = f"{inst_n}|{tit_limpo}|{norm_text(v.get('cidade',''))}|{norm_text(v.get('modalidade',''))}|{bolsa_n}"
+
+        target_key = None
+        if plat_key in by_key:
+            target_key = plat_key
+        elif c_url and c_url in url_to_key:
+            target_key = url_to_key[c_url]
+        elif sem_sig in sem_to_key:
+            target_key = sem_to_key[sem_sig]
+
+        if target_key:
+            by_key[target_key] = merge_into(by_key[target_key], v)
+        else:
+            by_key[plat_key] = v
+            if c_url:
+                url_to_key[c_url] = plat_key
+            sem_to_key[sem_sig] = plat_key
+
+    return list(by_key.values())
+
+
+def aplicar_historico_novidades(vagas: list[dict[str, Any]], hoje: dt.date) -> None:
+    historico: dict[str, str] = {}
+    if VAGAS_OUT.exists():
+        try:
+            old = json.loads(VAGAS_OUT.read_text(encoding="utf-8"))
+            for v in old.get("vagas", []):
+                if v.get("id") and v.get("primeira_vez_vista"):
+                    historico[v["id"]] = v["primeira_vez_vista"]
+        except Exception:
+            pass
+
+    hoje_iso = hoje.isoformat()
+    for v in vagas:
+        pvv = historico.get(v["id"]) or hoje_iso
+        v["primeira_vez_vista"] = pvv
+        try:
+            dias = (hoje - dt.date.fromisoformat(pvv)).days
+        except ValueError:
+            dias = 0
+        v["nova_hoje"] = dias <= 1
+
+
+# ---------------------------------------------------------------------------
+# Geração das saídas (vagas.json, widget.json, nota-diaria.txt)
+# ---------------------------------------------------------------------------
+
+def gerar_widget_json(payload_completo: dict[str, Any]) -> dict[str, Any]:
+    vagas = payload_completo["vagas"]
+    # Prioriza vagas imediatas (não banco de talentos), graduação, novas e maiores notas
+    ordered = sorted(
+        vagas,
+        key=lambda x: (
+            0 if x.get("banco_talentos") else 1,
+            1 if x["nivel"] == "Graduação" else 0,
+            1 if x.get("nova_hoje") else 0,
+            x["score"]["nota_geral"],
+        ),
+        reverse=True,
+    )
+    top_compact = []
+    for v in ordered[:6]:
+        rem_txt = v["remuneracao"]["texto"]
+        if rem_txt and len(rem_txt) > 36:
+            m = re.search(r"R\$\s*[\d.,]+(?:\s*a\s*R\$\s*[\d.,]+)?(?:/mês|/hora|/h)?", rem_txt)
+            rem_curto = m.group(0) if m else "A confirmar"
+            if v["remuneracao"]["tipo"] == "estimativa":
+                rem_curto = f"~{rem_curto}"
+        else:
+            rem_curto = rem_txt or "A confirmar"
+
+        mod_curta = "Remoto" if v["modalidade"] == "Remoto" else f"POA · {v['modalidade']}"
+        top_compact.append(
+            {
+                "id": v["id"],
+                "titulo": v["titulo"][:56],
+                "instituicao": v["instituicao"]["nome"][:42],
+                "natureza": v["instituicao"]["natureza"],
+                "modalidade": mod_curta,
+                "nivel": "Pós/Res." if "Pós" in v["nivel"] else "Grad.",
+                "bolsa": rem_curto,
+                "bolsa_tipo": v["remuneracao"]["tipo"],
+                "nota": v["score"]["nota_geral"],
+                "nova": bool(v.get("nova_hoje")),
+                "prazo": v["prazo_label"] if v.get("prazo_iso") else "Aberta",
+                "url": v["link_candidatura"],
+            }
+        )
+
+    return {
+        "atualizado_em": payload_completo["meta"]["atualizado_em"],
+        "atualizado_br": dt.datetime.now(BRT).strftime("%d/%m %H:%M"),
+        "site_url": SITE_URL,
+        "total_ativas": payload_completo["meta"]["total_ativas"],
+        "novas_hoje": payload_completo["meta"]["novas_hoje"],
+        "total_poa": payload_completo["meta"]["total_poa"],
+        "total_remoto": payload_completo["meta"]["total_remoto"],
+        "top_vagas": top_compact,
+    }
+
+
+def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
+    m = payload_completo["meta"]
+    vagas = payload_completo["vagas"]
+    novas = [v for v in vagas if v.get("nova_hoje")]
+    melhores = sorted(vagas, key=lambda x: x["score"]["nota_geral"], reverse=True)[:8]
+
+    linhas = [
+        f"RADAR DE ESTÁGIOS EM DIREITO — {m['atualizado_br']}",
+        "=" * 48,
+        f"Ativas: {m['total_ativas']} | Novas hoje: {m['novas_hoje']} | Porto Alegre: {m['total_poa']} | Remoto: {m['total_remoto']}",
+        f"Painel completo (comparar, favoritar e descartar): {SITE_URL}",
+        "",
+    ]
+
+    if novas:
+        linhas.append(f"★ NOVAS HOJE ({len(novas)})")
+        linhas.append("-" * 32)
+        for v in novas[:6]:
+            tag_bolsa = "FATO" if v["remuneracao"]["tipo"] == "fato" else "ESTIM."
+            linhas.extend(
+                [
+                    f"• [{v['score']['nota_geral']:.1f}/10] {v['instituicao']['nome']} — {v['titulo']}",
+                    f"  {v['localizacao']} ({v['modalidade']}) | {v['nivel']} | {v['instituicao']['natureza']}",
+                    f"  Bolsa ({tag_bolsa}): {v['remuneracao']['texto']}",
+                    f"  Prazo: {v['prazo_label']}",
+                    f"  Link: {v['link_candidatura']}",
+                    "",
+                ]
+            )
+
+    linhas.append("◆ MELHORES OPORTUNIDADES (RANKING 0–10)")
+    linhas.append("-" * 38)
+    for i, v in enumerate(melhores, start=1):
+        sc = v["score"]
+        tag_b = "Fato" if v["remuneracao"]["tipo"] == "fato" else "Est."
+        linhas.extend(
+            [
+                f"{i}. {v['instituicao']['nome']} — {v['titulo']} ({sc['nota_geral']:.1f}/10)",
+                f"   Aprend.: {sc['aprendizado']:.1f} | Cresc.: {sc['crescimento']:.1f} | Efetiv.: {sc['efetivacao']:.1f} (estimativa)",
+                f"   Local: {v['localizacao']} ({v['modalidade']}) | {v['nivel']}",
+                f"   Bolsa ({tag_b}): {v['remuneracao']['texto']}",
+                f"   Prazo: {v['prazo_label']}",
+                f"   Candidatura: {v['link_candidatura']}",
+                "",
+            ]
+        )
+
+    linhas.extend(
+        [
+            "FONTES ATUALIZADAS:",
+            *[f"- {f['nome']}: {f['aprovadas']} aprovadas ({f['url']})" for f in m["fontes"]],
+            "",
+            "Obs.: Valores marcados como 'Est.' ou 'estimativa' não constavam na vaga e seguem referências de mercado.",
+        ]
+    )
+    return "\n".join(linhas).strip() + "\n"
+
+
+def executar() -> int:
+    hoje = today_brt()
+    instituicoes = carregar_instituicoes()
+    todas_vagas: list[dict[str, Any]] = []
+    status_fontes: list[dict[str, Any]] = []
+
+    print(f"[Radar Direito] Iniciando coleta em {now_brt_label()}...")
+
+    for nome, fn in [
+        ("Gupy", lambda: coletar_gupy(hoje)),
+        ("Remotar", lambda: coletar_remotar(hoje)),
+        ("CIEE-RS", coletar_cieers),
+        ("DPE-RS", lambda: coletar_dpers(hoje)),
+        ("TRF4", coletar_trf4),
+        ("MPRS", coletar_mprs),
+    ]:
+        try:
+            vs, st = fn()
+            print(f"  [{nome}] bruto={st['encontradas_brutas']} aprovadas={st['aprovadas']} status={st['status']}")
+            todas_vagas.extend(vs)
+            status_fontes.append(st)
+        except Exception as exc:
+            print(f"  [{nome}] ERRO: {exc}", file=sys.stderr)
+            status_fontes.append(
+                {
+                    "nome": nome,
+                    "url": "",
+                    "status": "erro",
+                    "encontradas_brutas": 0,
+                    "aprovadas": 0,
+                    "observacao": f"Erro inesperado: {exc}",
+                }
+            )
+
+    status_fontes.extend(fontes_referencia_fixas())
+
+    # Deduplica antes e depois de normalizar nome da instituição
+    dedup = deduplicar_vagas(todas_vagas)
+    enriquecidas = [enriquecer_vaga(v, instituicoes) for v in dedup]
+    finais = deduplicar_vagas(enriquecidas)
+
+    aplicar_historico_novidades(finais, hoje)
+
+    finais.sort(
+        key=lambda x: (
+            x["score"]["nota_geral"],
+            1 if x.get("nova_hoje") else 0,
+            x.get("prazo_iso") or "9999-12-31",
+        ),
+        reverse=True,
+    )
+
+    total_poa = sum(1 for v in finais if v["escopo_geo"] == "Porto Alegre")
+    total_remoto = sum(1 for v in finais if v["modalidade"] == "Remoto" and v["escopo_geo"] != "Porto Alegre")
+    novas_hoje = sum(1 for v in finais if v.get("nova_hoje"))
+    publicas = sum(1 for v in finais if v["instituicao"]["natureza"] == "Pública")
+    privadas = len(finais) - publicas
+
+    payload = {
+        "meta": {
+            "titulo": "Radar de Estágios em Direito",
+            "escopo": "Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
+            "atualizado_em": now_brt_iso(),
+            "atualizado_br": now_brt_label(),
+            "data_referencia": hoje.isoformat(),
+            "site_url": SITE_URL,
+            "total_ativas": len(finais),
+            "novas_hoje": novas_hoje,
+            "total_poa": total_poa,
+            "total_remoto": total_remoto,
+            "total_publicas": publicas,
+            "total_privadas": privadas,
+            "formula_score": "Nota Geral (0–10) = 40% Aprendizado + 30% Crescimento + 30% Efetivação (estimativa transparente). Em órgãos públicos, efetivação direta é limitada (concurso público).",
+            "fontes": status_fontes,
+        },
+        "vagas": finais,
+    }
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    VAGAS_OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    widget_payload = gerar_widget_json(payload)
+    WIDGET_OUT.write_text(json.dumps(widget_payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    nota_txt = gerar_nota_diaria(payload)
+    NOTA_OUT.write_text(nota_txt, encoding="utf-8")
+
+    print(
+        f"[Radar Direito] Concluído: {len(finais)} vagas únicas "
+        f"(Novas: {novas_hoje} | POA: {total_poa} | Remoto: {total_remoto} | Públicas: {publicas} | Privadas: {privadas})."
+    )
+    print(f"  -> {VAGAS_OUT} ({VAGAS_OUT.stat().st_size:,} bytes)")
+    print(f"  -> {WIDGET_OUT} ({WIDGET_OUT.stat().st_size:,} bytes)")
+    print(f"  -> {NOTA_OUT} ({NOTA_OUT.stat().st_size:,} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(executar())

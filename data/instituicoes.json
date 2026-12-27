@@ -1,0 +1,690 @@
+{
+  "_meta": {
+    "descricao": "Base curada de instituições jurídicas e órgãos públicos com dados verificados e links de referência. Nunca inventamos notas numéricas do Glassdoor.",
+    "atualizado_em": "2026-12-27"
+  },
+  "instituicoes": [
+    {
+      "chave": "souto-correa",
+      "nome_exibicao": "Souto Correa Advogados",
+      "aliases": ["souto correa", "souto corrêa", "soutocorrea"],
+      "natureza": "Privada",
+      "segmento": "Escritório full-service",
+      "porte": "Grande (300+ profissionais)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para consulta automatizada; consulte o link abaixo para avaliações recentes.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/Souto-Correa-Advogados-Avalia%C3%A7%C3%B5es-E1025614.htm",
+        "destaques_verificados": [
+          "Eleito escritório Mais Admirado no ranking Análise Advocacia em múltiplas especialidades do Direito.",
+          "Programa de estágio estruturado com Universidade Souto Correa, feedbacks periódicos e competições de arbitragem.",
+          "Benefícios padrão reportados nas vagas oficiais: VR/VA flexível (Caju), auxílio-transporte e programa Souto Cuida."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Rodrigo Saucedo — Advogado efetivado (Porto Alegre, página oficial de carreiras)",
+            "texto": "Relata apoio contínuo dos profissionais desde o início do estágio até a efetivação após quase 2 anos, destacando que o escritório enxerga nos estagiários o futuro da banca.",
+            "url": "https://soutocorrea.gupy.io/",
+            "tipo": "fato"
+          },
+          {
+            "autor": "Ana Carolina do Vale Gatti — Advogada efetivada (página oficial de carreiras)",
+            "texto": "Destaca exposição a casos desafiadores, incentivo a competições estudantis e ambiente de parceria durante os 2 anos de estágio.",
+            "url": "https://soutocorrea.gupy.io/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Souto Correa (Gupy)",
+            "url": "https://soutocorrea.gupy.io/"
+          },
+          {
+            "titulo": "Análise Advocacia — Souto Correa Mais Admirado",
+            "url": "https://analise.com/mercado-em-movimento/souto-correa-advogados-reforca-areas-de-compliance-e-oleo-gas"
+          },
+          {
+            "titulo": "Avaliações Infojobs — Souto Correa",
+            "url": "https://www.infojobs.com.br/souto-correa-advogados/availacoes"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa de mercado POA para banca full-service de grande porte)",
+      "beneficios_padrao": ["VR/VA flexível (Caju)", "Auxílio-transporte", "Programa Souto Cuida", "Universidade Souto Correa"],
+      "score_base": { "aprendizado": 9.2, "crescimento": 9.0, "efetivacao": 8.6 }
+    },
+    {
+      "chave": "silveiro",
+      "nome_exibicao": "Silveiro Advogados",
+      "aliases": ["silveiro advogados", "silveiro"],
+      "natureza": "Privada",
+      "segmento": "Escritório full-service",
+      "porte": "Grande (sede tradicional em Porto Alegre, 66+ anos)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não disponível via coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Silveiro%20Advogados",
+        "destaques_verificados": [
+          "Eleito escritório Mais Admirado no Análise Advocacia em diversas especialidades e setores econômicos.",
+          "2º lugar no Prêmio Lumen CESA em Boas Práticas de Gestão (iniciativa de desenvolvimento intelectual, profissional e pessoal da equipe).",
+          "Estrutura de governança modernizada com Comitê de Compliance, Comitê de Diversidade, Ouvidoria e DPO."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Registro institucional — Migalhas (2023)",
+            "texto": "Gestão enfatiza atuação colaborativa, ética e capacitação contínua da equipe em modelo lockstep de performance.",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Silveiro (Gupy)",
+            "url": "https://silveiroadvogados.gupy.io/"
+          },
+          {
+            "titulo": "Prêmio Lumen CESA — Boas Práticas de Gestão (Análise Editorial)",
+            "url": "https://analise.com/mercado-em-movimento/escritorios-mais-admirados-recebem-premiacao-por-boas-praticas-de-gestao"
+          },
+          {
+            "titulo": "Migalhas — Governança e expansão Silveiro Advogados",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.600 a R$ 2.500/mês (estimativa de mercado POA para banca full-service)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 8.9, "crescimento": 8.6, "efetivacao": 8.0 }
+    },
+    {
+      "chave": "tozzinifreire",
+      "nome_exibicao": "TozziniFreire Advogados",
+      "aliases": ["tozzinifreire", "tozzini freire", "tozzini"],
+      "natureza": "Privada",
+      "segmento": "Escritório full-service nacional",
+      "porte": "Muito grande (55 áreas do Direito Empresarial)",
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 82% Diversidade & Inclusão, 70% Cultura & Valores, 70% Remuneração & Benefícios, 62% Qualidade de Vida, 62% Oportunidades de Carreira e 60% Alta Liderança.",
+        "glassdoor_indicadores": {
+          "diversidade_inclusao": "82%",
+          "cultura_valores": "70%",
+          "remuneracao_beneficios": "70%",
+          "qualidade_vida": "62%",
+          "oportunidades_carreira": "62%",
+          "alta_lideranca": "60%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Forte reconhecimento em Diversidade & Inclusão (82% de satisfação segundo síntese de avaliações Glassdoor).",
+          "Atuação em 55 áreas empresariais com casos de alta complexidade e clientes multinacionais."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Pontos positivos: bom desenvolvimento técnico, ambiente diverso e remuneração competitiva. Pontos de atenção: alta carga de trabalho, prazos apertados e críticas sobre transparência nos critérios de progressão em algumas equipes.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — TozziniFreire (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          },
+          {
+            "titulo": "Página oficial de carreiras — TozziniFreire (Gupy)",
+            "url": "https://tozzinifreire.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)",
+      "beneficios_padrao": ["VR/VA", "Auxílio-transporte"],
+      "score_base": { "aprendizado": 9.1, "crescimento": 8.4, "efetivacao": 7.8 }
+    },
+    {
+      "chave": "lefosse",
+      "nome_exibicao": "Lefosse Advogados",
+      "aliases": ["lefosse"],
+      "natureza": "Privada",
+      "segmento": "Escritório full-service nacional",
+      "porte": "Muito grande (atuação nacional)",
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 75% recomendam a um amigo; satisfação de 78% Carreira, 76% Remuneração & Benefícios, 74% Cultura, 70% Diversidade, 72% Alta Liderança e 64% Qualidade de Vida.",
+        "glassdoor_indicadores": {
+          "recomendacao": "75%",
+          "oportunidades_carreira": "78%",
+          "remuneracao_beneficios": "76%",
+          "cultura_valores": "74%",
+          "diversidade_inclusao": "70%",
+          "qualidade_vida": "64%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-nos-maiores-escritorios-do-brasil-lefosse/",
+        "destaques_verificados": [
+          "75% dos colaboradores recomendariam o escritório a um amigo e 65% têm perspectiva positiva de futuro (via Advoco Brasil / Glassdoor).",
+          "Distribuição de estrelas reportada: 29% (5★), 35% (4★), 20% (3★), 9% (2★), 7% (1★)."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Elogios aos benefícios, aprendizado e colaboração; principal crítica recai sobre transparência de critérios de promoção e bônus e equilíbrio de carga em períodos de pico.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-nos-maiores-escritorios-do-brasil-lefosse/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — Lefosse (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-nos-maiores-escritorios-do-brasil-lefosse/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 2.200 a R$ 3.500/mês (estimativa para banca tier-1 nacional)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 9.3, "crescimento": 8.8, "efetivacao": 8.2 }
+    },
+    {
+      "chave": "veirano",
+      "nome_exibicao": "Veirano Advogados",
+      "aliases": ["veirano advogados", "veirano"],
+      "natureza": "Privada",
+      "segmento": "Escritório full-service nacional",
+      "porte": "Muito grande",
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Comparativo baseado em avaliações Glassdoor (fonte: Advoco Brasil): 80% Remuneração & Benefícios, 75% Cultura & Valores, 70% Oportunidades de Carreira, 70% Diversidade & Inclusão, 68% Qualidade de Vida e 65% Alta Liderança.",
+        "glassdoor_indicadores": {
+          "remuneracao_beneficios": "80%",
+          "cultura_valores": "75%",
+          "oportunidades_carreira": "70%",
+          "diversidade_inclusao": "70%",
+          "qualidade_vida": "68%",
+          "alta_lideranca": "65%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Destaque em Remuneração & Benefícios (80%) e Cultura colaborativa (75%) entre grandes bancas comparadas."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese comparativa Glassdoor (via Advoco Brasil)",
+            "texto": "Benefícios sólidos e cultura colaborativa; críticas pontuais sobre promoção lenta/burocrática e pressão por resultados.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Comparativo de avaliações Glassdoor (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 2.000 a R$ 3.200/mês (estimativa para banca tier-1 nacional)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 9.1, "crescimento": 8.5, "efetivacao": 8.0 }
+    },
+    {
+      "chave": "mattos-filho",
+      "nome_exibicao": "Mattos Filho",
+      "aliases": ["mattos filho"],
+      "natureza": "Privada",
+      "segmento": "Escritório full-service nacional",
+      "porte": "Muito grande",
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Comparativo baseado em avaliações Glassdoor (fonte: Advoco Brasil): 84% Remuneração & Benefícios, 74% Cultura & Valores, 74% Diversidade & Inclusão, 70% Carreira, 62% Alta Liderança e 56% Qualidade de Vida.",
+        "glassdoor_indicadores": {
+          "remuneracao_beneficios": "84%",
+          "cultura_valores": "74%",
+          "diversidade_inclusao": "74%",
+          "oportunidades_carreira": "70%",
+          "alta_lideranca": "62%",
+          "qualidade_vida": "56%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Maior índice de satisfação em Remuneração & Benefícios (84%) no comparativo analisado."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese comparativa Glassdoor (via Advoco Brasil)",
+            "texto": "Salários justos e benefícios competitivos; atenção para carga de trabalho intensa e relatos de jornadas longas.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Comparativo de avaliações Glassdoor (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 2.500 a R$ 3.800/mês (estimativa para banca tier-1 nacional)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 9.3, "crescimento": 8.7, "efetivacao": 8.3 }
+    },
+    {
+      "chave": "dpe-rs",
+      "nome_exibicao": "Defensoria Pública do Estado do RS (DPE-RS)",
+      "aliases": ["defensoria publica", "defensoria pública", "dpe-rs", "dpers"],
+      "natureza": "Pública",
+      "segmento": "Órgão público estadual (acesso à Justiça)",
+      "porte": "Instituição estadual",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações públicas específicas da DPE-RS no Glassdoor são limitadas; no mesmo segmento, a Defensoria Pública da União (4,4/5) e DPE-SP (4,3/5) figuram entre os órgãos públicos mais bem avaliados por estagiários no ranking histórico do Glassdoor.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Defensoria%20Publica%20RS",
+        "destaques_verificados": [
+          "Referência em prática forense real: atendimento supervisionado a assistidos, redação de minutas cíveis/criminais/júri e atuação direta em audiências.",
+          "Editais oficiais preveem bolsa-auxílio por hora comprovada + auxílio-alimentação + auxílio-transporte por dia trabalhado."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Portal Oficial DPE-RS",
+            "texto": "Atribuições incluem pesquisa de doutrina e jurisprudência, elaboração de minutas de peças processuais, acompanhamento de processos eletrônicos e assessoramento em audiências.",
+            "url": "https://estagios.defensoria.rs.def.br/site",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Editais de Estágio — DPE-RS",
+            "url": "https://estagios.defensoria.rs.def.br/site"
+          },
+          {
+            "titulo": "Tabela oficial de Bolsa-Auxílio — DPE-RS",
+            "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)",
+      "beneficios_padrao": ["Auxílio-alimentação por dia efetivo", "Auxílio-transporte por dia efetivo", "Recesso remunerado"],
+      "score_base": { "aprendizado": 9.3, "crescimento": 6.8, "efetivacao": 2.0 }
+    },
+    {
+      "chave": "mprs",
+      "nome_exibicao": "Ministério Público do RS (MPRS)",
+      "aliases": ["ministerio publico", "ministério público", "mprs", "mp-rs", "mp/rs"],
+      "natureza": "Pública",
+      "segmento": "Órgão público estadual (Ministério Público)",
+      "porte": "Instituição estadual",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota específica do MPRS no Glassdoor não disponível via coleta pública. Referência do segmento: MPF obteve 4,5/5 no ranking Glassdoor de Melhores Empresas para Estagiar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Ministerio%20Publico%20RS",
+        "destaques_verificados": [
+          "Tabela oficial verificada no Portal da Transparência: graduação R$ 9,87/hora + auxílio-transporte R$ 10,60/dia (total de referência ~R$ 1.869,84/mês em 21 dias úteis, 30h/sem).",
+          "Residência jurídica: R$ 19,17/hora (~R$ 3.041,64/mês em 21 dias úteis, 30h/sem)."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Portal da Transparência — MPRS",
+            "texto": "Valores transparentes e pagos por hora efetivamente estagiada, com cobertura de auxílio-transporte diário e auxílio-alimentação.",
+            "url": "https://transparencia.mprs.mp.br/gestao_pessoas/informacoes_adicionais/estag_bolsa/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Tabela de Valores da Bolsa-Auxílio — Transparência MPRS",
+            "url": "https://transparencia.mprs.mp.br/gestao_pessoas/informacoes_adicionais/estag_bolsa/"
+          },
+          {
+            "titulo": "Editais de Estágio — MPRS Porto Alegre",
+            "url": "https://www.mprs.mp.br/concursos/estagiario/comarcas/96/"
+          }
+        ]
+      },
+      "bolsa_oficial_graduacao": "R$ 9,87/h (~R$ 1.869,84/mês com 21 dias úteis, 30h/sem) + auxílio-transporte R$ 10,60/dia",
+      "bolsa_estimativa_faixa": "R$ 1.869,84/mês (valor de referência oficial para 30h/sem)",
+      "beneficios_padrao": ["Auxílio-alimentação", "Auxílio-transporte (R$ 10,60/dia)", "Recesso remunerado"],
+      "score_base": { "aprendizado": 9.4, "crescimento": 7.0, "efetivacao": 2.0 }
+    },
+    {
+      "chave": "trf4",
+      "nome_exibicao": "TRF4 / Justiça Federal do RS",
+      "aliases": ["trf4", "justica federal", "justiça federal", "jfrs"],
+      "natureza": "Pública",
+      "segmento": "Poder Judiciário Federal",
+      "porte": "Tribunal Regional Federal",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota específica do TRF4 no Glassdoor não disponível via coleta pública; consulte avaliações pelo link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=TRF4",
+        "destaques_verificados": [
+          "Valor oficial divulgado em editais 2026: bolsa de R$ 1.547,15/mês (20h/sem — 4h/dia) + auxílio-transporte de R$ 10,60/dia trabalhado.",
+          "Excelente relação bolsa/hora (equivalente a ~R$ 17,99/h na base 86h/mês) e alta relevância acadêmica para concursos federais."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página de Estágios — TRF4 Porto Alegre",
+            "url": "https://www.trf4.jus.br/estagios/"
+          },
+          {
+            "titulo": "Processos Seletivos de Estágio POA — TRF4",
+            "url": "https://www.trf4.jus.br/estagioportoalegre"
+          }
+        ]
+      },
+      "bolsa_oficial_graduacao": "R$ 1.547,15/mês (20h/sem — 4h/dia) + auxílio-transporte R$ 10,60/dia",
+      "bolsa_estimativa_faixa": "R$ 1.547,15/mês (valor oficial 20h/sem)",
+      "beneficios_padrao": ["Auxílio-transporte (R$ 10,60/dia)", "Recesso remunerado", "Jornada reduzida (4h/dia)"],
+      "score_base": { "aprendizado": 9.3, "crescimento": 7.1, "efetivacao": 2.0 }
+    },
+    {
+      "chave": "trt4",
+      "nome_exibicao": "TRT4 / Justiça do Trabalho do RS",
+      "aliases": ["trt4", "trt-4", "trt-rs", "justica do trabalho"],
+      "natureza": "Pública",
+      "segmento": "Poder Judiciário Federal (Trabalhista)",
+      "porte": "Tribunal Regional do Trabalho",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota específica do TRT4 no Glassdoor não disponível via coleta pública; consulte avaliações pelo link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=TRT4",
+        "destaques_verificados": [
+          "Valores oficiais divulgados no portal do TRT4: R$ 1.317,60 (4h/dia) ou R$ 1.976,40 (6h/dia) + auxílio-transporte."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Portal de Estágios — TRT4",
+            "url": "https://www.trt4.jus.br/portais/trt4/estagios"
+          }
+        ]
+      },
+      "bolsa_oficial_graduacao": "R$ 1.317,60 (4h/dia) ou R$ 1.976,40 (6h/dia) + auxílio-transporte",
+      "bolsa_estimativa_faixa": "R$ 1.317,60 a R$ 1.976,40/mês (valores oficiais)",
+      "beneficios_padrao": ["Auxílio-transporte", "Recesso remunerado"],
+      "score_base": { "aprendizado": 9.1, "crescimento": 7.0, "efetivacao": 2.0 }
+    },
+    {
+      "chave": "tjrs",
+      "nome_exibicao": "TJRS / Tribunal de Justiça do RS",
+      "aliases": ["tjrs", "tj-rs", "tribunal de justica do rio grande do sul", "poder judiciario do rs"],
+      "natureza": "Pública",
+      "segmento": "Poder Judiciário Estadual",
+      "porte": "Tribunal Estadual",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota específica do TJRS no Glassdoor não disponível via coleta pública. No mesmo segmento, tribunais estaduais (TJPR 4,6/5, TJMG 4,3/5, TJSP 4,3/5) figuram entre os mais bem avaliados por estagiários no ranking histórico do Glassdoor.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=TJRS",
+        "destaques_verificados": [
+          "Edital descentralizado de 2026 registra bolsa-auxílio de R$ 10,26/hora para graduação; programa de Residência Jurídica divulgado com bolsa aproximada de R$ 4.000/mês (incluindo VR/VT)."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página de Estágios — TJRS",
+            "url": "https://www.tjrs.jus.br/novo/institucional/concursos-e-processos-seletivos/estagios/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 10,26/h (~R$ 1.330/mês 30h) + VR/VT conforme edital oficial",
+      "beneficios_padrao": ["Auxílio-alimentação", "Auxílio-transporte", "Recesso remunerado"],
+      "score_base": { "aprendizado": 9.0, "crescimento": 6.8, "efetivacao": 2.0 }
+    },
+    {
+      "chave": "banrisul",
+      "nome_exibicao": "Banrisul",
+      "aliases": ["banrisul"],
+      "natureza": "Pública",
+      "segmento": "Banco estadual (sociedade de economia mista)",
+      "porte": "Grande (sede em Porto Alegre)",
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": 4.3,
+        "glassdoor_resumo": "Nota 4,3/5 no ranking Glassdoor de Melhores Empresas para Estagiar no Brasil (publicado pelo Guia do Estudante / Abril).",
+        "glassdoor_url": "https://guiadoestudante.abril.com.br/orientacao-profissional/as-25-melhores-empresas-para-estagiar-no-brasil-segundo-os-estagiarios/",
+        "destaques_verificados": [
+          "Listada entre as 25 melhores empresas para estagiar no Brasil segundo avaliações de estagiários no Glassdoor (4,3/5)."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Levantamento Glassdoor (via Guia do Estudante / Abril)",
+            "texto": "Reconhecido por estagiários pela boa avaliação geral (4,3/5) em levantamento nacional com mínimo de 30 avaliações por empresa (referência histórica 2019/2020).",
+            "url": "https://guiadoestudante.abril.com.br/orientacao-profissional/as-25-melhores-empresas-para-estagiar-no-brasil-segundo-os-estagiarios/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Ranking Glassdoor — 25 melhores empresas para estagiar (Guia do Estudante)",
+            "url": "https://guiadoestudante.abril.com.br/orientacao-profissional/as-25-melhores-empresas-para-estagiar-no-brasil-segundo-os-estagiarios/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.500/mês (estimativa para setor bancário em POA)",
+      "beneficios_padrao": ["VR/VA", "Auxílio-transporte"],
+      "score_base": { "aprendizado": 8.2, "crescimento": 7.6, "efetivacao": 3.5 }
+    },
+    {
+      "chave": "sicredi",
+      "nome_exibicao": "Sicredi",
+      "aliases": ["sicredi"],
+      "natureza": "Privada",
+      "segmento": "Instituição financeira cooperativa",
+      "porte": "Grande (sede nacional em Porto Alegre)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está disponível via coleta pública; conta com 333+ avaliações registradas no Indeed Brasil.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/Sicredi-Avalia%C3%A7%C3%B5es-E625455.htm",
+        "destaques_verificados": [
+          "Centro Administrativo sediado em Porto Alegre com programas recorrentes de estágio e forte cultura cooperativa.",
+          "Mais de 333 avaliações de colaboradores registradas no Indeed Brasil."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Perfil e avaliações — Sicredi (Indeed Brasil)",
+            "url": "https://br.indeed.com/cmp/Sicredi/jobs"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.600/mês (estimativa para cooperativa financeira em POA)",
+      "beneficios_padrao": ["VR/VA", "Auxílio-transporte"],
+      "score_base": { "aprendizado": 8.5, "crescimento": 8.6, "efetivacao": 8.4 }
+    },
+    {
+      "chave": "qca",
+      "nome_exibicao": "Queiroz Cavalcanti Advocacia (QCA)",
+      "aliases": ["queiroz cavalcanti", "qca"],
+      "natureza": "Privada",
+      "segmento": "Escritório de advocacia empresarial",
+      "porte": "Grande (atuação nacional)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não disponível via coleta pública; consulte o link direto para relatos atualizados.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Queiroz%20Cavalcanti%20Advocacia",
+        "destaques_verificados": [
+          "Escritório com forte uso de tecnologia jurídica e benefícios divulgados nas vagas: ajuda de custo, seguro de vida, Gympass, day off de aniversário e apoio emocional (Moodar)."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — QCA (Gupy)",
+            "url": "https://qca.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.300 a R$ 2.000/mês (estimativa para escritório nacional de grande porte)",
+      "beneficios_padrao": ["Ajuda de custo", "Seguro de vida", "Gympass/Wellhub", "Day off de aniversário", "Moodar"],
+      "score_base": { "aprendizado": 7.6, "crescimento": 7.5, "efetivacao": 7.4 }
+    },
+    {
+      "chave": "lbca",
+      "nome_exibicao": "LBCA — Lee, Brock, Camargo Advogados",
+      "aliases": ["lbca", "lee, brock, camargo", "lee brock camargo"],
+      "natureza": "Privada",
+      "segmento": "Escritório de advocacia full-service",
+      "porte": "Grande (atuação nacional e vagas remotas)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não disponível via coleta pública; consulte o link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=LBCA%20Advogados",
+        "destaques_verificados": [
+          "Escritório nacional conhecido pela oferta recorrente de posições jurídicas remotas e foco em contencioso, digital e consumidor."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — LBCA (Gupy)",
+            "url": "https://lbca.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.400 a R$ 2.200/mês (estimativa para banca nacional)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 7.9, "crescimento": 7.8, "efetivacao": 7.6 }
+    },
+    {
+      "chave": "grupo-villela",
+      "nome_exibicao": "GrupoVillela",
+      "aliases": ["grupovillela", "villela brasil bank", "villelabrasilbank", "villela"],
+      "natureza": "Privada",
+      "segmento": "Consultoria jurídica / fintech bancária",
+      "porte": "Médio/Grande (atuação em POA)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto antes de se candidatar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=GrupoVillela",
+        "destaques_verificados": [
+          "Recruta ativamente estagiários de Direito em Porto Alegre para áreas como Bancário e Onboarding jurídico."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — GrupoVillela (Gupy)",
+            "url": "https://villelabrasilbank.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.200 a R$ 1.800/mês (estimativa para estágio jurídico corporativo em POA)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 7.2, "crescimento": 7.3, "efetivacao": 7.2 }
+    },
+    {
+      "chave": "capemisa",
+      "nome_exibicao": "CAPEMISA Seguradora e Capitalização",
+      "aliases": ["capemisa"],
+      "natureza": "Privada",
+      "segmento": "Seguradora e capitalização",
+      "porte": "Grande (atuação nacional)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto para relatos de colaboradores.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=CAPEMISA",
+        "destaques_verificados": [
+          "Empresa regulada do setor de seguros e capitalização com histórico de vagas de estágio jurídico em modelo remoto."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página de carreiras — CAPEMISA (Gupy)",
+            "url": "https://capemisa.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.400 a R$ 2.100/mês (estimativa para jurídico interno de seguradora)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 7.8, "crescimento": 7.7, "efetivacao": 7.5 }
+    },
+    {
+      "chave": "roit",
+      "nome_exibicao": "ROIT",
+      "aliases": ["roit"],
+      "natureza": "Privada",
+      "segmento": "Tech / inteligência contábil e tributária",
+      "porte": "Médio (startup/scale-up em crescimento)",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=ROIT",
+        "destaques_verificados": [
+          "Empresa de tecnologia focada em automação tributária e reforma tributária, com atuação em modelo remoto."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Portal de carreiras — ROIT",
+            "url": "https://roit-vagas.factorialhr.com.br/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.400 a R$ 2.200/mês (estimativa para jurídico/tributário em tech remota)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 8.4, "crescimento": 8.2, "efetivacao": 7.8 }
+    },
+    {
+      "chave": "ativa-gr",
+      "nome_exibicao": "Ativa GR",
+      "aliases": ["ativa gr", "ativagr"],
+      "natureza": "Privada",
+      "segmento": "Gestão de riscos e logística",
+      "porte": "Médio",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Ativa%20GR",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página de carreiras — Ativa GR (Gupy)",
+            "url": "https://ativagr.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.200 a R$ 1.700/mês (estimativa para estágio jurídico interno remoto)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 7.1, "crescimento": 6.9, "efetivacao": 7.0 }
+    },
+    {
+      "chave": "vms-advogados",
+      "nome_exibicao": "Verissimo, Moreira & Simas Advogados",
+      "aliases": ["verissimo, moreira", "verissimo moreira", "vms advogados", "vmsadvogados"],
+      "natureza": "Privada",
+      "segmento": "Escritório de advocacia (contencioso e controladoria)",
+      "porte": "Médio/Grande",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Verissimo%20Moreira%20Simas",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Portal de vagas — VMS Advogados",
+            "url": "https://vmsadvogados.vagas.solides.com.br/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.100 a R$ 1.600/mês (estimativa para contencioso de volume remoto)",
+      "beneficios_padrao": [],
+      "score_base": { "aprendizado": 6.8, "crescimento": 6.7, "efetivacao": 7.0 }
+    }
+  ]
+}

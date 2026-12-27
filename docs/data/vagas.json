@@ -1,0 +1,3055 @@
+{
+  "meta": {
+    "titulo": "Radar de Estágios em Direito",
+    "escopo": "Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
+    "atualizado_em": "2026-12-27T01:49:49-03:00",
+    "atualizado_br": "27/12/2026 às 01:49 (Brasília)",
+    "data_referencia": "2026-12-27",
+    "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
+    "total_ativas": 27,
+    "novas_hoje": 27,
+    "total_poa": 21,
+    "total_remoto": 6,
+    "total_publicas": 4,
+    "total_privadas": 23,
+    "formula_score": "Nota Geral (0–10) = 40% Aprendizado + 30% Crescimento + 30% Efetivação (estimativa transparente). Em órgãos públicos, efetivação direta é limitada (concurso público).",
+    "fontes": [
+      {
+        "nome": "Gupy (Busca Global + 18 páginas de carreira)",
+        "url": "https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito",
+        "status": "ok",
+        "encontradas_brutas": 1098,
+        "aprovadas": 19,
+        "observacao": "19 vagas válidas de 1098 coletadas (0 falhas parciais)."
+      },
+      {
+        "nome": "Remotar (API JSON Pública — 100% Remoto)",
+        "url": "https://remotar.com.br/",
+        "status": "ok",
+        "encontradas_brutas": 275,
+        "aprovadas": 5,
+        "observacao": "5 vagas remotas de estágio em Direito entre 275 verificadas."
+      },
+      {
+        "nome": "CIEE-RS (Porto Alegre — 1ª página SSR de maior bolsa)",
+        "url": "https://cieers.org.br/conjuntos/vagas?cidades=14",
+        "status": "ok",
+        "encontradas_brutas": 20,
+        "aprovadas": 2,
+        "observacao": "2 vagas jurídicas filtradas entre 20 listadas na página inicial do CIEE-RS POA (ordenadas por maior bolsa)."
+      },
+      {
+        "nome": "Defensoria Pública do RS (DPE-RS)",
+        "url": "https://estagios.defensoria.rs.def.br/site",
+        "status": "ok",
+        "encontradas_brutas": 561,
+        "aprovadas": 4,
+        "observacao": "4 editais abertos de Direito em Porto Alegre (entre 561 editais no portal)."
+      },
+      {
+        "nome": "TRF4 / Justiça Federal (Porto Alegre)",
+        "url": "https://www.trf4.jus.br/estagioportoalegre",
+        "status": "sem_editais_abertos",
+        "encontradas_brutas": 0,
+        "aprovadas": 0,
+        "observacao": "Consultado com sucesso: nenhum edital com inscrições abertas em Porto Alegre hoje."
+      },
+      {
+        "nome": "Ministério Público do RS (MPRS — Porto Alegre)",
+        "url": "https://www.mprs.mp.br/concursos/estagiario/comarcas/96/",
+        "status": "monitorado_com_pdf",
+        "encontradas_brutas": 127,
+        "aprovadas": 0,
+        "observacao": "127 editais publicados em 2026 para POA (prazos em PDF; consulte diretamente para conferência)."
+      },
+      {
+        "nome": "TJRS (Estágios)",
+        "url": "https://www.tjrs.jus.br/novo/institucional/concursos-e-processos-seletivos/estagios/",
+        "status": "monitoramento_link_oficial",
+        "encontradas_brutas": 0,
+        "aprovadas": 0,
+        "observacao": "Portal institucional sujeito a timeout fora do Brasil; acompanhe pelo link oficial."
+      },
+      {
+        "nome": "TRT4 (Justiça do Trabalho RS)",
+        "url": "https://www.trt4.jus.br/portais/trt4/estagios",
+        "status": "monitoramento_link_oficial",
+        "encontradas_brutas": 0,
+        "aprovadas": 0,
+        "observacao": "Protegido por firewall institucional (HTTP 403); mantido como link oficial de consulta."
+      },
+      {
+        "nome": "PGE-RS (Procuradoria-Geral do Estado)",
+        "url": "https://www.pge.rs.gov.br/estagios",
+        "status": "monitoramento_link_oficial",
+        "encontradas_brutas": 0,
+        "aprovadas": 0,
+        "observacao": "Link oficial para consulta de editais estaduais de graduação e pós-graduação."
+      },
+      {
+        "nome": "CIEE Nacional — Processos Públicos (AGU, órgãos federais)",
+        "url": "https://pp.ciee.org.br/vitrine/processos-seletivos/publico",
+        "status": "monitoramento_link_oficial",
+        "encontradas_brutas": 0,
+        "aprovadas": 0,
+        "observacao": "Consulte editais públicos federais (AGU, ministérios e autarquias)."
+      }
+    ]
+  },
+  "vagas": [
+    {
+      "id": "gupy:12981463",
+      "chave_plataforma": "gupy:12981463",
+      "titulo": "Estágio em Direito - Trabalhista - Porto Alegre",
+      "instituicao": {
+        "nome": "Souto Correa Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service",
+        "porte": "Grande (300+ profissionais)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.800 a R$ 2.800/mês (estimativa de mercado POA para banca full-service de grande porte)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "VR/VA flexível (Caju)",
+          "Vale-refeição (VR)",
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT",
+          "Apoio psicológico / bem-estar",
+          "Treinamentos / academia interna",
+          "Competições de arbitragem",
+          "Avaliação de desempenho / feedback"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "Não informado — estimativa padrão Lei 11.788/08: 20h a 30h semanais (4h ou 6h/dia)",
+        "tipo": "estimativa"
+      },
+      "requisitos": {
+        "resumo": "Estudantes de Direito a partir  5° semestre",
+        "lista": [
+          "Estudantes de Direito a partir  5° semestre",
+          "Disponibilidade para atuação no modelo híbrido em Porto Alegre - RS"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Elaboração de petições em processos administrativos e judiciais de clientes nacionais e multinacionais, inclusive em demandas de alta complexidade e ações civis públicas",
+          "Organização e acompanhamento de audiências administrativas e judiciais, inclusive na preparação da estratégia",
+          "Pesquisa de doutrina e jurisprudência para elaboração de teses, memorandos e pareceres para clientes nacionais e multinacionais",
+          "Elaboração de relatórios gerenciais, inclusive em inglês."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Elaborar minutas de defesas, manifestações simples e recursos trabalhistas (PJe).",
+          "Pesquisar jurisprudência do TRT4 e TST sobre temas recorrentes (jornada, vínculo, danos).",
+          "Organizar documentos e roteiro de audiências para os advogados da equipe.",
+          "Atualizar sistemas jurídicos e relatórios gerenciais de risco e contingência."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Vem pro Souto Correa!\nNascemos em 2013 e hoje somos um escritório full-service reconhecido pelos principais rankings jurídicos globais, focado nas pessoas e proativo na promoção da diversidade no ambiente corporativo. No Souto Correa você encontrará um escritório com mais de 300 profissionais engajados para inovar em soluções jurídicas com foco no que importa.\nA equipe de trabalhista tem experiência em contencioso judicial e administrativo, abrangendo a condução de reclamatórias trabalhistas ordinárias e ações judiciais de maior complexidade e ",
+      "prazo_iso": "2027-01-04",
+      "prazo_label": "04/01/2027",
+      "publicada_iso": "2026-12-03",
+      "link_candidatura": "https://soutocorrea.gupy.io/jobs/12981463",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://soutocorrea.gupy.io/jobs/12981463"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para consulta automatizada; consulte o link abaixo para avaliações recentes.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/Souto-Correa-Advogados-Avalia%C3%A7%C3%B5es-E1025614.htm",
+        "destaques_verificados": [
+          "Eleito escritório Mais Admirado no ranking Análise Advocacia em múltiplas especialidades do Direito.",
+          "Programa de estágio estruturado com Universidade Souto Correa, feedbacks periódicos e competições de arbitragem.",
+          "Benefícios padrão reportados nas vagas oficiais: VR/VA flexível (Caju), auxílio-transporte e programa Souto Cuida."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Rodrigo Saucedo — Advogado efetivado (Porto Alegre, página oficial de carreiras)",
+            "texto": "Relata apoio contínuo dos profissionais desde o início do estágio até a efetivação após quase 2 anos, destacando que o escritório enxerga nos estagiários o futuro da banca.",
+            "url": "https://soutocorrea.gupy.io/",
+            "tipo": "fato"
+          },
+          {
+            "autor": "Ana Carolina do Vale Gatti — Advogada efetivada (página oficial de carreiras)",
+            "texto": "Destaca exposição a casos desafiadores, incentivo a competições estudantis e ambiente de parceria durante os 2 anos de estágio.",
+            "url": "https://soutocorrea.gupy.io/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Souto Correa (Gupy)",
+            "url": "https://soutocorrea.gupy.io/"
+          },
+          {
+            "titulo": "Análise Advocacia — Souto Correa Mais Admirado",
+            "url": "https://analise.com/mercado-em-movimento/souto-correa-advogados-reforca-areas-de-compliance-e-oleo-gas"
+          },
+          {
+            "titulo": "Avaliações Infojobs — Souto Correa",
+            "url": "https://www.infojobs.com.br/souto-correa-advogados/availacoes"
+          }
+        ]
+      },
+      "area": "Direito do Trabalho",
+      "score": {
+        "nota_geral": 9.3,
+        "aprendizado": 9.6,
+        "crescimento": 9.5,
+        "efetivacao": 8.6,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:990112",
+      "chave_plataforma": "gupy:990112",
+      "titulo": "[Banco de Talentos - Estagiários (Jurídico)]",
+      "instituicao": {
+        "nome": "Lefosse Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service nacional",
+        "porte": "Muito grande (atuação nacional)"
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": true,
+      "remuneracao": {
+        "texto": "R$ 2.200 a R$ 3.500/mês (estimativa para banca tier-1 nacional)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Treinamentos / academia interna"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "Não informado — estimativa padrão Lei 11.788/08: 20h a 30h semanais (4h ou 6h/dia)",
+        "tipo": "estimativa"
+      },
+      "requisitos": {
+        "resumo": "Graduação em andamento em Direito",
+        "lista": [
+          "Graduação em andamento em Direito",
+          "Inglês Intermediário."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Buscamos profissionais que aliem profundo conhecimento   dos negócios de nossos clientes a um olhar diferenciado e rigor na busca das melhores soluções, tanto em operações domésticas quanto multijurisdicionais.",
+          "Oferecemos treinamento e desenvolvimento contínuos, plano de carreira e a oportunidade de atuar em casos complexos num ambiente motivador.",
+          "Se você não encontrou vaga na sua área, mas gostaria de fazer parte de nossa equipe, cadastre seu currículo em nosso Banco de Talentos.",
+          "Reforçamos que acreditamos na construção e no fortalecimento de ambientes plurais e inclusivos, razão pela qual todas as vagas abertas respeitam nosso compromisso com a diversidade."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação, doutrina e jurisprudência aplicada aos casos da equipe.",
+          "Redigir minutas de petições, notificações, contratos ou pareceres sob supervisão.",
+          "Controlar prazos, organizar dossiês digitais e alimentar sistemas jurídicos.",
+          "Acompanhar audiências e reuniões de alinhamento com os advogados orientadores."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Acreditamos na diversidade de ideias e de culturas como um caminho certo para impulsionar o pensamento criativo e estimular um ambiente favorável ao olhar inovador. Com um time de alta performance e especialistas nas mais diversas áreas do Direito, buscamos profissionais que aliem um profundo conhecimento dos negócios de nossos clientes a um olhar diferenciado para oferecer soluções singulares do mais alto nível de qualidade, sofisticação e rigor.\nFaça parte do nosso time!\nSiga nossa página para receber informações sobre o Lefosse Advogados.\nht",
+      "prazo_iso": "2026-12-31",
+      "prazo_label": "31/12/2026",
+      "publicada_iso": "2021-06-23",
+      "link_candidatura": "https://lefosse.gupy.io/jobs/990112",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://lefosse.gupy.io/jobs/990112"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 75% recomendam a um amigo; satisfação de 78% Carreira, 76% Remuneração & Benefícios, 74% Cultura, 70% Diversidade, 72% Alta Liderança e 64% Qualidade de Vida.",
+        "glassdoor_indicadores": {
+          "recomendacao": "75%",
+          "oportunidades_carreira": "78%",
+          "remuneracao_beneficios": "76%",
+          "cultura_valores": "74%",
+          "diversidade_inclusao": "70%",
+          "qualidade_vida": "64%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-nos-maiores-escritorios-do-brasil-lefosse/",
+        "destaques_verificados": [
+          "75% dos colaboradores recomendariam o escritório a um amigo e 65% têm perspectiva positiva de futuro (via Advoco Brasil / Glassdoor).",
+          "Distribuição de estrelas reportada: 29% (5★), 35% (4★), 20% (3★), 9% (2★), 7% (1★)."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Elogios aos benefícios, aprendizado e colaboração; principal crítica recai sobre transparência de critérios de promoção e bônus e equilíbrio de carga em períodos de pico.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-nos-maiores-escritorios-do-brasil-lefosse/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — Lefosse (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-nos-maiores-escritorios-do-brasil-lefosse/"
+          }
+        ]
+      },
+      "area": "Direito / Jurídico Geral",
+      "score": {
+        "nota_geral": 8.9,
+        "aprendizado": 9.7,
+        "crescimento": 9.0,
+        "efetivacao": 7.7,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos. Banco de talentos sem vaga imediata ou prazo fixo divulgado."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:13074155",
+      "chave_plataforma": "gupy:13074155",
+      "titulo": "Estagiário(a) em Direito - Tributário",
+      "instituicao": {
+        "nome": "TozziniFreire Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service nacional",
+        "porte": "Muito grande (55 áreas do Direito Empresarial)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito do 5º ao 7º semestre",
+        "lista": [
+          "Estar cursando Direito entre 5° ao 7° semestre",
+          "Disponibilidade para estagiar 6 horas por dia em modelo hibrido na nossa unidade em Porto Alegre",
+          "⁠O nível de inglês será avaliado conforme a necessidade da área de atuação."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [],
+        "atribuicoes_tipo": "nao_informado",
+        "exemplos_rotina": [
+          "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+          "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+          "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+          "Participar de reuniões internas para discutir estratégias fiscais de clientes."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Quem Somos:\nTozziniFreire é um escritório full-service com atuação em 55 áreas do Direito Empresarial. Nosso compromisso com a integridade, a responsabilidade social, a diversidade e a inclusão está expresso em nossa missão e é reforçado diariamente em nosso desempenho.\nPara nós é importante que o estagiário tenha iniciativa, vontade de aprender e se desenvolver, trabalhe de forma colaborativa e esteja atento as novas tendências do mercado jurídico.\nBolsa auxilio compatível com o mercado;\nVale-refeição e/ou vale-alimentação;\nAuxilio transporte;",
+      "prazo_iso": "2027-02-21",
+      "prazo_label": "21/02/2027",
+      "publicada_iso": "2026-12-23",
+      "link_candidatura": "https://tozzinifreire.gupy.io/jobs/13074155",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://tozzinifreire.gupy.io/jobs/13074155"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 82% Diversidade & Inclusão, 70% Cultura & Valores, 70% Remuneração & Benefícios, 62% Qualidade de Vida, 62% Oportunidades de Carreira e 60% Alta Liderança.",
+        "glassdoor_indicadores": {
+          "diversidade_inclusao": "82%",
+          "cultura_valores": "70%",
+          "remuneracao_beneficios": "70%",
+          "qualidade_vida": "62%",
+          "oportunidades_carreira": "62%",
+          "alta_lideranca": "60%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Forte reconhecimento em Diversidade & Inclusão (82% de satisfação segundo síntese de avaliações Glassdoor).",
+          "Atuação em 55 áreas empresariais com casos de alta complexidade e clientes multinacionais."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Pontos positivos: bom desenvolvimento técnico, ambiente diverso e remuneração competitiva. Pontos de atenção: alta carga de trabalho, prazos apertados e críticas sobre transparência nos critérios de progressão em algumas equipes.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — TozziniFreire (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          },
+          {
+            "titulo": "Página oficial de carreiras — TozziniFreire (Gupy)",
+            "url": "https://tozzinifreire.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito Tributário",
+      "score": {
+        "nota_geral": 8.7,
+        "aprendizado": 9.5,
+        "crescimento": 8.4,
+        "efetivacao": 7.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:13044215",
+      "chave_plataforma": "gupy:13044215",
+      "titulo": "Estagiário(a) em Direito - Trabalhista",
+      "instituicao": {
+        "nome": "TozziniFreire Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service nacional",
+        "porte": "Muito grande (55 áreas do Direito Empresarial)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito do 5º ao 7º semestre",
+        "lista": [
+          "Como requisitos básicos, você deve ter:",
+          "Estar cursando graduação Direito entre o 5º e 7º semestre",
+          "Disponibilidade para estagiar 6 horas por dia, de segunda a sexta; ⁠",
+          "O nível de inglês será avaliado conforme a necessidade da área de atuação."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Para nós, a diversidade é peça fundamental do sucesso.",
+          "Buscamos profissionais com interesse por grandes desafios, casos de alta complexidades, trabalho de forma colaborativa e esteja atento as novas tendências do mercado jurídico."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Elaborar minutas de defesas, manifestações simples e recursos trabalhistas (PJe).",
+          "Pesquisar jurisprudência do TRT4 e TST sobre temas recorrentes (jornada, vínculo, danos).",
+          "Organizar documentos e roteiro de audiências para os advogados da equipe.",
+          "Atualizar sistemas jurídicos e relatórios gerenciais de risco e contingência."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Quem Somos:\nTozziniFreire é um escritório full-service com atuação em 55 áreas do Direito Empresarial. Nosso compromisso com a integridade, a responsabilidade social, a diversidade e a inclusão está expresso em nossa missão e é reforçado diariamente em nosso desempenho.\nBolsa auxilio compatível com o mercado;\nVale-refeição e/ou vale-alimentação;\nAuxilio transporte;\nSeguro de vida.",
+      "prazo_iso": "2027-02-14",
+      "prazo_label": "14/02/2027",
+      "publicada_iso": "2026-12-16",
+      "link_candidatura": "https://tozzinifreire.gupy.io/jobs/13044215",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://tozzinifreire.gupy.io/jobs/13044215"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 82% Diversidade & Inclusão, 70% Cultura & Valores, 70% Remuneração & Benefícios, 62% Qualidade de Vida, 62% Oportunidades de Carreira e 60% Alta Liderança.",
+        "glassdoor_indicadores": {
+          "diversidade_inclusao": "82%",
+          "cultura_valores": "70%",
+          "remuneracao_beneficios": "70%",
+          "qualidade_vida": "62%",
+          "oportunidades_carreira": "62%",
+          "alta_lideranca": "60%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Forte reconhecimento em Diversidade & Inclusão (82% de satisfação segundo síntese de avaliações Glassdoor).",
+          "Atuação em 55 áreas empresariais com casos de alta complexidade e clientes multinacionais."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Pontos positivos: bom desenvolvimento técnico, ambiente diverso e remuneração competitiva. Pontos de atenção: alta carga de trabalho, prazos apertados e críticas sobre transparência nos critérios de progressão em algumas equipes.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — TozziniFreire (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          },
+          {
+            "titulo": "Página oficial de carreiras — TozziniFreire (Gupy)",
+            "url": "https://tozzinifreire.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito do Trabalho",
+      "score": {
+        "nota_geral": 8.7,
+        "aprendizado": 9.5,
+        "crescimento": 8.4,
+        "efetivacao": 7.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:13024018",
+      "chave_plataforma": "gupy:13024018",
+      "titulo": "Estagiário(a) em Direito - Contencioso Cível",
+      "instituicao": {
+        "nome": "TozziniFreire Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service nacional",
+        "porte": "Muito grande (55 áreas do Direito Empresarial)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito do 5º ao 7º semestre",
+        "lista": [
+          "Estar cursando Direito entre 5° ao 7° semestre",
+          "Disponibilidade para estagiar 6 horas por dia em modelo híbrido na nossa unidade em POA",
+          "⁠O nível de inglês será avaliado conforme a necessidade da área de atuação."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Como Estagiário (a) de Direito em Contencioso Cível você atuará em:",
+          "Elaboração de peças processuais (petições, recursos etc.)",
+          "Alimentar sistemas internos e do cliente",
+          "Auxiliar na realização de relatórios de auditorias",
+          "Contatar e diligenciar junto a órgãos públicos",
+          "Auxílio geral no dia a dia ao advogado."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Acompanhar publicações, andamentos e prazos em portais eletrônicos (eproc/PJe).",
+          "Elaborar minutas de petições intermediárias, contestações e recursos cíveis.",
+          "Conferir documentos, guias de custas e alimentar o sistema interno do escritório/cliente.",
+          "Pesquisar jurisprudência sobre responsabilidade civil, contratos e direito do consumidor."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Quem Somos:\nTozziniFreire é um escritório full-service com atuação em 55 áreas do Direito Empresarial. Nosso compromisso com a integridade, a responsabilidade social, a diversidade e a inclusão está expresso em nossa missão e é reforçado diariamente em nosso desempenho.\nPara nós é importante que o estagiário tenha iniciativa, vontade de aprender e se desenvolver, trabalhe de forma colaborativa e esteja atento as novas tendências do mercado jurídico.\nBolsa auxilio compatível com o mercado;\nVale-refeição e/ou vale-alimentação;\nAuxilio transporte;",
+      "prazo_iso": "2027-02-09",
+      "prazo_label": "09/02/2027",
+      "publicada_iso": "2026-12-11",
+      "link_candidatura": "https://tozzinifreire.gupy.io/jobs/13024018",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://tozzinifreire.gupy.io/jobs/13024018"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 82% Diversidade & Inclusão, 70% Cultura & Valores, 70% Remuneração & Benefícios, 62% Qualidade de Vida, 62% Oportunidades de Carreira e 60% Alta Liderança.",
+        "glassdoor_indicadores": {
+          "diversidade_inclusao": "82%",
+          "cultura_valores": "70%",
+          "remuneracao_beneficios": "70%",
+          "qualidade_vida": "62%",
+          "oportunidades_carreira": "62%",
+          "alta_lideranca": "60%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Forte reconhecimento em Diversidade & Inclusão (82% de satisfação segundo síntese de avaliações Glassdoor).",
+          "Atuação em 55 áreas empresariais com casos de alta complexidade e clientes multinacionais."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Pontos positivos: bom desenvolvimento técnico, ambiente diverso e remuneração competitiva. Pontos de atenção: alta carga de trabalho, prazos apertados e críticas sobre transparência nos critérios de progressão em algumas equipes.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — TozziniFreire (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          },
+          {
+            "titulo": "Página oficial de carreiras — TozziniFreire (Gupy)",
+            "url": "https://tozzinifreire.gupy.io/"
+          }
+        ]
+      },
+      "area": "Contencioso Cível / Consumidor",
+      "score": {
+        "nota_geral": 8.7,
+        "aprendizado": 9.5,
+        "crescimento": 8.4,
+        "efetivacao": 7.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:13015934",
+      "chave_plataforma": "gupy:13015934",
+      "titulo": "Estagiário(a) de Direito | Consumidor | POA",
+      "instituicao": {
+        "nome": "Silveiro Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service",
+        "porte": "Grande (sede tradicional em Porto Alegre, 66+ anos)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.600 a R$ 2.500/mês (estimativa de mercado POA para banca full-service)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito (4° semestre)",
+        "lista": [
+          "Buscamos estudantes que estejam cursando Direito, preferencialmente no 4° semestre",
+          "Conhecimento básico em Inglês",
+          "Ofertamos: VT, VA e Plano de desenvolvimento de carreira."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Apoio na elaboração de peças processuais, organizando fatos e documentos",
+          "Elaboração de primeiras minutas e documentos jurídicos",
+          "Pesquisas jurídicas e jurisprudenciais",
+          "Acompanhamentos processuais",
+          "Controle de prazos e pendências da equipe."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Acompanhar publicações, andamentos e prazos em portais eletrônicos (eproc/PJe).",
+          "Elaborar minutas de petições intermediárias, contestações e recursos cíveis.",
+          "Conferir documentos, guias de custas e alimentar o sistema interno do escritório/cliente.",
+          "Pesquisar jurisprudência sobre responsabilidade civil, contratos e direito do consumidor."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Estamos com vaga para a área de CONSUMIDOR  em Porto Alegre/RS.\nNão temos apenas um programa de estágio. Temos uma Escola da Advocacia (EAJCS). Em nosso escritório, os estagiários(as) recebem acompanhamento constante de profissionais de excelência e aprendem, desde o primeiro dia de estágio, a advogar do nosso jeito, indo Muito Além do Direito.\nPara isso, o Escritório preocupa-se com a criação de um ambiente de aprendizado, pessoal e profissional, com foco na formação, acompanhamento, avaliação e integração, a fim de atrair, manter e aprimorar ",
+      "prazo_iso": "2027-01-11",
+      "prazo_label": "11/01/2027",
+      "publicada_iso": "2026-12-10",
+      "link_candidatura": "https://silveiroadvogados.gupy.io/jobs/13015934",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://silveiroadvogados.gupy.io/jobs/13015934"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não disponível via coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Silveiro%20Advogados",
+        "destaques_verificados": [
+          "Eleito escritório Mais Admirado no Análise Advocacia em diversas especialidades e setores econômicos.",
+          "2º lugar no Prêmio Lumen CESA em Boas Práticas de Gestão (iniciativa de desenvolvimento intelectual, profissional e pessoal da equipe).",
+          "Estrutura de governança modernizada com Comitê de Compliance, Comitê de Diversidade, Ouvidoria e DPO."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Registro institucional — Migalhas (2023)",
+            "texto": "Gestão enfatiza atuação colaborativa, ética e capacitação contínua da equipe em modelo lockstep de performance.",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Silveiro (Gupy)",
+            "url": "https://silveiroadvogados.gupy.io/"
+          },
+          {
+            "titulo": "Prêmio Lumen CESA — Boas Práticas de Gestão (Análise Editorial)",
+            "url": "https://analise.com/mercado-em-movimento/escritorios-mais-admirados-recebem-premiacao-por-boas-praticas-de-gestao"
+          },
+          {
+            "titulo": "Migalhas — Governança e expansão Silveiro Advogados",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao"
+          }
+        ]
+      },
+      "area": "Contencioso Cível / Consumidor",
+      "score": {
+        "nota_geral": 8.7,
+        "aprendizado": 9.3,
+        "crescimento": 8.6,
+        "efetivacao": 8.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12871290",
+      "chave_plataforma": "gupy:12871290",
+      "titulo": "Estagiário de Direito | Empresarial M&A",
+      "instituicao": {
+        "nome": "TozziniFreire Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service nacional",
+        "porte": "Muito grande (55 áreas do Direito Empresarial)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Auxílio-transporte / VT"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito a partir do 5º semestre",
+        "lista": [
+          "Cursando a partir do 5° semestre do curso de Direito",
+          "Inglês avançado",
+          "Disponibilidade para atuar 6h por dia"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Suporte para os advogados e sócios da equipe nas operações e trabalho do dia a dia."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Apoiar auditoria jurídica (due diligence) revisando contratos e atos societários.",
+          "Elaborar minutas de atas, alterações contratuais e checklists de fechamento de operações.",
+          "Pesquisar temas societários e regulatórios (Lei das S.A., CVM, Código Civil).",
+          "Comunicar-se com advogados e eventualmente clientes em operações estratégicas."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Buscamos um estagiário com interesse por grandes desafios, casos de alta complexidades, trabalho de forma colaborativa e esteja atento as novas tendências do mercado jurídico.\nQUEM SOMOS\nTozziniFreire é um escritório full-service com atuação em 55 áreas do Direito Empresarial. Nosso compromisso com a integridade, a responsabilidade social, a diversidade e a inclusão está expresso em nossa missão e é reforçado diariamente em nosso desempenho.\nNOSSA ATUAÇÃO\nNossa equipe de Empresarial / M&A lida com assuntos relacionados aos mais diversos setores",
+      "prazo_iso": "2027-01-10",
+      "prazo_label": "10/01/2027",
+      "publicada_iso": "2026-11-11",
+      "link_candidatura": "https://tozzinifreire.gupy.io/jobs/12871290",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://tozzinifreire.gupy.io/jobs/12871290"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 82% Diversidade & Inclusão, 70% Cultura & Valores, 70% Remuneração & Benefícios, 62% Qualidade de Vida, 62% Oportunidades de Carreira e 60% Alta Liderança.",
+        "glassdoor_indicadores": {
+          "diversidade_inclusao": "82%",
+          "cultura_valores": "70%",
+          "remuneracao_beneficios": "70%",
+          "qualidade_vida": "62%",
+          "oportunidades_carreira": "62%",
+          "alta_lideranca": "60%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Forte reconhecimento em Diversidade & Inclusão (82% de satisfação segundo síntese de avaliações Glassdoor).",
+          "Atuação em 55 áreas empresariais com casos de alta complexidade e clientes multinacionais."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Pontos positivos: bom desenvolvimento técnico, ambiente diverso e remuneração competitiva. Pontos de atenção: alta carga de trabalho, prazos apertados e críticas sobre transparência nos critérios de progressão em algumas equipes.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — TozziniFreire (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          },
+          {
+            "titulo": "Página oficial de carreiras — TozziniFreire (Gupy)",
+            "url": "https://tozzinifreire.gupy.io/"
+          }
+        ]
+      },
+      "area": "Empresarial / Societário & M&A",
+      "score": {
+        "nota_geral": 8.7,
+        "aprendizado": 9.5,
+        "crescimento": 8.4,
+        "efetivacao": 7.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:13074670",
+      "chave_plataforma": "gupy:13074670",
+      "titulo": "Estagiário(a) de Direito | PI & Digital | POA",
+      "instituicao": {
+        "nome": "Silveiro Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service",
+        "porte": "Grande (sede tradicional em Porto Alegre, 66+ anos)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.600 a R$ 2.500/mês (estimativa de mercado POA para banca full-service)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito a partir do 5º semestre",
+        "lista": [
+          "Buscamos estudantes que estejam cursando Direito, a partir do 5° semestre",
+          "Interesse em aprender sobre LGPD e Direito Digital",
+          "Conhecimento intermediário em Inglês",
+          "Ofertamos: VT, VA e Plano de desenvolvimento de carreira."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Apoio em atividades consultivas relacionadas à Proteção de Dados.",
+          "Mapeamento de operações de tratamento de dados pessoais",
+          "Acompanhamento de reuniões com clientes",
+          "Elaboração de respostas a consultas",
+          "Revisão de contratos"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Revisar termos de uso, políticas de privacidade e cláusulas de proteção de dados (LGPD).",
+          "Pesquisar jurisprudência sobre marcas, direitos autorais, IA e responsabilidade em plataformas.",
+          "Apoiar respostas a notificações extrajudiciais e consultivo de contratos de tecnologia.",
+          "Monitorar regulações da ANPD e tendências de direito digital."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Estamos com vaga para a área de PROPRIEDADE INTELECTUAL & DIREITO DIGITAL  em Porto Alegre/RS.\nNão temos apenas um programa de estágio. Temos uma Escola da Advocacia (EAJCS). Em nosso escritório, os estagiários(as) recebem acompanhamento constante de profissionais de excelência e aprendem, desde o primeiro dia de estágio, a advogar do nosso jeito, indo Muito Além do Direito.\nPara isso, o Escritório preocupa-se com a criação de um ambiente de aprendizado, pessoal e profissional, com foco na formação, acompanhamento, avaliação e integração, a fim",
+      "prazo_iso": "2027-02-05",
+      "prazo_label": "05/02/2027",
+      "publicada_iso": "2026-12-23",
+      "link_candidatura": "https://silveiroadvogados.gupy.io/jobs/13074670",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://silveiroadvogados.gupy.io/jobs/13074670"
+        },
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://silveiroadvogados.gupy.io/jobs/13041996"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não disponível via coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Silveiro%20Advogados",
+        "destaques_verificados": [
+          "Eleito escritório Mais Admirado no Análise Advocacia em diversas especialidades e setores econômicos.",
+          "2º lugar no Prêmio Lumen CESA em Boas Práticas de Gestão (iniciativa de desenvolvimento intelectual, profissional e pessoal da equipe).",
+          "Estrutura de governança modernizada com Comitê de Compliance, Comitê de Diversidade, Ouvidoria e DPO."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Registro institucional — Migalhas (2023)",
+            "texto": "Gestão enfatiza atuação colaborativa, ética e capacitação contínua da equipe em modelo lockstep de performance.",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Silveiro (Gupy)",
+            "url": "https://silveiroadvogados.gupy.io/"
+          },
+          {
+            "titulo": "Prêmio Lumen CESA — Boas Práticas de Gestão (Análise Editorial)",
+            "url": "https://analise.com/mercado-em-movimento/escritorios-mais-admirados-recebem-premiacao-por-boas-praticas-de-gestao"
+          },
+          {
+            "titulo": "Migalhas — Governança e expansão Silveiro Advogados",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao"
+          }
+        ]
+      },
+      "area": "PI, Direito Digital & LGPD",
+      "score": {
+        "nota_geral": 8.5,
+        "aprendizado": 8.9,
+        "crescimento": 8.6,
+        "efetivacao": 8.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Pontuação estimada com base no perfil da instituição, área de atuação e informações publicadas."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "remotar:171540",
+      "chave_plataforma": "remotar:171540",
+      "titulo": "Estágio Jurídico Tributário",
+      "instituicao": {
+        "nome": "ROIT",
+        "natureza": "Privada",
+        "segmento": "Tech / inteligência contábil e tributária",
+        "porte": "Médio (startup/scale-up em crescimento)"
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.400 a R$ 2.200/mês (estimativa para jurídico/tributário em tech remota)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [],
+        "tipo": "estimativa",
+        "observacao": "Não detalhados na vaga — confirme na entrevista (pela Lei do Estágio, auxílio-transporte e recesso remunerado são obrigatórios)."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito do 5º ao 8º semestre",
+        "lista": [
+          "Auxiliar na elaboração de peças processuais, pareceres e documentos jurídicos relacionados ao contencioso tributário judicial e administrativo",
+          "Realizar pesquisas legislativas, doutrinárias e jurisprudenciais específicas na área tributária",
+          "Elaborar relatórios sobre casos em andamento",
+          "Atualizar sistemas internos e informações processuais",
+          "Apoiar no mapeamento estratégico de oportunidades tributárias"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Auxiliar na elaboração de peças processuais, pareceres e documentos jurídicos relacionados ao contencioso tributário judicial e administrativo",
+          "Realizar pesquisas legislativas, doutrinárias e jurisprudenciais específicas na área tributária",
+          "Elaborar relatórios sobre casos em andamento",
+          "Atualizar sistemas internos e informações processuais",
+          "Apoiar no mapeamento estratégico de oportunidades tributárias"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+          "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+          "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+          "Participar de reuniões internas para discutir estratégias fiscais de clientes."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Estamos em busca de uma pessoa estagiária para atuar com Direito Tributário , com foco em contencioso judicial e administrativo. Se você tem interesse em aprofundar seus conhecimentos técnicos, gosta de pesquisa jurídica e quer vivenciar a prática estratégica da área tributária, essa oportunidade é para você.\nResponsabilidades\nAuxiliar na elaboração de peças processuais, pareceres e documentos jurídicos relacionados ao contencioso tributário judicial e administrativo;\nRealizar pesquisas legislativas, doutrinárias e jurisprudenciais específicas ",
+      "prazo_iso": null,
+      "prazo_label": "Não informado (enquanto aberta)",
+      "publicada_iso": "2026-11-16",
+      "link_candidatura": "https://roit-vagas.factorialhr.com.br/job_posting/estagio-juridico-tributario-333702?utm_source=remotar",
+      "fontes": [
+        {
+          "nome": "Remotar (API Pública)",
+          "url": "https://remotar.com.br/job/171540"
+        },
+        {
+          "nome": "Link externo de candidatura",
+          "url": "https://roit-vagas.factorialhr.com.br/job_posting/estagio-juridico-tributario-333702?utm_source=remotar"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=ROIT",
+        "destaques_verificados": [
+          "Empresa de tecnologia focada em automação tributária e reforma tributária, com atuação em modelo remoto."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Portal de carreiras — ROIT",
+            "url": "https://roit-vagas.factorialhr.com.br/"
+          }
+        ]
+      },
+      "area": "Direito Tributário",
+      "score": {
+        "nota_geral": 8.4,
+        "aprendizado": 8.8,
+        "crescimento": 8.4,
+        "efetivacao": 7.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:7562896",
+      "chave_plataforma": "gupy:7562896",
+      "titulo": "Banco de Talentos | Estagiário(a) em Direito",
+      "instituicao": {
+        "nome": "TozziniFreire Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service nacional",
+        "porte": "Muito grande (55 áreas do Direito Empresarial)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Híbrido",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": true,
+      "remuneracao": {
+        "texto": "R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito do 5º ao 7º semestre",
+        "lista": [
+          "Estar cursando graduação Direito entre o 5º e 7º semestre",
+          "Disponibilidade para estagiar 6 horas por dia, de segunda a sexta",
+          "⁠O nível de inglês será avaliado conforme a necessidade da área de atuação."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [],
+        "atribuicoes_tipo": "nao_informado",
+        "exemplos_rotina": [
+          "Apoiar auditoria jurídica (due diligence) revisando contratos e atos societários.",
+          "Elaborar minutas de atas, alterações contratuais e checklists de fechamento de operações.",
+          "Pesquisar temas societários e regulatórios (Lei das S.A., CVM, Código Civil).",
+          "Comunicar-se com advogados e eventualmente clientes em operações estratégicas."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Quem Somos:\nTozziniFreire é um escritório full-service com atuação em 55 áreas do Direito Empresarial. Nosso compromisso com a integridade, a responsabilidade social, a diversidade e a inclusão está expresso em nossa missão e é reforçado diariamente em nosso desempenho.\nBenefícios:\nVale-refeição e/ou vale-alimentação;\nAuxílio transporte;\nSeguro de vida em grupo.\nLocal: Porto Alegre/RS (modelo híbrido)",
+      "prazo_iso": "2035-12-23",
+      "prazo_label": "23/12/2035",
+      "publicada_iso": "2024-07-31",
+      "link_candidatura": "https://tozzinifreire.gupy.io/jobs/7562896",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://tozzinifreire.gupy.io/jobs/7562896"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Análise baseada em avaliações Glassdoor (fonte: Advoco Brasil): 82% Diversidade & Inclusão, 70% Cultura & Valores, 70% Remuneração & Benefícios, 62% Qualidade de Vida, 62% Oportunidades de Carreira e 60% Alta Liderança.",
+        "glassdoor_indicadores": {
+          "diversidade_inclusao": "82%",
+          "cultura_valores": "70%",
+          "remuneracao_beneficios": "70%",
+          "qualidade_vida": "62%",
+          "oportunidades_carreira": "62%",
+          "alta_lideranca": "60%"
+        },
+        "glassdoor_url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+        "destaques_verificados": [
+          "Forte reconhecimento em Diversidade & Inclusão (82% de satisfação segundo síntese de avaliações Glassdoor).",
+          "Atuação em 55 áreas empresariais com casos de alta complexidade e clientes multinacionais."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Síntese de avaliações Glassdoor (via Advoco Brasil)",
+            "texto": "Pontos positivos: bom desenvolvimento técnico, ambiente diverso e remuneração competitiva. Pontos de atenção: alta carga de trabalho, prazos apertados e críticas sobre transparência nos critérios de progressão em algumas equipes.",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Análise de avaliações Glassdoor — TozziniFreire (Advoco Brasil)",
+            "url": "https://advocobrasil.com.br/como-e-trabalhar-no-tozzini-freire/"
+          },
+          {
+            "titulo": "Página oficial de carreiras — TozziniFreire (Gupy)",
+            "url": "https://tozzinifreire.gupy.io/"
+          }
+        ]
+      },
+      "area": "Empresarial / Societário & M&A",
+      "score": {
+        "nota_geral": 8.2,
+        "aprendizado": 9.1,
+        "crescimento": 7.9,
+        "efetivacao": 7.3,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Banco de talentos sem vaga imediata ou prazo fixo divulgado."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:13031059",
+      "chave_plataforma": "gupy:13031059",
+      "titulo": "Estágio | Jurídico - Capitalização",
+      "instituicao": {
+        "nome": "CAPEMISA Seguradora e Capitalização",
+        "natureza": "Privada",
+        "segmento": "Seguradora e capitalização",
+        "porte": "Grande (atuação nacional)"
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.400 a R$ 2.100/mês (estimativa para jurídico interno de seguradora)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Plano de saúde",
+          "Plano odontológico",
+          "Gympass / Wellhub",
+          "Day off de aniversário"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "Não informado — estimativa padrão Lei 11.788/08: 20h a 30h semanais (4h ou 6h/dia)",
+        "tipo": "estimativa"
+      },
+      "requisitos": {
+        "resumo": "Direito a partir do 4º semestre",
+        "lista": [
+          "Cursando graduação em Direito a partir do 4° Período, com previsão de formatura a partir de 2028.2",
+          "Conhecimento de Pacote Office 365."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Elaboração de subsídios em razão de eventuais reclamações apresentadas",
+          "Análise da conformidade legal do material de comercialização dos títulos",
+          "Auxílio na elaboração e revisão de contratos."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação, doutrina e jurisprudência aplicada aos casos da equipe.",
+          "Redigir minutas de petições, notificações, contratos ou pareceres sob supervisão.",
+          "Controlar prazos, organizar dossiês digitais e alimentar sistemas jurídicos.",
+          "Acompanhar audiências e reuniões de alinhamento com os advogados orientadores."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "AS PESSOAS SEGURAS SÃO MAIS FELIZES!\nEsse pensamento é a essência que rege a  CAPEMISA  nesses mais de 60 anos de história. Somos um caso raro de Empresa que surgiu com o objetivo de gerar recursos para uma obra social, o Lar Fabiano de Cristo. Aqui Segurança e satisfação são sinônimos e só são plenos quando são compartilhados. Por isso, estamos sempre pensando em maneiras de proteger e valorizar nossa equipe. E o esforço se traduziu em resultados, de produtividade e na conquista do selo  GreatPlaceToWork .\nSe você quer estagiar em uma empresa ",
+      "prazo_iso": "2027-02-15",
+      "prazo_label": "15/02/2027",
+      "publicada_iso": "2026-12-18",
+      "link_candidatura": "https://capemisa.gupy.io/jobs/13031059",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://capemisa.gupy.io/jobs/13031059"
+        },
+        {
+          "nome": "Remotar (API Pública)",
+          "url": "https://remotar.com.br/job/177382"
+        },
+        {
+          "nome": "Link externo de candidatura",
+          "url": "https://capemisa.gupy.io/job/eyJqb2JJZCI6MTMwMzEwNTksInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto para relatos de colaboradores.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=CAPEMISA",
+        "destaques_verificados": [
+          "Empresa regulada do setor de seguros e capitalização com histórico de vagas de estágio jurídico em modelo remoto."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página de carreiras — CAPEMISA (Gupy)",
+            "url": "https://capemisa.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito / Jurídico Geral",
+      "score": {
+        "nota_geral": 7.7,
+        "aprendizado": 7.8,
+        "crescimento": 7.9,
+        "efetivacao": 7.5,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12976220",
+      "chave_plataforma": "gupy:12976220",
+      "titulo": "Estágio Jurídico - Peticionamento",
+      "instituicao": {
+        "nome": "GrupoVillela",
+        "natureza": "Privada",
+        "segmento": "Consultoria jurídica / fintech bancária",
+        "porte": "Médio/Grande (atuação em POA)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.500,00/mês",
+        "valor_num": 1500.0,
+        "tipo": "fato"
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida",
+          "Possibilidade de efetivação"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "09H AS 17H",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Graduação em andamento em Direito",
+        "lista": [
+          "Graduação em andamento em Direito",
+          "Conhecimento básico em Word e Excel",
+          "Boa comunicação escrita e verbal",
+          "Experiência com peticionamento e peças será um diferencial."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Auxiliar os advogados na rotina jurídica do escritório",
+          "Auxiliar na elaboração de petições, peças processuais e manifestações simples",
+          "Alimentar sistemas jurídicos e planilhas de controle processual",
+          "Apoiar pesquisas de legislação, jurisprudência e doutrina",
+          "Apoiar na análise de processos judiciais e administrativos."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+          "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+          "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+          "Participar de reuniões internas para discutir estratégias fiscais de clientes."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Empresa líder de grande porte focada em consultoria tributária com atuação no mercado há duas décadas. Ambiente colaborativo, voltado para o desenvolvimento e crescimento profissional. Buscamos profissionais motivados por desafio, com forte olhar para negócios e direcionado a identificar oportunidades e soluções.\nBolsa Auxilio de R$1.500,00 + VT/VR (R$35,81 por dia trabalhado);\nSeguro de Vida;\nBenefício de academia;\nConvênio com o SESC;\nEmpresa localizada na Zona Sul;\nHorário de estágio: 09h às 17h c/2h intervalo de Segunda à Sexta-feira;\nPossi",
+      "prazo_iso": "2027-01-31",
+      "prazo_label": "31/01/2027",
+      "publicada_iso": "2026-12-02",
+      "link_candidatura": "https://villelabrasilbank.gupy.io/jobs/12976220",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://villelabrasilbank.gupy.io/jobs/12976220"
+        }
+      ],
+      "possibilidade_efetivacao": true,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto antes de se candidatar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=GrupoVillela",
+        "destaques_verificados": [
+          "Recruta ativamente estagiários de Direito em Porto Alegre para áreas como Bancário e Onboarding jurídico."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — GrupoVillela (Gupy)",
+            "url": "https://villelabrasilbank.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito Tributário",
+      "score": {
+        "nota_geral": 7.6,
+        "aprendizado": 7.6,
+        "crescimento": 7.3,
+        "efetivacao": 7.9,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Vaga sinaliza explicitamente possibilidade de efetivação."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12805772",
+      "chave_plataforma": "gupy:12805772",
+      "titulo": "Estágio Direito - Trabalhista",
+      "instituicao": {
+        "nome": "GrupoVillela",
+        "natureza": "Privada",
+        "segmento": "Consultoria jurídica / fintech bancária",
+        "porte": "Médio/Grande (atuação em POA)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.500,00/mês",
+        "valor_num": 1500.0,
+        "tipo": "fato"
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida",
+          "Possibilidade de efetivação"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "09H AS 17H",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito a partir do 5º semestre",
+        "lista": [
+          "Estar cursando Direito, a partir do 5º semestre",
+          "Ter disponibilidade para estagiar por, no mínimo, 1 ano",
+          "Conhecimento em Direito do Trabalho",
+          "Boa redação jurídica e interesse em atuar com contencioso trabalhista.",
+          "Buscamos estudantes organizado(a), proativo(a), com boa comunicação, atenção aos detalhes e interesse em desenvolver conhecimentos práticos na elaboração de peças processuais e atuação na área trabalhista."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Elaborar petições de baixa e média complexidade, sempre com supervisão dos advogados",
+          "Auxiliar no acompanhamento processual, controle de prazos e protocolos eletrônicos",
+          "Realizar pesquisas jurídicas e apoiar na elaboração de relatórios",
+          "Organizar documentos e atualizar sistemas internos",
+          "Prestar suporte no atendimento aos clientes e às demandas administrativas da área."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Elaborar minutas de defesas, manifestações simples e recursos trabalhistas (PJe).",
+          "Pesquisar jurisprudência do TRT4 e TST sobre temas recorrentes (jornada, vínculo, danos).",
+          "Organizar documentos e roteiro de audiências para os advogados da equipe.",
+          "Atualizar sistemas jurídicos e relatórios gerenciais de risco e contingência."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Empresa líder de grande porte focada em consultoria tributária com atuação no mercado há duas décadas. Ambiente colaborativo, voltado para o desenvolvimento e crescimento profissional. Buscamos profissionais motivados por desafio, com forte olhar para negócios e direcionado a identificar oportunidades e soluções.\nBolsa-auxílio de R$ 1.500,00;\nVale-Transporte;\nVale-Refeição/Alimentação de R$ 35,81 por dia trabalhado;\nSeguro de Vida;\nBenefício academia;\nConvênio com o SESC;\nPossibilidade de efetivação.\nHorário: 09h às 17h c/2h intervalo (Segunda ",
+      "prazo_iso": "2027-01-23",
+      "prazo_label": "23/01/2027",
+      "publicada_iso": "2026-10-29",
+      "link_candidatura": "https://villelabrasilbank.gupy.io/jobs/12805772",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://villelabrasilbank.gupy.io/jobs/12805772"
+        }
+      ],
+      "possibilidade_efetivacao": true,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto antes de se candidatar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=GrupoVillela",
+        "destaques_verificados": [
+          "Recruta ativamente estagiários de Direito em Porto Alegre para áreas como Bancário e Onboarding jurídico."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — GrupoVillela (Gupy)",
+            "url": "https://villelabrasilbank.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito do Trabalho",
+      "score": {
+        "nota_geral": 7.6,
+        "aprendizado": 7.6,
+        "crescimento": 7.3,
+        "efetivacao": 7.9,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Vaga sinaliza explicitamente possibilidade de efetivação."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12976156",
+      "chave_plataforma": "gupy:12976156",
+      "titulo": "Estágio Direito - Bancário",
+      "instituicao": {
+        "nome": "GrupoVillela",
+        "natureza": "Privada",
+        "segmento": "Consultoria jurídica / fintech bancária",
+        "porte": "Médio/Grande (atuação em POA)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.500,00/mês",
+        "valor_num": 1500.0,
+        "tipo": "fato"
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida",
+          "Possibilidade de efetivação"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "09H AS 17H",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito (4osemestre)",
+        "lista": [
+          "Estar cursando Direito, A partir dos períodos de 4ºsemestre.",
+          "Ter no mínimo 1 ano disponível para estágio.",
+          "Conhecimento em direito bancário será um diferencial."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Auxiliar nos procedimentos realizados na unidade concedente.",
+          "Prestar apoio em atividades de levantamento processual.",
+          "Auxiliar no controle de prazos, envio de intimações judiciais e eletrônicos, protocolos eletrônicos, auxiliar na elaboração de peças processuais e relatórios.",
+          "Auxiliar no atendimento aos clientes via e-mail, telefone e pessoalmente."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+          "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+          "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+          "Participar de reuniões internas para discutir estratégias fiscais de clientes."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Empresa líder de grande porte focada em consultoria tributária com atuação no mercado há duas decadas. Ambiente colaborativo, voltado para o desenvolvimento e crescimento profissional. Buscamos profissionais motivados por desafio, com forte olhar para negócios e direcionado a identificar oportunidades e soluções.\nBolsa Auxilio de R$1.500,00 + VT/VR (R$35,81 por dia trabalhado)\nSeguro de Vida\nBenefício de academia\nConvênio com o SESC\nEmpresa localizada no Bairro Cristal\nHorário de estágio: 09h às 17h c/2h intervalo de Segunda à Sexta-feira.\nCom ",
+      "prazo_iso": "2027-01-31",
+      "prazo_label": "31/01/2027",
+      "publicada_iso": "2026-12-02",
+      "link_candidatura": "https://villelabrasilbank.gupy.io/jobs/12976156",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://villelabrasilbank.gupy.io/jobs/12976156"
+        }
+      ],
+      "possibilidade_efetivacao": true,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto antes de se candidatar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=GrupoVillela",
+        "destaques_verificados": [
+          "Recruta ativamente estagiários de Direito em Porto Alegre para áreas como Bancário e Onboarding jurídico."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — GrupoVillela (Gupy)",
+            "url": "https://villelabrasilbank.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito Tributário",
+      "score": {
+        "nota_geral": 7.4,
+        "aprendizado": 7.2,
+        "crescimento": 7.3,
+        "efetivacao": 7.9,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Vaga sinaliza explicitamente possibilidade de efetivação."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "remotar:173737",
+      "chave_plataforma": "remotar:173737",
+      "titulo": "Estágio em Direito – Apoio Jurídico Interno",
+      "instituicao": {
+        "nome": "Glasses Santana Costa",
+        "natureza": "Privada",
+        "segmento": "Empresa / Escritório privado",
+        "porte": "Não informado"
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 700,00/mês",
+        "valor_num": 700.0,
+        "tipo": "fato"
+      },
+      "beneficios": {
+        "itens": [
+          "Avaliação de desempenho / feedback"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "20h semanais (4h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito a partir do 5º semestre",
+        "lista": [
+          "Escritório de advocacia especializado em Propriedade Intelectual busca estudante de Direito, organizado(a), proativo(a) e com boa capacidade de pesquisa e redação para atuar no suporte jurídico interno, em regime totalmente remoto.",
+          "A oportunidade oferece aprendizado prático na rotina da advocacia, com acompanhamento direto da advogada responsável e desenvolvimento de conhecimentos na área jurídica.",
+          "Não é exigida inscrição de estagiário na OAB.",
+          "Pesquisa de legislação, doutrina e jurisprudência na área de Propriedade Intelectual.",
+          "Elaboração de minutas de petições, notificações e contratos, sob supervisão."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Escritório de advocacia especializado em Propriedade Intelectual busca estudante de Direito, organizado(a), proativo(a) e com boa capacidade de pesquisa e redação para atuar no suporte jurídico interno, em regime totalmente remoto.",
+          "A oportunidade oferece aprendizado prático na rotina da advocacia, com acompanhamento direto da advogada responsável e desenvolvimento de conhecimentos na área jurídica.",
+          "Não é exigida inscrição de estagiário na OAB.",
+          "Pesquisa de legislação, doutrina e jurisprudência na área de Propriedade Intelectual.",
+          "Elaboração de minutas de petições, notificações e contratos, sob supervisão."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Revisar termos de uso, políticas de privacidade e cláusulas de proteção de dados (LGPD).",
+          "Pesquisar jurisprudência sobre marcas, direitos autorais, IA e responsabilidade em plataformas.",
+          "Apoiar respostas a notificações extrajudiciais e consultivo de contratos de tecnologia.",
+          "Monitorar regulações da ANPD e tendências de direito digital."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "ESTÁGIO EM DIREITO – APOIO JURÍDICO INTERNO\n100% HOME OFFICE\nSobre a oportunidade\nEscritório de advocacia especializado em Propriedade Intelectual busca estudante de Direito, organizado(a), proativo(a) e com boa capacidade de pesquisa e redação para atuar no suporte jurídico interno, em regime totalmente remoto.\nA oportunidade oferece aprendizado prático na rotina da advocacia, com acompanhamento direto da advogada responsável e desenvolvimento de conhecimentos na área jurídica.\nNão é exigida inscrição de estagiário na OAB.\nPrincipais atividade",
+      "prazo_iso": null,
+      "prazo_label": "Não informado (enquanto aberta)",
+      "publicada_iso": "2026-11-26",
+      "link_candidatura": "https://glassessantanacosta.pandape.infojobs.com.br/Detail/3968809?utm_source=remotar",
+      "fontes": [
+        {
+          "nome": "Remotar (API Pública)",
+          "url": "https://remotar.com.br/job/173737"
+        },
+        {
+          "nome": "Link externo de candidatura",
+          "url": "https://glassessantanacosta.pandape.infojobs.com.br/Detail/3968809?utm_source=remotar"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações do Glassdoor não estão abertas para coleta automática; clique no link abaixo para consultar relatos de funcionários e estagiários.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Glasses%20Santana%20Costa",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": []
+      },
+      "area": "PI, Direito Digital & LGPD",
+      "score": {
+        "nota_geral": 7.2,
+        "aprendizado": 7.4,
+        "crescimento": 7.2,
+        "efetivacao": 6.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12976097",
+      "chave_plataforma": "gupy:12976097",
+      "titulo": "Estágio Direito",
+      "instituicao": {
+        "nome": "GrupoVillela",
+        "natureza": "Privada",
+        "segmento": "Consultoria jurídica / fintech bancária",
+        "porte": "Médio/Grande (atuação em POA)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.200 a R$ 1.800/mês (estimativa para estágio jurídico corporativo em POA)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "09:00 - 12:00",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Requisitos:",
+        "lista": [
+          "Requisitos:",
+          "Cursando ensino superior em Direito a partir do 4 º semestre.",
+          "Habilidades:",
+          "Habilidade com atendimento ao cliente, gostar de trabalhar em equipe, ter bom relacionamento interpessoal, senso de interesse na área.",
+          "Desejável habilidade em comunicação, pontualidade e responsabilidade."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Auxiliar nos procedimentos realizados na unidade concedente",
+          "Prestar apoio em atividades de levantamento processual",
+          "Auxiliar no controle de prazos, envio de intimações judiciais e eletrônicos, protocolos eletrônicos, auxiliar na elaboração de peças processuais e relatórios",
+          "Auxiliar no atendimento aos clientes via e-mail, telefone e pessoalmente."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+          "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+          "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+          "Participar de reuniões internas para discutir estratégias fiscais de clientes."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Empresa líder de grande porte focada em consultoria tributária com atuação no mercado há duas decadas. Ambiente colaborativo, voltado para o desenvolvimento e crescimento profissional. Buscamos profissionais motivados por desafio, com forte olhar para negócios e direcionado a identificar oportunidades e soluções.\nOferecemos:\nBolsa Auxilio de 1.500,00 + VT+ VR (35,81 o dia trabalhado);\nSeguro de Vida;\nConvênio com o SESC;\nBenefício de academia.\nEmpresa localizada no Bairro Cristal\nHorário de estágio: 09:00 - 12:00 e das 14:00 - 17:00",
+      "prazo_iso": "2027-01-31",
+      "prazo_label": "31/01/2027",
+      "publicada_iso": "2026-12-02",
+      "link_candidatura": "https://villelabrasilbank.gupy.io/jobs/12976097",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://villelabrasilbank.gupy.io/jobs/12976097"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto antes de se candidatar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=GrupoVillela",
+        "destaques_verificados": [
+          "Recruta ativamente estagiários de Direito em Porto Alegre para áreas como Bancário e Onboarding jurídico."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — GrupoVillela (Gupy)",
+            "url": "https://villelabrasilbank.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito Tributário",
+      "score": {
+        "nota_geral": 7.2,
+        "aprendizado": 7.2,
+        "crescimento": 7.3,
+        "efetivacao": 7.2,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Pontuação estimada com base no perfil da instituição, área de atuação e informações publicadas."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12976054",
+      "chave_plataforma": "gupy:12976054",
+      "titulo": "Estágio Direito - Onboarding",
+      "instituicao": {
+        "nome": "GrupoVillela",
+        "natureza": "Privada",
+        "segmento": "Consultoria jurídica / fintech bancária",
+        "porte": "Médio/Grande (atuação em POA)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.500,00/mês",
+        "valor_num": 1500.0,
+        "tipo": "fato"
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "09:00 - 12:00",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Requisitos:",
+        "lista": [
+          "Requisitos:",
+          "Cursando ensino superior em Direito, Administração ou Processos Gerenciais a partir do 1 º semestre.",
+          "Habilidades:",
+          "Habilidade com atendimento ao cliente, gostar de trabalhar em equipe, ter bom relacionamento interpessoal, senso de interesse na área.",
+          "Desejável habilidade em comunicação, pontualidade e responsabilidade."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Auxiliar nos procedimentos realizados na unidade concedente",
+          "Atuar no primeiro contato com clientes, de forma consultiva e profissional, realizando ligações e atendimentos via plataformas digitais",
+          "Auxiliar no preenchimento de checklists de informações, agendar reuniões e atuar em parceria com os advogados."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+          "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+          "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+          "Participar de reuniões internas para discutir estratégias fiscais de clientes."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Empresa líder de grande porte focada em consultoria tributária com atuação no mercado há duas decadas. Ambiente colaborativo, voltado para o desenvolvimento e crescimento profissional. Buscamos profissionais motivados por desafio, com forte olhar para negócios e direcionado a identificar oportunidades e soluções.\nOferecemos:\nBolsa Auxilio de R$ 1.500,00 + VT+ VR (35,81 por dia trabalhado);\nSeguro de Vida;\nConvênio com o SESC;\nBenefício de academia.\nEmpresa localizada no Bairro Cristal\nHorário de estágio: 09:00 - 12:00 e das 14:00 - 17:00",
+      "prazo_iso": "2027-01-31",
+      "prazo_label": "31/01/2027",
+      "publicada_iso": "2026-12-02",
+      "link_candidatura": "https://villelabrasilbank.gupy.io/jobs/12976054",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://villelabrasilbank.gupy.io/jobs/12976054"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto antes de se candidatar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=GrupoVillela",
+        "destaques_verificados": [
+          "Recruta ativamente estagiários de Direito em Porto Alegre para áreas como Bancário e Onboarding jurídico."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — GrupoVillela (Gupy)",
+            "url": "https://villelabrasilbank.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito Tributário",
+      "score": {
+        "nota_geral": 7.2,
+        "aprendizado": 7.2,
+        "crescimento": 7.3,
+        "efetivacao": 7.2,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Pontuação estimada com base no perfil da instituição, área de atuação e informações publicadas."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "cieers:26724058",
+      "chave_plataforma": "cieers:26724058",
+      "titulo": "Estágio em Direito Trabalhista (Cód. 26/72405-8 01)",
+      "instituicao": {
+        "nome": "Escritório / Empresa confidencial via CIEE-RS (Praia De Belas)",
+        "natureza": "Privada",
+        "segmento": "Empresa / Escritório privado",
+        "porte": "Não informado"
+      },
+      "localizacao": "Porto Alegre - RS (Praia De Belas)",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$1.973,68/mês",
+        "valor_num": 1973.68,
+        "tipo": "fato"
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-transporte (R$ 349,50/mês)"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "12-18H (SEG-SEX)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Estudante de Direito matriculado com cadastro ativo no CIEE-RS (detalhes de semestre no portal)",
+        "lista": [
+          "Código da vaga no CIEE-RS: 26/72405-8 01",
+          "Matrícula ativa em Direito/Ciências Jurídicas e Sociais"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Atuação na área de Direito Trabalhista em Porto Alegre - RS (Praia De Belas)."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Elaborar minutas de defesas, manifestações simples e recursos trabalhistas (PJe).",
+          "Pesquisar jurisprudência do TRT4 e TST sobre temas recorrentes (jornada, vínculo, danos).",
+          "Organizar documentos e roteiro de audiências para os advogados da equipe.",
+          "Atualizar sistemas jurídicos e relatórios gerenciais de risco e contingência."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Vaga pública listada no painel CIEE-RS para Direito Trabalhista em Porto Alegre - RS (Praia De Belas). Bolsa: R$1.973,68/mês.",
+      "prazo_iso": null,
+      "prazo_label": "Enquanto aberta no portal CIEE-RS",
+      "publicada_iso": null,
+      "link_candidatura": "https://cieers.org.br/conjuntos/vagas?cidades=14",
+      "fontes": [
+        {
+          "nome": "CIEE-RS (Painel oficial POA)",
+          "url": "https://cieers.org.br/conjuntos/vagas?cidades=14"
+        }
+      ],
+      "possibilidade_efetivacao": false,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações do Glassdoor não estão abertas para coleta automática; clique no link abaixo para consultar relatos de funcionários e estagiários.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Escrit%C3%B3rio%20/%20Empresa%20confidencial%20via%20CIEE-RS%20%28Praia%20De%20Belas%29",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": []
+      },
+      "area": "Direito do Trabalho",
+      "score": {
+        "nota_geral": 7.0,
+        "aprendizado": 7.0,
+        "crescimento": 7.1,
+        "efetivacao": 6.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Bolsa divulgada acima da média regional (R$ 1.973,68)."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12751089",
+      "chave_plataforma": "gupy:12751089",
+      "titulo": "Estagiário - Direito/RH",
+      "instituicao": {
+        "nome": "Durão, Almeida e Pontes Advogados Associados",
+        "natureza": "Privada",
+        "segmento": "Empresa / Escritório privado",
+        "porte": "Não informado"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 710,80/mês",
+        "valor_num": 710.8,
+        "tipo": "fato"
+      },
+      "beneficios": {
+        "itens": [
+          "Auxílio-transporte / VT"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Direito a partir do 1º semestre",
+        "lista": [
+          "Estar cursando Direito ou Recursos Humanos .",
+          "Boa comunicação e postura profissional.",
+          "Organização e atenção aos detalhes.",
+          "Proatividade e interesse em aprender.",
+          "Vontade de crescer e se desenvolver."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Atendimento e contato direto com clientes, fortalecendo relacionamentos.",
+          "Prospecção e captação de novos clientes, desenvolvendo habilidades comerciais.",
+          "Agendamento de reuniões e suporte em negociações.",
+          "Acompanhamento de leads e organização de informações comerciais.",
+          "Apoio na análise e conferência de contratos, desenvolvendo visão jurídica e administrativa."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação, doutrina e jurisprudência aplicada aos casos da equipe.",
+          "Redigir minutas de petições, notificações, contratos ou pareceres sob supervisão.",
+          "Controlar prazos, organizar dossiês digitais e alimentar sistemas jurídicos.",
+          "Acompanhar audiências e reuniões de alinhamento com os advogados orientadores."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Se você está cursando Direito ou Recursos Humanos , a partir do 1º período, e busca uma oportunidade para desenvolver seus conhecimentos na prática, esta vaga é para você!\nVocê atuará em um renomado escritório de advocacia em Porto Alegre/RS, prestando suporte às atividades jurídicas e administrativas, com oportunidade de aprendizado e crescimento profissional em um ambiente dinâmico e colaborativo.\nCarga horária\n6h por dia\nSegunda a sexta-feira\nHorários: 08h às 15h ou 11h às 18h\nBolsa-auxílio\nR$ 710,80 + 220,00 auxílio transporte\nLocal\n📍 Av. I",
+      "prazo_iso": "2027-02-19",
+      "prazo_label": "19/02/2027",
+      "publicada_iso": "2026-10-20",
+      "link_candidatura": "https://dapadvocacia.gupy.io/jobs/12751089",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://dapadvocacia.gupy.io/jobs/12751089"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações do Glassdoor não estão abertas para coleta automática; clique no link abaixo para consultar relatos de funcionários e estagiários.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Dur%C3%A3o%2C%20Almeida%20e%20Pontes%20Advogados%20Associados",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": []
+      },
+      "area": "Direito / Jurídico Geral",
+      "score": {
+        "nota_geral": 7.0,
+        "aprendizado": 7.4,
+        "crescimento": 6.5,
+        "efetivacao": 6.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:1000020929",
+      "chave_plataforma": "gupy:1000020929",
+      "titulo": "Estagiário(a) de Direito",
+      "instituicao": {
+        "nome": "ARAUJO PASQUALOTTO - SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+        "natureza": "Privada",
+        "segmento": "Empresa / Escritório privado",
+        "porte": "Não informado"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "Não informada — estimativa de mercado: R$ 1.200 a R$ 1.900/mês",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Vaga não divulga o valor da bolsa; estimativa baseada na média de estágio em Direito no RS/BR."
+      },
+      "beneficios": {
+        "itens": [],
+        "tipo": "estimativa",
+        "observacao": "Não detalhados na vaga — confirme na entrevista (pela Lei do Estágio, auxílio-transporte e recesso remunerado são obrigatórios)."
+      },
+      "horario": {
+        "texto": "Não informado — estimativa padrão Lei 11.788/08: 20h a 30h semanais (4h ou 6h/dia)",
+        "tipo": "estimativa"
+      },
+      "requisitos": {
+        "resumo": "Cursando graduação em Direito",
+        "lista": [],
+        "tipo": "estimativa"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [],
+        "atribuicoes_tipo": "nao_informado",
+        "exemplos_rotina": [
+          "Pesquisar legislação, doutrina e jurisprudência aplicada aos casos da equipe.",
+          "Redigir minutas de petições, notificações, contratos ou pareceres sob supervisão.",
+          "Controlar prazos, organizar dossiês digitais e alimentar sistemas jurídicos.",
+          "Acompanhar audiências e reuniões de alinhamento com os advogados orientadores."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "",
+      "prazo_iso": "2027-01-10",
+      "prazo_label": "10/01/2027",
+      "publicada_iso": "2026-12-11",
+      "link_candidatura": "https://vaga-ja.com/vagas/araujo-pasqualotto-sociedade-individual-de-advocacia/estagiarioa-de-direito-1?jobBoardSource=gupy_portal",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://vaga-ja.com/vagas/araujo-pasqualotto-sociedade-individual-de-advocacia/estagiarioa-de-direito-1?jobBoardSource=gupy_portal"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações do Glassdoor não estão abertas para coleta automática; clique no link abaixo para consultar relatos de funcionários e estagiários.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=ARAUJO%20PASQUALOTTO%20-%20SOCIEDADE%20INDIVIDUAL%20DE%20ADVOCACIA",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": []
+      },
+      "area": "Direito / Jurídico Geral",
+      "score": {
+        "nota_geral": 6.9,
+        "aprendizado": 7.0,
+        "crescimento": 6.8,
+        "efetivacao": 6.8,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Pontuação estimada com base no perfil da instituição, área de atuação e informações publicadas."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "gupy:12805790",
+      "chave_plataforma": "gupy:12805790",
+      "titulo": "Estágio Jurídico - Controladoria",
+      "instituicao": {
+        "nome": "GrupoVillela",
+        "natureza": "Privada",
+        "segmento": "Consultoria jurídica / fintech bancária",
+        "porte": "Médio/Grande (atuação em POA)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.200 a R$ 1.800/mês (estimativa para estágio jurídico corporativo em POA)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Vale-alimentação (VA)",
+          "Auxílio-transporte / VT",
+          "Seguro de vida"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "09H AS 17H",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Estar cursando Direito.",
+        "lista": [
+          "Estar cursando Direito.",
+          "Habilidade com atendimento ao cliente, gostar de trabalhar em equipe, ter bom relacionamento interpessoal, senso de interesse na área."
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Auxiliar nos procedimentos realizados na unidade concedente",
+          "Prestar apoio em atividades de levantamento processual",
+          "Auxiliar no controle de prazos, envio de intimações judiciais e eletrônicos, protocolos eletrônicos e peticionar",
+          "Auxiliar no atendimento aos clientes via e-mail, telefone e pessoalmente."
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Pesquisar legislação fiscal, soluções de consulta e precedentes do CARF, TRF4 e STJ.",
+          "Apoiar na elaboração de pareceres, memorandos e defesas administrativas ou judiciais.",
+          "Organizar planilhas e prazos de contencioso/consultivo tributário e acompanhar Reforma Tributária.",
+          "Participar de reuniões internas para discutir estratégias fiscais de clientes."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Empresa líder de grande porte focada em consultoria tributária com atuação no mercado há duas decadas. Ambiente colaborativo, voltado para o desenvolvimento e crescimento profissional. Buscamos profissionais motivados por desafio, com forte olhar para negócios e direcionado a identificar oportunidades e soluções.\nSkill:\nDesejável habilidade em comunicação, pontualidade e responsabilidade.\nTer no mínimo 1 ano disponível para estágio.\nFácil acesso a zona sul.\nOferecemos:\nBolsa Auxilio de 1.500,00 + VT+ VR/VA 35,81 + Seguro de Vida + Beneficio aca",
+      "prazo_iso": "2027-01-23",
+      "prazo_label": "23/01/2027",
+      "publicada_iso": "2026-10-29",
+      "link_candidatura": "https://villelabrasilbank.gupy.io/jobs/12805790",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://villelabrasilbank.gupy.io/jobs/12805790"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto antes de se candidatar.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=GrupoVillela",
+        "destaques_verificados": [
+          "Recruta ativamente estagiários de Direito em Porto Alegre para áreas como Bancário e Onboarding jurídico."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — GrupoVillela (Gupy)",
+            "url": "https://villelabrasilbank.gupy.io/"
+          }
+        ]
+      },
+      "area": "Direito Tributário",
+      "score": {
+        "nota_geral": 6.8,
+        "aprendizado": 6.5,
+        "crescimento": 6.9,
+        "efetivacao": 7.2,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Foco em contencioso de volume/controladoria tende a ser mais repetitivo."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "remotar:174778",
+      "chave_plataforma": "remotar:174778",
+      "titulo": "Estágio em Direito - Contencioso de Volume",
+      "instituicao": {
+        "nome": "Verissimo, Moreira & Simas Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório de advocacia (contencioso e controladoria)",
+        "porte": "Médio/Grande"
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.100 a R$ 1.600/mês (estimativa para contencioso de volume remoto)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [],
+        "tipo": "estimativa",
+        "observacao": "Não detalhados na vaga — confirme na entrevista (pela Lei do Estágio, auxílio-transporte e recesso remunerado são obrigatórios)."
+      },
+      "horario": {
+        "texto": "Não informado — estimativa padrão Lei 11.788/08: 20h a 30h semanais (4h ou 6h/dia)",
+        "tipo": "estimativa"
+      },
+      "requisitos": {
+        "resumo": "Elaborar manifestações simples",
+        "lista": [
+          "Elaborar manifestações simples",
+          "Realizar o recolhimento de custas e anexar nos autos",
+          "Realizar a orientação para levantamento de alvará",
+          "Auxiliar na atualização de planilhas e sistemas internos"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Elaborar manifestações simples",
+          "Realizar o recolhimento de custas e anexar nos autos",
+          "Realizar a orientação para levantamento de alvará",
+          "Auxiliar na atualização de planilhas e sistemas internos"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Acompanhar publicações, andamentos e prazos em portais eletrônicos (eproc/PJe).",
+          "Elaborar minutas de petições intermediárias, contestações e recursos cíveis.",
+          "Conferir documentos, guias de custas e alimentar o sistema interno do escritório/cliente.",
+          "Pesquisar jurisprudência sobre responsabilidade civil, contratos e direito do consumidor."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Buscamos um(a) estagiário(a) para apoiar a equipe jurídica em atividades administrativas e processuais, contribuindo para a rotina e o aprendizado prático no ambiente corporativo.\nResponsabilidades\nElaborar manifestações simples\nRealizar o recolhimento de custas e anexar nos autos\nRealizar a orientação para levantamento de alvará\nAuxiliar na atualização de planilhas e sistemas internos",
+      "prazo_iso": null,
+      "prazo_label": "Não informado (enquanto aberta)",
+      "publicada_iso": "2026-12-02",
+      "link_candidatura": "https://vmsadvogados.vagas.solides.com.br/vaga/961596?origem=remotar",
+      "fontes": [
+        {
+          "nome": "Remotar (API Pública)",
+          "url": "https://remotar.com.br/job/174778"
+        },
+        {
+          "nome": "Link externo de candidatura",
+          "url": "https://vmsadvogados.vagas.solides.com.br/vaga/961596?origem=remotar"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Verissimo%20Moreira%20Simas",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Portal de vagas — VMS Advogados",
+            "url": "https://vmsadvogados.vagas.solides.com.br/"
+          }
+        ]
+      },
+      "area": "Contencioso Cível / Consumidor",
+      "score": {
+        "nota_geral": 6.7,
+        "aprendizado": 6.5,
+        "crescimento": 6.5,
+        "efetivacao": 7.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Foco em contencioso de volume/controladoria tende a ser mais repetitivo. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "remotar:174777",
+      "chave_plataforma": "remotar:174777",
+      "titulo": "Estagiário(a) de Direito – Controladoria Contencioso de Volume",
+      "instituicao": {
+        "nome": "Verissimo, Moreira & Simas Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório de advocacia (contencioso e controladoria)",
+        "porte": "Médio/Grande"
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "R$ 1.100 a R$ 1.600/mês (estimativa para contencioso de volume remoto)",
+        "valor_num": null,
+        "tipo": "estimativa",
+        "observacao": "Valor exato não consta no texto da vaga."
+      },
+      "beneficios": {
+        "itens": [],
+        "tipo": "estimativa",
+        "observacao": "Não detalhados na vaga — confirme na entrevista (pela Lei do Estágio, auxílio-transporte e recesso remunerado são obrigatórios)."
+      },
+      "horario": {
+        "texto": "Não informado — estimativa padrão Lei 11.788/08: 20h a 30h semanais (4h ou 6h/dia)",
+        "tipo": "estimativa"
+      },
+      "requisitos": {
+        "resumo": "Apoiar o cadastro, análise de processos e controle de prazos",
+        "lista": [
+          "Apoiar o cadastro, análise de processos e controle de prazos",
+          "Acompanhar pendências e realizar ajustes operacionais",
+          "Auxiliar na atualização de planilhas e sistemas internos",
+          "Participar de reuniões de alinhamento"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Apoiar o cadastro, análise de processos e controle de prazos",
+          "Acompanhar pendências e realizar ajustes operacionais",
+          "Auxiliar na atualização de planilhas e sistemas internos",
+          "Participar de reuniões de alinhamento"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Acompanhar publicações, andamentos e prazos em portais eletrônicos (eproc/PJe).",
+          "Elaborar minutas de petições intermediárias, contestações e recursos cíveis.",
+          "Conferir documentos, guias de custas e alimentar o sistema interno do escritório/cliente.",
+          "Pesquisar jurisprudência sobre responsabilidade civil, contratos e direito do consumidor."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "Vaga de estagiário(a) para atuar na Controladoria Contencioso de Volume, apoiando no controle e acompanhamento de processos, prazos e indicadores da equipe, assegurando a padronização das rotinas jurídicas e a eficiência operacional na VERISSIMO, MOREIRA & SIMAS ADVOGADOS.\nResponsabilidades\nApoiar o cadastro, análise de processos e controle de prazos\nAcompanhar pendências e realizar ajustes operacionais\nAuxiliar na atualização de planilhas e sistemas internos\nParticipar de reuniões de alinhamento",
+      "prazo_iso": null,
+      "prazo_label": "Não informado (enquanto aberta)",
+      "publicada_iso": "2026-12-02",
+      "link_candidatura": "https://vmsadvogados.vagas.solides.com.br/vaga/961833?origem=remotar",
+      "fontes": [
+        {
+          "nome": "Remotar (API Pública)",
+          "url": "https://remotar.com.br/job/174777"
+        },
+        {
+          "nome": "Link externo de candidatura",
+          "url": "https://vmsadvogados.vagas.solides.com.br/vaga/961833?origem=remotar"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica do Glassdoor não disponível via coleta pública; consulte o link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Verissimo%20Moreira%20Simas",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Portal de vagas — VMS Advogados",
+            "url": "https://vmsadvogados.vagas.solides.com.br/"
+          }
+        ]
+      },
+      "area": "Contencioso Cível / Consumidor",
+      "score": {
+        "nota_geral": 6.7,
+        "aprendizado": 6.5,
+        "crescimento": 6.5,
+        "efetivacao": 7.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Foco em contencioso de volume/controladoria tende a ser mais repetitivo. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "dpers:22352",
+      "chave_plataforma": "dpers:22352",
+      "titulo": "22352 - PÓS GRADUAÇÃO - DIREITO EM ANDAMENTO - Estágio Presencial: 5 Defensoria Pública Cível de 2 Grau",
+      "instituicao": {
+        "nome": "Defensoria Pública do Estado do RS (DPE-RS)",
+        "natureza": "Pública",
+        "segmento": "Órgão público estadual (acesso à Justiça)",
+        "porte": "Instituição estadual"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Pós-Graduação / Residência",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)",
+        "valor_num": null,
+        "tipo": "fato",
+        "observacao": "Referência oficial do órgão."
+      },
+      "beneficios": {
+        "itens": [
+          "Auxílio-alimentação por dia efetivo",
+          "Auxílio-transporte por dia efetivo",
+          "Recesso remunerado"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (turno manhã/tarde, podendo ser reduzida pela chefia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS * Vaga para estágio PRESENCIAL",
+        "lista": [
+          "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS * Vaga para estágio PRESENCIAL"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "I - realizar pesquisas de doutrina e jurisprudência;",
+          "II - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;",
+          "III - acompanhar os trâmites de processos judiciais e administrativos;",
+          "IV - elaborar minutas de petições e peças em processos administrativos;",
+          "V - elaborar minutas de cartas, ofícios e memorandos;",
+          "VI - auxiliar os Defensores Públicos no atendimento ao público, no limite da orientação que venha a receber;"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
+          "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
+          "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
+          "Pesquisar jurisprudência atualizada do TJRS, STJ e STF para fundamentar teses."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "I - realizar pesquisas de doutrina e jurisprudência;\nII - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;\nIII - acompanhar os trâmites de processos judiciais e administrativos;\nIV - elaborar minutas de petições e peças em processos administrativos;\nV - elaborar minutas de cartas, ofícios e memorandos;\nVI - auxiliar os Defensores Públicos no atendimento",
+      "prazo_iso": "2027-01-07",
+      "prazo_label": "07/01/2027",
+      "publicada_iso": "2026-12-15",
+      "link_candidatura": "https://estagios.defensoria.rs.def.br/portal/logincandidato.aspx?ueUkV3NBi5DJeyNJ2TXuf035R6jJ2zTyYdG4sbXOpcA%3d",
+      "fontes": [
+        {
+          "nome": "Portal de Estágios DPE-RS",
+          "url": "https://estagios.defensoria.rs.def.br/site"
+        },
+        {
+          "nome": "Edital de Abertura",
+          "url": "https://estagios.defensoria.rs.def.br/portal//apreseditalabertura.aspx?ueUkV3NBi5DJeyNJ2TXuf035R6jJ2zTyYdG4sbXOpcA%3d"
+        },
+        {
+          "nome": "Tabela de Bolsa-Auxílio DPE-RS",
+          "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+        }
+      ],
+      "possibilidade_efetivacao": false,
+      "observacao_efetivacao": "Órgão público: ingresso efetivo mediante concurso público.",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações públicas específicas da DPE-RS no Glassdoor são limitadas; no mesmo segmento, a Defensoria Pública da União (4,4/5) e DPE-SP (4,3/5) figuram entre os órgãos públicos mais bem avaliados por estagiários no ranking histórico do Glassdoor.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Defensoria%20Publica%20RS",
+        "destaques_verificados": [
+          "Referência em prática forense real: atendimento supervisionado a assistidos, redação de minutas cíveis/criminais/júri e atuação direta em audiências.",
+          "Editais oficiais preveem bolsa-auxílio por hora comprovada + auxílio-alimentação + auxílio-transporte por dia trabalhado."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Portal Oficial DPE-RS",
+            "texto": "Atribuições incluem pesquisa de doutrina e jurisprudência, elaboração de minutas de peças processuais, acompanhamento de processos eletrônicos e assessoramento em audiências.",
+            "url": "https://estagios.defensoria.rs.def.br/site",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Editais de Estágio — DPE-RS",
+            "url": "https://estagios.defensoria.rs.def.br/site"
+          },
+          {
+            "titulo": "Tabela oficial de Bolsa-Auxílio — DPE-RS",
+            "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+          }
+        ]
+      },
+      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "score": {
+        "nota_geral": 6.6,
+        "aprendizado": 10.0,
+        "crescimento": 6.8,
+        "efetivacao": 2.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Nível de Pós/Residência jurídica costuma entregar autonomia e casos mais densos. Órgão público: efetivação direta não se aplica (ingresso via concurso); alto peso curricular."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "dpers:22351",
+      "chave_plataforma": "dpers:22351",
+      "titulo": "22351 - PÓS GRADUAÇÃO - DIREITO EM ANDAMENTO - Estágio Presencial: 4 Defensoria Pública Cível de 2 Grau",
+      "instituicao": {
+        "nome": "Defensoria Pública do Estado do RS (DPE-RS)",
+        "natureza": "Pública",
+        "segmento": "Órgão público estadual (acesso à Justiça)",
+        "porte": "Instituição estadual"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Pós-Graduação / Residência",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)",
+        "valor_num": null,
+        "tipo": "fato",
+        "observacao": "Referência oficial do órgão."
+      },
+      "beneficios": {
+        "itens": [
+          "Auxílio-alimentação por dia efetivo",
+          "Auxílio-transporte por dia efetivo",
+          "Recesso remunerado"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (turno manhã/tarde, podendo ser reduzida pela chefia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS * Vaga para estágio PRESENCIAL",
+        "lista": [
+          "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS * Vaga para estágio PRESENCIAL"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "I - realizar pesquisas de doutrina e jurisprudência;",
+          "II - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;",
+          "III - acompanhar os trâmites de processos judiciais e administrativos;",
+          "IV - elaborar minutas de petições e peças em processos administrativos;",
+          "V - elaborar minutas de cartas, ofícios e memorandos;",
+          "VI - auxiliar os Defensores Públicos no atendimento ao público, no limite da orientação que venha a receber;"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
+          "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
+          "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
+          "Pesquisar jurisprudência atualizada do TJRS, STJ e STF para fundamentar teses."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "I - realizar pesquisas de doutrina e jurisprudência;\nII - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;\nIII - acompanhar os trâmites de processos judiciais e administrativos;\nIV - elaborar minutas de petições e peças em processos administrativos;\nV - elaborar minutas de cartas, ofícios e memorandos;\nVI - auxiliar os Defensores Públicos no atendimento",
+      "prazo_iso": "2027-01-07",
+      "prazo_label": "07/01/2027",
+      "publicada_iso": "2026-12-15",
+      "link_candidatura": "https://estagios.defensoria.rs.def.br/portal/logincandidato.aspx?ueUkV3NBi5DJeyNJ2TXuf9WMz%2fZUmhznrBOhYVm0jM8%3d",
+      "fontes": [
+        {
+          "nome": "Portal de Estágios DPE-RS",
+          "url": "https://estagios.defensoria.rs.def.br/site"
+        },
+        {
+          "nome": "Edital de Abertura",
+          "url": "https://estagios.defensoria.rs.def.br/portal//apreseditalabertura.aspx?ueUkV3NBi5DJeyNJ2TXuf9WMz%2fZUmhznrBOhYVm0jM8%3d"
+        },
+        {
+          "nome": "Tabela de Bolsa-Auxílio DPE-RS",
+          "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+        }
+      ],
+      "possibilidade_efetivacao": false,
+      "observacao_efetivacao": "Órgão público: ingresso efetivo mediante concurso público.",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações públicas específicas da DPE-RS no Glassdoor são limitadas; no mesmo segmento, a Defensoria Pública da União (4,4/5) e DPE-SP (4,3/5) figuram entre os órgãos públicos mais bem avaliados por estagiários no ranking histórico do Glassdoor.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Defensoria%20Publica%20RS",
+        "destaques_verificados": [
+          "Referência em prática forense real: atendimento supervisionado a assistidos, redação de minutas cíveis/criminais/júri e atuação direta em audiências.",
+          "Editais oficiais preveem bolsa-auxílio por hora comprovada + auxílio-alimentação + auxílio-transporte por dia trabalhado."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Portal Oficial DPE-RS",
+            "texto": "Atribuições incluem pesquisa de doutrina e jurisprudência, elaboração de minutas de peças processuais, acompanhamento de processos eletrônicos e assessoramento em audiências.",
+            "url": "https://estagios.defensoria.rs.def.br/site",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Editais de Estágio — DPE-RS",
+            "url": "https://estagios.defensoria.rs.def.br/site"
+          },
+          {
+            "titulo": "Tabela oficial de Bolsa-Auxílio — DPE-RS",
+            "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+          }
+        ]
+      },
+      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "score": {
+        "nota_geral": 6.6,
+        "aprendizado": 10.0,
+        "crescimento": 6.8,
+        "efetivacao": 2.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Nível de Pós/Residência jurídica costuma entregar autonomia e casos mais densos. Órgão público: efetivação direta não se aplica (ingresso via concurso); alto peso curricular."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "dpers:22356",
+      "chave_plataforma": "dpers:22356",
+      "titulo": "22356 - PÓS GRADUAÇÃO EM ANDAMENTO - DIREITO: 14 Defensoria Pública Esp Criminal do Foro Central",
+      "instituicao": {
+        "nome": "Defensoria Pública do Estado do RS (DPE-RS)",
+        "natureza": "Pública",
+        "segmento": "Órgão público estadual (acesso à Justiça)",
+        "porte": "Instituição estadual"
+      },
+      "localizacao": "Porto Alegre - RS (Rua Mucio Teixeira, 110, Menino Deus, Porto Alegre - RS)",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Pós-Graduação / Residência",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)",
+        "valor_num": null,
+        "tipo": "fato",
+        "observacao": "Referência oficial do órgão."
+      },
+      "beneficios": {
+        "itens": [
+          "Auxílio-alimentação por dia efetivo",
+          "Auxílio-transporte por dia efetivo",
+          "Recesso remunerado"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (turno manhã/tarde, podendo ser reduzida pela chefia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS",
+        "lista": [
+          "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS",
+          "Local da prova: Rua Mucio Teixeira, 110, Menino Deus, Porto Alegre - RS"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "I - realizar pesquisas de doutrina e jurisprudência;",
+          "II - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;",
+          "III - acompanhar os trâmites de processos judiciais e administrativos;",
+          "IV - elaborar minutas de petições e peças em processos administrativos;",
+          "V - elaborar minutas de cartas, ofícios e memorandos;",
+          "VI - auxiliar os Defensores Públicos no atendimento ao público, no limite da orientação que venha a receber;"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
+          "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
+          "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
+          "Pesquisar jurisprudência atualizada do TJRS, STJ e STF para fundamentar teses."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "I - realizar pesquisas de doutrina e jurisprudência;\nII - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;\nIII - acompanhar os trâmites de processos judiciais e administrativos;\nIV - elaborar minutas de petições e peças em processos administrativos;\nV - elaborar minutas de cartas, ofícios e memorandos;\nVI - auxiliar os Defensores Públicos no atendimento",
+      "prazo_iso": "2026-12-30",
+      "prazo_label": "30/12/2026",
+      "publicada_iso": "2026-12-18",
+      "link_candidatura": "https://estagios.defensoria.rs.def.br/portal/logincandidato.aspx?ueUkV3NBi5DJeyNJ2TXuf5purlUC6Oi4OR9IyAY7N2Q%3d",
+      "fontes": [
+        {
+          "nome": "Portal de Estágios DPE-RS",
+          "url": "https://estagios.defensoria.rs.def.br/site"
+        },
+        {
+          "nome": "Edital de Abertura",
+          "url": "https://estagios.defensoria.rs.def.br/portal//apreseditalabertura.aspx?ueUkV3NBi5DJeyNJ2TXuf5purlUC6Oi4OR9IyAY7N2Q%3d"
+        },
+        {
+          "nome": "Tabela de Bolsa-Auxílio DPE-RS",
+          "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+        }
+      ],
+      "possibilidade_efetivacao": false,
+      "observacao_efetivacao": "Órgão público: ingresso efetivo mediante concurso público.",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações públicas específicas da DPE-RS no Glassdoor são limitadas; no mesmo segmento, a Defensoria Pública da União (4,4/5) e DPE-SP (4,3/5) figuram entre os órgãos públicos mais bem avaliados por estagiários no ranking histórico do Glassdoor.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Defensoria%20Publica%20RS",
+        "destaques_verificados": [
+          "Referência em prática forense real: atendimento supervisionado a assistidos, redação de minutas cíveis/criminais/júri e atuação direta em audiências.",
+          "Editais oficiais preveem bolsa-auxílio por hora comprovada + auxílio-alimentação + auxílio-transporte por dia trabalhado."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Portal Oficial DPE-RS",
+            "texto": "Atribuições incluem pesquisa de doutrina e jurisprudência, elaboração de minutas de peças processuais, acompanhamento de processos eletrônicos e assessoramento em audiências.",
+            "url": "https://estagios.defensoria.rs.def.br/site",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Editais de Estágio — DPE-RS",
+            "url": "https://estagios.defensoria.rs.def.br/site"
+          },
+          {
+            "titulo": "Tabela oficial de Bolsa-Auxílio — DPE-RS",
+            "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+          }
+        ]
+      },
+      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "score": {
+        "nota_geral": 6.6,
+        "aprendizado": 10.0,
+        "crescimento": 6.8,
+        "efetivacao": 2.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Nível de Pós/Residência jurídica costuma entregar autonomia e casos mais densos. Órgão público: efetivação direta não se aplica (ingresso via concurso); alto peso curricular."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    },
+    {
+      "id": "dpers:22342",
+      "chave_plataforma": "dpers:22342",
+      "titulo": "22342 - ENSINO SUPERIOR EM ANDAMENTO - DIREITO - Estágio Presencial: 6 Defensoria Pública Esp do Júri do For",
+      "instituicao": {
+        "nome": "Defensoria Pública do Estado do RS (DPE-RS)",
+        "natureza": "Pública",
+        "segmento": "Órgão público estadual (acesso à Justiça)",
+        "porte": "Instituição estadual"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": "Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)",
+        "valor_num": null,
+        "tipo": "fato",
+        "observacao": "Referência oficial do órgão."
+      },
+      "beneficios": {
+        "itens": [
+          "Auxílio-alimentação por dia efetivo",
+          "Auxílio-transporte por dia efetivo",
+          "Recesso remunerado"
+        ],
+        "tipo": "fato",
+        "observacao": "Benefícios citados na publicação oficial."
+      },
+      "horario": {
+        "texto": "30h semanais (turno manhã/tarde, podendo ser reduzida pela chefia)",
+        "tipo": "fato"
+      },
+      "requisitos": {
+        "resumo": "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS * Vaga para estágio PRESENCIAL",
+        "lista": [
+          "Matricula em instituição de ensino reconhecida pelo MEC e conveniada à Defensoria Pública do RS * Vaga para estágio PRESENCIAL"
+        ],
+        "tipo": "fato"
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "I - realizar pesquisas de doutrina e jurisprudência;",
+          "II - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;",
+          "III - acompanhar os trâmites de processos judiciais e administrativos;",
+          "IV - elaborar minutas de petições e peças em processos administrativos;",
+          "V - elaborar minutas de cartas, ofícios e memorandos;",
+          "VI - auxiliar os Defensores Públicos no atendimento ao público, no limite da orientação que venha a receber;"
+        ],
+        "atribuicoes_tipo": "fato",
+        "exemplos_rotina": [
+          "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
+          "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
+          "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
+          "Pesquisar jurisprudência atualizada do TJRS, STJ e STF para fundamentar teses."
+        ],
+        "exemplos_tipo": "estimativa"
+      },
+      "descricao_resumo": "I - realizar pesquisas de doutrina e jurisprudência;\nII - elaborar, sob a orientação de Defensor Público, minutas de petições e de peças processuais nas áreas cível, criminal, de direito público, de direitos humanos, de tutela coletiva, dentre outras;\nIII - acompanhar os trâmites de processos judiciais e administrativos;\nIV - elaborar minutas de petições e peças em processos administrativos;\nV - elaborar minutas de cartas, ofícios e memorandos;\nVI - auxiliar os Defensores Públicos no atendimento",
+      "prazo_iso": "2027-01-06",
+      "prazo_label": "06/01/2027",
+      "publicada_iso": "2026-12-12",
+      "link_candidatura": "https://estagios.defensoria.rs.def.br/portal/logincandidato.aspx?ueUkV3NBi5DJeyNJ2TXufwIZAcVF5V9QPI77SrkWF%2fA%3d",
+      "fontes": [
+        {
+          "nome": "Portal de Estágios DPE-RS",
+          "url": "https://estagios.defensoria.rs.def.br/site"
+        },
+        {
+          "nome": "Edital de Abertura",
+          "url": "https://estagios.defensoria.rs.def.br/portal//apreseditalabertura.aspx?ueUkV3NBi5DJeyNJ2TXufwIZAcVF5V9QPI77SrkWF%2fA%3d"
+        },
+        {
+          "nome": "Tabela de Bolsa-Auxílio DPE-RS",
+          "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+        }
+      ],
+      "possibilidade_efetivacao": false,
+      "observacao_efetivacao": "Órgão público: ingresso efetivo mediante concurso público.",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Avaliações públicas específicas da DPE-RS no Glassdoor são limitadas; no mesmo segmento, a Defensoria Pública da União (4,4/5) e DPE-SP (4,3/5) figuram entre os órgãos públicos mais bem avaliados por estagiários no ranking histórico do Glassdoor.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Defensoria%20Publica%20RS",
+        "destaques_verificados": [
+          "Referência em prática forense real: atendimento supervisionado a assistidos, redação de minutas cíveis/criminais/júri e atuação direta em audiências.",
+          "Editais oficiais preveem bolsa-auxílio por hora comprovada + auxílio-alimentação + auxílio-transporte por dia trabalhado."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Portal Oficial DPE-RS",
+            "texto": "Atribuições incluem pesquisa de doutrina e jurisprudência, elaboração de minutas de peças processuais, acompanhamento de processos eletrônicos e assessoramento em audiências.",
+            "url": "https://estagios.defensoria.rs.def.br/site",
+            "tipo": "fato"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Editais de Estágio — DPE-RS",
+            "url": "https://estagios.defensoria.rs.def.br/site"
+          },
+          {
+            "titulo": "Tabela oficial de Bolsa-Auxílio — DPE-RS",
+            "url": "https://www.defensoria.rs.def.br/bolsa-auxilio"
+          }
+        ]
+      },
+      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "score": {
+        "nota_geral": 6.5,
+        "aprendizado": 9.7,
+        "crescimento": 6.8,
+        "efetivacao": 2.0,
+        "tipo": "estimativa",
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Órgão público: efetivação direta não se aplica (ingresso via concurso); alto peso curricular."
+      },
+      "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": true
+    }
+  ]
+}
