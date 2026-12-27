@@ -1,45 +1,39 @@
 # Radar de Estágios em Direito
 
-Radar automático diário, **100% gratuito e sem consumo de tokens de IA**, para acompanhar estágios em Direito com atualização diária às **07h30 (horário de Brasília)** via GitHub Actions e interface web publicada no GitHub Pages.
+Radar automático diário, **100% gratuito e sem consumo de tokens de IA**, com atualização diária às **14h00 (horário de Brasília)** via GitHub Actions e interface web publicada no GitHub Pages.
 
 - **Painel Web:** https://evellynlwt.github.io/radar-estagios-direito/
 - **Feed do Widget (iOS Scriptable):** `docs/data/widget.json`
-- **Resumo em texto (iOS Notas / Atalhos):** `docs/data/nota-diaria.txt`
-- **Código do Widget Rosa (Scriptable):** `docs/ios/radar-direito-widget.js`
+- **Notificação curta diária (Atalhos / ntfy):** `docs/data/notificacao.txt`
+- **Resumo completo em texto (iOS Notas):** `docs/data/nota-diaria.txt`
+- **Widget + Lista Rolável (Scriptable):** `docs/ios/radar-direito-widget.js`
 
-## Critérios de Busca
+## Critérios e Destaques
 - **Porto Alegre/RS:** Presencial, Híbrido ou Remoto.
-- **Região Metropolitana e demais localidades:** **Exclusivamente Remoto** (vagas com exigência presencial/híbrida fora de POA são descartadas).
+- **Região Metropolitana e demais localidades:** **Exclusivamente Remoto**.
 - **Instituições:** Públicas e privadas, sem preferência.
-- **Transparência:** Todo dado exibe claramente se é **Fato** (publicado em página oficial/edital/Portal da Transparência) ou **Estimativa** (faixa de mercado / rotina típica / nota 0–10).
+- **★ Direito Penal em destaque:** busca reforçada e selo visual específico (sem falsos positivos em editais cíveis multiárea).
+- **Direito Trabalhista (Empregador vs. Empregado):** identifica claramente se a atuação é pelo polo patronal (*Empregador / Reclamada*), polo do trabalhador (*Empregado / Reclamante*), órgão julgador (*TRT4*) ou se não está informado (*Confirmar lado*), separando **Fato** de **Estimativa**.
+- **★ Empresas Grandes monitoradas:** inclui páginas oficiais de **Grupo RBS**, **Coca-Cola (Company, Andina, Solar e link FEMSA)**, **SBT / Grupo Silvio Santos**, **Globo**, **Lojas Renner**, **Ambev**, **Grupo Boticário**, **Itaú Unibanco**, **Panvel**, **Hospital Moinhos de Vento**, **Unimed POA**, **SLC Agrícola**, **Zenvia**, **Ipiranga**, **Vivo**, **Localiza&Co**, **Randoncorp**, **WEG**, **Mondelez**, **Vibra**, **CAPEMISA**, **Sicredi** e **Banrisul**.
 
-## Fontes Monitoradas
-- **Gupy** (busca global + páginas de carreira de bancas/empresas em POA e remotas)
-- **Remotar** (API JSON pública de vagas 100% remotas)
-- **CIEE-RS** (painel oficial de Porto Alegre)
-- **Defensoria Pública do RS (DPE-RS)** (editais oficiais em andamento em Porto Alegre)
-- **TRF4 / Justiça Federal (POA)** e **MPRS (POA)** (monitoramento direto quando disponível)
-- Links oficiais de referência: **TJRS**, **TRT4**, **PGE-RS** e **CIEE Processos Públicos**.
+## Widget Rosa + Lista Rolável no Scriptable (iPhone)
+- **Tema automático claro/escuro** em tons de rosa (`Color.dynamic`), otimizado para o **tamanho Médio** (penúltimo maior no iPhone) e também **Grande**.
+- **Deslizar para cima e para baixo no app Scriptable:** abra o script (ou toque em **Ver todas ↕** no rodapé do widget) para navegar por uma **lista vertical rolável (`UITable`)** com **todas as vagas ativas**, filtros rápidos e ficha completa ao tocar em cada item.
+- **Deslizar direto na Tela de Início (Smart Stack):** empilhe 2 ou 3 widgets do mesmo script usando o campo `Parameter` com `1`, `2`, `3` (páginas) ou `penal` / `grandes` / `remoto`.
 
-## Como colocar o Widget Rosa no iPhone (mínimo uso de bateria)
-Toda a coleta roda na nuvem (GitHub Actions). O iPhone **não** executa buscas em segundo plano — apenas baixa um JSON leve (~3 KB) em janelas controladas pelo iOS.
+## Notificação Diária às 14h10 no iPhone (sem app extra)
+1. Abra **Atalhos** → **Automação** → **+** → **Horário** (`14:10`, *Diariamente*, *Executar imediatamente*).
+2. Ação 1: **Obter conteúdo de URL** → `https://evellynlwt.github.io/radar-estagios-direito/data/notificacao.txt`
+3. Ação 2: **Mostrar Notificação** com o conteúdo da URL.
 
-1. Instale o app gratuito **Scriptable** na App Store.
-2. Abra o Radar no Safari, toque em **Widget & Nota** → **Copiar código do widget** (ou abra [`docs/ios/radar-direito-widget.js`](docs/ios/radar-direito-widget.js)).
-3. No Scriptable, toque em **+**, cole o código e salve como **Radar Direito**.
-4. Na Tela de Início do iPhone, segure um espaço vazio → **+** → **Scriptable** → escolha o **tamanho médio** (penúltimo maior no iPhone) → segure o widget → **Editar Widget** → selecione **Radar Direito**.
+*(Opcional: para push instantâneo direto do GitHub Actions assim que a coleta terminar às 14h00, adicione o secret `NTFY_TOPIC` nas configurações do repositório.)*
 
-*(O widget usa `Color.dynamic` para **tema automático claro/escuro** e paleta em **tons de rosa**.)*
-
-## Como criar a Nota Diária automática no app Notas (opcional)
-1. No app **Atalhos** → **Automação** → **+** → **Horário** (ex.: `07h45`, Diariamente, *Executar imediatamente*).
-2. Adicione **Obter conteúdo de URL** apontando para:
-   `https://evellynlwt.github.io/radar-estagios-direito/data/nota-diaria.txt`
-3. Adicione **Criar Nota** (ou **Anexar à Nota**) com o resultado da URL.
+## Nota Automática Diária no app Notas (opcional)
+Use a mesma automação (14h10) com `https://evellynlwt.github.io/radar-estagios-direito/data/nota-diaria.txt` → **Criar Nota**.
 
 ## Executar localmente
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/atualizar_radar.py
-python3 -m http.server 8765 -d docs
+python3 -m http.server 8766 -d docs
 ```

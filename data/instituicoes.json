@@ -7,7 +7,11 @@
     {
       "chave": "souto-correa",
       "nome_exibicao": "Souto Correa Advogados",
-      "aliases": ["souto correa", "souto corrêa", "soutocorrea"],
+      "aliases": [
+        "souto correa",
+        "souto corrêa",
+        "soutocorrea"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório full-service",
       "porte": "Grande (300+ profissionais)",
@@ -51,13 +55,26 @@
         ]
       },
       "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa de mercado POA para banca full-service de grande porte)",
-      "beneficios_padrao": ["VR/VA flexível (Caju)", "Auxílio-transporte", "Programa Souto Cuida", "Universidade Souto Correa"],
-      "score_base": { "aprendizado": 9.2, "crescimento": 9.0, "efetivacao": 8.6 }
+      "beneficios_padrao": [
+        "VR/VA flexível (Caju)",
+        "Auxílio-transporte",
+        "Programa Souto Cuida",
+        "Universidade Souto Correa"
+      ],
+      "score_base": {
+        "aprendizado": 9.2,
+        "crescimento": 9.0,
+        "efetivacao": 8.6
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "silveiro",
       "nome_exibicao": "Silveiro Advogados",
-      "aliases": ["silveiro advogados", "silveiro"],
+      "aliases": [
+        "silveiro advogados",
+        "silveiro"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório full-service",
       "porte": "Grande (sede tradicional em Porto Alegre, 66+ anos)",
@@ -96,12 +113,21 @@
       },
       "bolsa_estimativa_faixa": "R$ 1.600 a R$ 2.500/mês (estimativa de mercado POA para banca full-service)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 8.9, "crescimento": 8.6, "efetivacao": 8.0 }
+      "score_base": {
+        "aprendizado": 8.9,
+        "crescimento": 8.6,
+        "efetivacao": 8.0
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "tozzinifreire",
       "nome_exibicao": "TozziniFreire Advogados",
-      "aliases": ["tozzinifreire", "tozzini freire", "tozzini"],
+      "aliases": [
+        "tozzinifreire",
+        "tozzini freire",
+        "tozzini"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório full-service nacional",
       "porte": "Muito grande (55 áreas do Direito Empresarial)",
@@ -142,13 +168,23 @@
         ]
       },
       "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)",
-      "beneficios_padrao": ["VR/VA", "Auxílio-transporte"],
-      "score_base": { "aprendizado": 9.1, "crescimento": 8.4, "efetivacao": 7.8 }
+      "beneficios_padrao": [
+        "VR/VA",
+        "Auxílio-transporte"
+      ],
+      "score_base": {
+        "aprendizado": 9.1,
+        "crescimento": 8.4,
+        "efetivacao": 7.8
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "lefosse",
       "nome_exibicao": "Lefosse Advogados",
-      "aliases": ["lefosse"],
+      "aliases": [
+        "lefosse"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório full-service nacional",
       "porte": "Muito grande (atuação nacional)",
@@ -186,12 +222,20 @@
       },
       "bolsa_estimativa_faixa": "R$ 2.200 a R$ 3.500/mês (estimativa para banca tier-1 nacional)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 9.3, "crescimento": 8.8, "efetivacao": 8.2 }
+      "score_base": {
+        "aprendizado": 9.3,
+        "crescimento": 8.8,
+        "efetivacao": 8.2
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "veirano",
       "nome_exibicao": "Veirano Advogados",
-      "aliases": ["veirano advogados", "veirano"],
+      "aliases": [
+        "veirano advogados",
+        "veirano"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório full-service nacional",
       "porte": "Muito grande",
@@ -228,12 +272,19 @@
       },
       "bolsa_estimativa_faixa": "R$ 2.000 a R$ 3.200/mês (estimativa para banca tier-1 nacional)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 9.1, "crescimento": 8.5, "efetivacao": 8.0 }
+      "score_base": {
+        "aprendizado": 9.1,
+        "crescimento": 8.5,
+        "efetivacao": 8.0
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "mattos-filho",
       "nome_exibicao": "Mattos Filho",
-      "aliases": ["mattos filho"],
+      "aliases": [
+        "mattos filho"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório full-service nacional",
       "porte": "Muito grande",
@@ -270,12 +321,22 @@
       },
       "bolsa_estimativa_faixa": "R$ 2.500 a R$ 3.800/mês (estimativa para banca tier-1 nacional)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 9.3, "crescimento": 8.7, "efetivacao": 8.3 }
+      "score_base": {
+        "aprendizado": 9.3,
+        "crescimento": 8.7,
+        "efetivacao": 8.3
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "dpe-rs",
       "nome_exibicao": "Defensoria Pública do Estado do RS (DPE-RS)",
-      "aliases": ["defensoria publica", "defensoria pública", "dpe-rs", "dpers"],
+      "aliases": [
+        "defensoria publica",
+        "defensoria pública",
+        "dpe-rs",
+        "dpers"
+      ],
       "natureza": "Pública",
       "segmento": "Órgão público estadual (acesso à Justiça)",
       "porte": "Instituição estadual",
@@ -308,13 +369,27 @@
         ]
       },
       "bolsa_estimativa_faixa": "Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)",
-      "beneficios_padrao": ["Auxílio-alimentação por dia efetivo", "Auxílio-transporte por dia efetivo", "Recesso remunerado"],
-      "score_base": { "aprendizado": 9.3, "crescimento": 6.8, "efetivacao": 2.0 }
+      "beneficios_padrao": [
+        "Auxílio-alimentação por dia efetivo",
+        "Auxílio-transporte por dia efetivo",
+        "Recesso remunerado"
+      ],
+      "score_base": {
+        "aprendizado": 9.3,
+        "crescimento": 6.8,
+        "efetivacao": 2.0
+      }
     },
     {
       "chave": "mprs",
       "nome_exibicao": "Ministério Público do RS (MPRS)",
-      "aliases": ["ministerio publico", "ministério público", "mprs", "mp-rs", "mp/rs"],
+      "aliases": [
+        "ministerio publico",
+        "ministério público",
+        "mprs",
+        "mp-rs",
+        "mp/rs"
+      ],
       "natureza": "Pública",
       "segmento": "Órgão público estadual (Ministério Público)",
       "porte": "Instituição estadual",
@@ -348,13 +423,26 @@
       },
       "bolsa_oficial_graduacao": "R$ 9,87/h (~R$ 1.869,84/mês com 21 dias úteis, 30h/sem) + auxílio-transporte R$ 10,60/dia",
       "bolsa_estimativa_faixa": "R$ 1.869,84/mês (valor de referência oficial para 30h/sem)",
-      "beneficios_padrao": ["Auxílio-alimentação", "Auxílio-transporte (R$ 10,60/dia)", "Recesso remunerado"],
-      "score_base": { "aprendizado": 9.4, "crescimento": 7.0, "efetivacao": 2.0 }
+      "beneficios_padrao": [
+        "Auxílio-alimentação",
+        "Auxílio-transporte (R$ 10,60/dia)",
+        "Recesso remunerado"
+      ],
+      "score_base": {
+        "aprendizado": 9.4,
+        "crescimento": 7.0,
+        "efetivacao": 2.0
+      }
     },
     {
       "chave": "trf4",
       "nome_exibicao": "TRF4 / Justiça Federal do RS",
-      "aliases": ["trf4", "justica federal", "justiça federal", "jfrs"],
+      "aliases": [
+        "trf4",
+        "justica federal",
+        "justiça federal",
+        "jfrs"
+      ],
       "natureza": "Pública",
       "segmento": "Poder Judiciário Federal",
       "porte": "Tribunal Regional Federal",
@@ -381,13 +469,26 @@
       },
       "bolsa_oficial_graduacao": "R$ 1.547,15/mês (20h/sem — 4h/dia) + auxílio-transporte R$ 10,60/dia",
       "bolsa_estimativa_faixa": "R$ 1.547,15/mês (valor oficial 20h/sem)",
-      "beneficios_padrao": ["Auxílio-transporte (R$ 10,60/dia)", "Recesso remunerado", "Jornada reduzida (4h/dia)"],
-      "score_base": { "aprendizado": 9.3, "crescimento": 7.1, "efetivacao": 2.0 }
+      "beneficios_padrao": [
+        "Auxílio-transporte (R$ 10,60/dia)",
+        "Recesso remunerado",
+        "Jornada reduzida (4h/dia)"
+      ],
+      "score_base": {
+        "aprendizado": 9.3,
+        "crescimento": 7.1,
+        "efetivacao": 2.0
+      }
     },
     {
       "chave": "trt4",
       "nome_exibicao": "TRT4 / Justiça do Trabalho do RS",
-      "aliases": ["trt4", "trt-4", "trt-rs", "justica do trabalho"],
+      "aliases": [
+        "trt4",
+        "trt-4",
+        "trt-rs",
+        "justica do trabalho"
+      ],
       "natureza": "Pública",
       "segmento": "Poder Judiciário Federal (Trabalhista)",
       "porte": "Tribunal Regional do Trabalho",
@@ -409,13 +510,26 @@
       },
       "bolsa_oficial_graduacao": "R$ 1.317,60 (4h/dia) ou R$ 1.976,40 (6h/dia) + auxílio-transporte",
       "bolsa_estimativa_faixa": "R$ 1.317,60 a R$ 1.976,40/mês (valores oficiais)",
-      "beneficios_padrao": ["Auxílio-transporte", "Recesso remunerado"],
-      "score_base": { "aprendizado": 9.1, "crescimento": 7.0, "efetivacao": 2.0 }
+      "beneficios_padrao": [
+        "Auxílio-transporte",
+        "Recesso remunerado"
+      ],
+      "score_base": {
+        "aprendizado": 9.1,
+        "crescimento": 7.0,
+        "efetivacao": 2.0
+      },
+      "atuacao_trabalhista": "orgao_julgador"
     },
     {
       "chave": "tjrs",
       "nome_exibicao": "TJRS / Tribunal de Justiça do RS",
-      "aliases": ["tjrs", "tj-rs", "tribunal de justica do rio grande do sul", "poder judiciario do rs"],
+      "aliases": [
+        "tjrs",
+        "tj-rs",
+        "tribunal de justica do rio grande do sul",
+        "poder judiciario do rs"
+      ],
       "natureza": "Pública",
       "segmento": "Poder Judiciário Estadual",
       "porte": "Tribunal Estadual",
@@ -436,13 +550,23 @@
         ]
       },
       "bolsa_estimativa_faixa": "R$ 10,26/h (~R$ 1.330/mês 30h) + VR/VT conforme edital oficial",
-      "beneficios_padrao": ["Auxílio-alimentação", "Auxílio-transporte", "Recesso remunerado"],
-      "score_base": { "aprendizado": 9.0, "crescimento": 6.8, "efetivacao": 2.0 }
+      "beneficios_padrao": [
+        "Auxílio-alimentação",
+        "Auxílio-transporte",
+        "Recesso remunerado"
+      ],
+      "score_base": {
+        "aprendizado": 9.0,
+        "crescimento": 6.8,
+        "efetivacao": 2.0
+      }
     },
     {
       "chave": "banrisul",
       "nome_exibicao": "Banrisul",
-      "aliases": ["banrisul"],
+      "aliases": [
+        "banrisul"
+      ],
       "natureza": "Pública",
       "segmento": "Banco estadual (sociedade de economia mista)",
       "porte": "Grande (sede em Porto Alegre)",
@@ -470,13 +594,24 @@
         ]
       },
       "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.500/mês (estimativa para setor bancário em POA)",
-      "beneficios_padrao": ["VR/VA", "Auxílio-transporte"],
-      "score_base": { "aprendizado": 8.2, "crescimento": 7.6, "efetivacao": 3.5 }
+      "beneficios_padrao": [
+        "VR/VA",
+        "Auxílio-transporte"
+      ],
+      "score_base": {
+        "aprendizado": 8.2,
+        "crescimento": 7.6,
+        "efetivacao": 3.5
+      },
+      "atuacao_trabalhista": "empregador",
+      "empresa_grande": true
     },
     {
       "chave": "sicredi",
       "nome_exibicao": "Sicredi",
-      "aliases": ["sicredi"],
+      "aliases": [
+        "sicredi"
+      ],
       "natureza": "Privada",
       "segmento": "Instituição financeira cooperativa",
       "porte": "Grande (sede nacional em Porto Alegre)",
@@ -498,13 +633,25 @@
         ]
       },
       "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.600/mês (estimativa para cooperativa financeira em POA)",
-      "beneficios_padrao": ["VR/VA", "Auxílio-transporte"],
-      "score_base": { "aprendizado": 8.5, "crescimento": 8.6, "efetivacao": 8.4 }
+      "beneficios_padrao": [
+        "VR/VA",
+        "Auxílio-transporte"
+      ],
+      "score_base": {
+        "aprendizado": 8.5,
+        "crescimento": 8.6,
+        "efetivacao": 8.4
+      },
+      "atuacao_trabalhista": "empregador",
+      "empresa_grande": true
     },
     {
       "chave": "qca",
       "nome_exibicao": "Queiroz Cavalcanti Advocacia (QCA)",
-      "aliases": ["queiroz cavalcanti", "qca"],
+      "aliases": [
+        "queiroz cavalcanti",
+        "qca"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório de advocacia empresarial",
       "porte": "Grande (atuação nacional)",
@@ -525,13 +672,28 @@
         ]
       },
       "bolsa_estimativa_faixa": "R$ 1.300 a R$ 2.000/mês (estimativa para escritório nacional de grande porte)",
-      "beneficios_padrao": ["Ajuda de custo", "Seguro de vida", "Gympass/Wellhub", "Day off de aniversário", "Moodar"],
-      "score_base": { "aprendizado": 7.6, "crescimento": 7.5, "efetivacao": 7.4 }
+      "beneficios_padrao": [
+        "Ajuda de custo",
+        "Seguro de vida",
+        "Gympass/Wellhub",
+        "Day off de aniversário",
+        "Moodar"
+      ],
+      "score_base": {
+        "aprendizado": 7.6,
+        "crescimento": 7.5,
+        "efetivacao": 7.4
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "lbca",
       "nome_exibicao": "LBCA — Lee, Brock, Camargo Advogados",
-      "aliases": ["lbca", "lee, brock, camargo", "lee brock camargo"],
+      "aliases": [
+        "lbca",
+        "lee, brock, camargo",
+        "lee brock camargo"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório de advocacia full-service",
       "porte": "Grande (atuação nacional e vagas remotas)",
@@ -553,12 +715,22 @@
       },
       "bolsa_estimativa_faixa": "R$ 1.400 a R$ 2.200/mês (estimativa para banca nacional)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 7.9, "crescimento": 7.8, "efetivacao": 7.6 }
+      "score_base": {
+        "aprendizado": 7.9,
+        "crescimento": 7.8,
+        "efetivacao": 7.6
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "grupo-villela",
       "nome_exibicao": "GrupoVillela",
-      "aliases": ["grupovillela", "villela brasil bank", "villelabrasilbank", "villela"],
+      "aliases": [
+        "grupovillela",
+        "villela brasil bank",
+        "villelabrasilbank",
+        "villela"
+      ],
       "natureza": "Privada",
       "segmento": "Consultoria jurídica / fintech bancária",
       "porte": "Médio/Grande (atuação em POA)",
@@ -580,12 +752,19 @@
       },
       "bolsa_estimativa_faixa": "R$ 1.200 a R$ 1.800/mês (estimativa para estágio jurídico corporativo em POA)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 7.2, "crescimento": 7.3, "efetivacao": 7.2 }
+      "score_base": {
+        "aprendizado": 7.2,
+        "crescimento": 7.3,
+        "efetivacao": 7.2
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "capemisa",
       "nome_exibicao": "CAPEMISA Seguradora e Capitalização",
-      "aliases": ["capemisa"],
+      "aliases": [
+        "capemisa"
+      ],
       "natureza": "Privada",
       "segmento": "Seguradora e capitalização",
       "porte": "Grande (atuação nacional)",
@@ -607,12 +786,20 @@
       },
       "bolsa_estimativa_faixa": "R$ 1.400 a R$ 2.100/mês (estimativa para jurídico interno de seguradora)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 7.8, "crescimento": 7.7, "efetivacao": 7.5 }
+      "score_base": {
+        "aprendizado": 7.8,
+        "crescimento": 7.7,
+        "efetivacao": 7.5
+      },
+      "atuacao_trabalhista": "empregador",
+      "empresa_grande": true
     },
     {
       "chave": "roit",
       "nome_exibicao": "ROIT",
-      "aliases": ["roit"],
+      "aliases": [
+        "roit"
+      ],
       "natureza": "Privada",
       "segmento": "Tech / inteligência contábil e tributária",
       "porte": "Médio (startup/scale-up em crescimento)",
@@ -634,12 +821,20 @@
       },
       "bolsa_estimativa_faixa": "R$ 1.400 a R$ 2.200/mês (estimativa para jurídico/tributário em tech remota)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 8.4, "crescimento": 8.2, "efetivacao": 7.8 }
+      "score_base": {
+        "aprendizado": 8.4,
+        "crescimento": 8.2,
+        "efetivacao": 7.8
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "ativa-gr",
       "nome_exibicao": "Ativa GR",
-      "aliases": ["ativa gr", "ativagr"],
+      "aliases": [
+        "ativa gr",
+        "ativagr"
+      ],
       "natureza": "Privada",
       "segmento": "Gestão de riscos e logística",
       "porte": "Médio",
@@ -659,12 +854,22 @@
       },
       "bolsa_estimativa_faixa": "R$ 1.200 a R$ 1.700/mês (estimativa para estágio jurídico interno remoto)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 7.1, "crescimento": 6.9, "efetivacao": 7.0 }
+      "score_base": {
+        "aprendizado": 7.1,
+        "crescimento": 6.9,
+        "efetivacao": 7.0
+      },
+      "atuacao_trabalhista": "empregador"
     },
     {
       "chave": "vms-advogados",
       "nome_exibicao": "Verissimo, Moreira & Simas Advogados",
-      "aliases": ["verissimo, moreira", "verissimo moreira", "vms advogados", "vmsadvogados"],
+      "aliases": [
+        "verissimo, moreira",
+        "verissimo moreira",
+        "vms advogados",
+        "vmsadvogados"
+      ],
       "natureza": "Privada",
       "segmento": "Escritório de advocacia (contencioso e controladoria)",
       "porte": "Médio/Grande",
@@ -684,7 +889,739 @@
       },
       "bolsa_estimativa_faixa": "R$ 1.100 a R$ 1.600/mês (estimativa para contencioso de volume remoto)",
       "beneficios_padrao": [],
-      "score_base": { "aprendizado": 6.8, "crescimento": 6.7, "efetivacao": 7.0 }
+      "score_base": {
+        "aprendizado": 6.8,
+        "crescimento": 6.7,
+        "efetivacao": 7.0
+      },
+      "atuacao_trabalhista": "empregador"
+    },
+    {
+      "chave": "grupo-rbs",
+      "nome_exibicao": "Grupo RBS",
+      "aliases": [
+        "grupo rbs",
+        "gruporbs",
+        "rbs"
+      ],
+      "natureza": "Privada",
+      "segmento": "Mídia, comunicação e entretenimento",
+      "porte": "Grande (sede em Porto Alegre/RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Grupo%20RBS",
+        "destaques_verificados": [
+          "Principal grupo de comunicação do Rio Grande do Sul, com sede em Porto Alegre e monitoramento direto no Radar."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Grupo RBS",
+            "url": "https://gruporbs.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.5,
+        "crescimento": 8.6,
+        "efetivacao": 8.0
+      }
+    },
+    {
+      "chave": "coca-cola",
+      "nome_exibicao": "Coca-Cola (Sistema Coca-Cola Brasil)",
+      "aliases": [
+        "coca-cola",
+        "coca cola",
+        "the coca-cola company",
+        "solar coca-cola",
+        "solarcocacola",
+        "coca-cola andina",
+        "koandina",
+        "coca-cola femsa",
+        "femsa"
+      ],
+      "natureza": "Privada",
+      "segmento": "Bebidas e bens de consumo",
+      "porte": "Multinacional / Grande porte",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Coca-Cola",
+        "destaques_verificados": [
+          "Sistema Coca-Cola monitorado via páginas oficiais (Coca-Cola Andina, Solar Coca-Cola, The Coca-Cola Company e link FEMSA)."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Coca-Cola (Sistema Coca-Cola Brasil)",
+            "url": "https://koandina.gupy.io/"
+          },
+          {
+            "titulo": "Solar Coca-Cola (Gupy)",
+            "url": "https://solarcocacola.gupy.io/"
+          },
+          {
+            "titulo": "Coca-Cola FEMSA Brasil (Vagas.com)",
+            "url": "https://trabalheconosco.vagas.com.br/femsa/oportunidades"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.6,
+        "crescimento": 8.8,
+        "efetivacao": 8.2
+      }
+    },
+    {
+      "chave": "sbt",
+      "nome_exibicao": "SBT (Sistema Brasileiro de Televisão)",
+      "aliases": [
+        "sbt",
+        "sejasbt",
+        "grupo silvio santos",
+        "gss"
+      ],
+      "natureza": "Privada",
+      "segmento": "Mídia, TV aberta e streaming",
+      "porte": "Grande (~3.000 colaboradores)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=SBT",
+        "destaques_verificados": [
+          "Rede nacional de televisão e conteúdo digital (+SBT, SBT News), monitorada via Gupy oficial (#SejaSBT e Grupo Silvio Santos)."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — SBT (Sistema Brasileiro de Televisão)",
+            "url": "https://sejasbt.gupy.io/"
+          },
+          {
+            "titulo": "Grupo Silvio Santos (Gupy)",
+            "url": "https://gss.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.4,
+        "crescimento": 8.3,
+        "efetivacao": 7.9
+      }
+    },
+    {
+      "chave": "globo",
+      "nome_exibicao": "Globo",
+      "aliases": [
+        "globo"
+      ],
+      "natureza": "Privada",
+      "segmento": "Mídia, TV e streaming",
+      "porte": "Muito grande (atuação nacional)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Globo",
+        "destaques_verificados": [
+          "Maior grupo de mídia e entretenimento do Brasil; vagas monitoradas via página oficial Gupy."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Globo",
+            "url": "https://globo.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.8,
+        "crescimento": 8.7,
+        "efetivacao": 8.1
+      }
+    },
+    {
+      "chave": "lojas-renner",
+      "nome_exibicao": "Lojas Renner S.A.",
+      "aliases": [
+        "lojas renner",
+        "lojasrenner",
+        "renner s.a",
+        "renner"
+      ],
+      "natureza": "Privada",
+      "segmento": "Varejo de moda",
+      "porte": "Muito grande (sede em Porto Alegre/RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Lojas%20Renner",
+        "destaques_verificados": [
+          "Varejista sediada em Porto Alegre com jurídico interno estruturado e programas de estágio frequentes."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Lojas Renner S.A.",
+            "url": "https://renner.gupy.io/"
+          },
+          {
+            "titulo": "Carreiras Lojas Renner (Gupy)",
+            "url": "https://lojasrenner.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.5,
+        "crescimento": 8.7,
+        "efetivacao": 8.3
+      }
+    },
+    {
+      "chave": "ambev",
+      "nome_exibicao": "Ambev",
+      "aliases": [
+        "ambev"
+      ],
+      "natureza": "Privada",
+      "segmento": "Bebidas e tecnologia de consumo",
+      "porte": "Muito grande (multinacional)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Ambev",
+        "destaques_verificados": [
+          "Uma das maiores companhias de bebidas da América Latina, monitorada diretamente via Gupy."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Ambev",
+            "url": "https://ambev.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.7,
+        "crescimento": 8.9,
+        "efetivacao": 8.4
+      }
+    },
+    {
+      "chave": "grupo-boticario",
+      "nome_exibicao": "Grupo Boticário",
+      "aliases": [
+        "grupo boticario",
+        "grupo boticário",
+        "grupoboticario",
+        "boticario"
+      ],
+      "natureza": "Privada",
+      "segmento": "Beleza e varejo",
+      "porte": "Muito grande (atuação nacional)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Grupo%20Boticario",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Grupo Boticário",
+            "url": "https://grupoboticario.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.6,
+        "crescimento": 8.8,
+        "efetivacao": 8.3
+      }
+    },
+    {
+      "chave": "itau",
+      "nome_exibicao": "Itaú Unibanco",
+      "aliases": [
+        "itau",
+        "itaú",
+        "vemproitau"
+      ],
+      "natureza": "Privada",
+      "segmento": "Banco privado",
+      "porte": "Muito grande (maior banco privado da América Latina)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": true,
+        "glassdoor_nota": 4.3,
+        "glassdoor_resumo": "Nota 4,3/5 no ranking Glassdoor de Melhores Empresas para Estagiar no Brasil (publicado pelo Guia do Estudante / Abril, referência histórica 2019/2020).",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Itau%20Unibanco",
+        "destaques_verificados": [
+          "Listada entre as 25 melhores empresas para estagiar no Brasil segundo estagiários no Glassdoor (4,3/5)."
+        ],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Itaú Unibanco",
+            "url": "https://vemproitau.gupy.io/"
+          },
+          {
+            "titulo": "Ranking Glassdoor — 25 melhores empresas para estagiar (Guia do Estudante)",
+            "url": "https://guiadoestudante.abril.com.br/orientacao-profissional/as-25-melhores-empresas-para-estagiar-no-brasil-segundo-os-estagiarios/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.8,
+        "crescimento": 9.0,
+        "efetivacao": 8.5
+      }
+    },
+    {
+      "chave": "panvel",
+      "nome_exibicao": "Grupo Panvel",
+      "aliases": [
+        "panvel",
+        "lojaspanvel",
+        "grupo panvel"
+      ],
+      "natureza": "Privada",
+      "segmento": "Varejo farmacêutico e logística",
+      "porte": "Grande (sede no RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Panvel",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Grupo Panvel",
+            "url": "https://lojaspanvel.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.2,
+        "crescimento": 8.2,
+        "efetivacao": 8.0
+      }
+    },
+    {
+      "chave": "hospital-moinhos",
+      "nome_exibicao": "Hospital Moinhos de Vento",
+      "aliases": [
+        "hospital moinhos",
+        "moinhos de vento",
+        "hospitalmoinhos"
+      ],
+      "natureza": "Privada",
+      "segmento": "Saúde / hospital de excelência",
+      "porte": "Grande (Porto Alegre/RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Hospital%20Moinhos%20de%20Vento",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Hospital Moinhos de Vento",
+            "url": "https://hospitalmoinhos.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.3,
+        "crescimento": 8.2,
+        "efetivacao": 7.9
+      }
+    },
+    {
+      "chave": "unimed-poa",
+      "nome_exibicao": "Unimed Porto Alegre",
+      "aliases": [
+        "unimed porto alegre",
+        "unimedpoa"
+      ],
+      "natureza": "Privada",
+      "segmento": "Saúde suplementar",
+      "porte": "Grande (Porto Alegre/RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Unimed%20Porto%20Alegre",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Unimed Porto Alegre",
+            "url": "https://unimedpoa.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.2,
+        "crescimento": 8.1,
+        "efetivacao": 7.9
+      }
+    },
+    {
+      "chave": "slc-agricola",
+      "nome_exibicao": "SLC Agrícola",
+      "aliases": [
+        "slc agricola",
+        "slc agrícola",
+        "slcagricola"
+      ],
+      "natureza": "Privada",
+      "segmento": "Agronegócio",
+      "porte": "Grande (sede em Porto Alegre/RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=SLC%20Agricola",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — SLC Agrícola",
+            "url": "https://slcagricola.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.4,
+        "crescimento": 8.5,
+        "efetivacao": 8.1
+      }
+    },
+    {
+      "chave": "zenvia",
+      "nome_exibicao": "Zenvia",
+      "aliases": [
+        "zenvia"
+      ],
+      "natureza": "Privada",
+      "segmento": "Tecnologia / SaaS",
+      "porte": "Grande (origem em Porto Alegre/RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Zenvia",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Zenvia",
+            "url": "https://zenvia.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.3,
+        "crescimento": 8.3,
+        "efetivacao": 7.9
+      }
+    },
+    {
+      "chave": "ipiranga",
+      "nome_exibicao": "Ipiranga",
+      "aliases": [
+        "ipiranga"
+      ],
+      "natureza": "Privada",
+      "segmento": "Energia e distribuição de combustíveis",
+      "porte": "Muito grande",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Ipiranga",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Ipiranga",
+            "url": "https://ipiranga.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.5,
+        "crescimento": 8.6,
+        "efetivacao": 8.2
+      }
+    },
+    {
+      "chave": "vivo",
+      "nome_exibicao": "Vivo (Telefônica Brasil)",
+      "aliases": [
+        "vivo",
+        "telefonica brasil",
+        "telefônica brasil"
+      ],
+      "natureza": "Privada",
+      "segmento": "Telecomunicações e tecnologia",
+      "porte": "Muito grande",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Vivo",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Vivo (Telefônica Brasil)",
+            "url": "https://vivo.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.5,
+        "crescimento": 8.6,
+        "efetivacao": 8.1
+      }
+    },
+    {
+      "chave": "localiza",
+      "nome_exibicao": "Localiza&Co",
+      "aliases": [
+        "localiza"
+      ],
+      "natureza": "Privada",
+      "segmento": "Mobilidade e locação de frotas",
+      "porte": "Muito grande",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Localiza",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Localiza&Co",
+            "url": "https://localiza.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.4,
+        "crescimento": 8.5,
+        "efetivacao": 8.1
+      }
+    },
+    {
+      "chave": "randoncorp",
+      "nome_exibicao": "Randoncorp",
+      "aliases": [
+        "randoncorp",
+        "empresas randon",
+        "randon"
+      ],
+      "natureza": "Privada",
+      "segmento": "Indústria, autopeças e mobilidade",
+      "porte": "Muito grande (RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Randoncorp",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Randoncorp",
+            "url": "https://randoncorp.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.4,
+        "crescimento": 8.5,
+        "efetivacao": 8.2
+      }
+    },
+    {
+      "chave": "weg",
+      "nome_exibicao": "WEG",
+      "aliases": [
+        "weg"
+      ],
+      "natureza": "Privada",
+      "segmento": "Indústria e energia",
+      "porte": "Muito grande (multinacional)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=WEG",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — WEG",
+            "url": "https://weg.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.5,
+        "crescimento": 8.6,
+        "efetivacao": 8.2
+      }
+    },
+    {
+      "chave": "mondelez",
+      "nome_exibicao": "Mondelez Brasil",
+      "aliases": [
+        "mondelez"
+      ],
+      "natureza": "Privada",
+      "segmento": "Alimentos e bens de consumo",
+      "porte": "Multinacional / Grande porte",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Mondelez",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Mondelez Brasil",
+            "url": "https://mondelez.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.4,
+        "crescimento": 8.5,
+        "efetivacao": 8.0
+      }
+    },
+    {
+      "chave": "vibra",
+      "nome_exibicao": "Vibra Foods",
+      "aliases": [
+        "vibra foods",
+        "vibra"
+      ],
+      "natureza": "Privada",
+      "segmento": "Alimentos e agroindústria",
+      "porte": "Grande (RS)",
+      "empresa_grande": true,
+      "atuacao_trabalhista": "empregador",
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": "Nota numérica direta do Glassdoor não está aberta para coleta pública; consulte avaliações atualizadas no link direto.",
+        "glassdoor_url": "https://www.glassdoor.com.br/Avalia%C3%A7%C3%B5es/index.htm?overall_rating_low=0&page=1&keyword=Vibra%20Foods",
+        "destaques_verificados": [],
+        "relatos_funcionarios": [],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Vibra Foods",
+            "url": "https://vibra.gupy.io/"
+          }
+        ]
+      },
+      "bolsa_estimativa_faixa": "R$ 1.800 a R$ 2.800/mês (estimativa para jurídico interno de grande empresa)",
+      "beneficios_padrao": [],
+      "score_base": {
+        "aprendizado": 8.1,
+        "crescimento": 8.0,
+        "efetivacao": 7.8
+      }
     }
   ]
 }

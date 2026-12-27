@@ -196,6 +196,105 @@ class TestRadarEstagiosDireito(unittest.TestCase):
         self.assertIn("Souto Correa", nota)
         self.assertIn("04/01/2027", nota)
 
+    def test_destaque_direito_penal_sem_falso_positivo_dpers(self) -> None:
+        self.assertTrue(ar.eh_direito_penal("22356 - PÓS GRADUAÇÃO: 14 Defensoria Pública Esp Criminal", instituicao="DPE-RS"))
+        self.assertTrue(ar.eh_direito_penal("22342 - DIREITO: 6 Defensoria Pública Esp do Júri", instituicao="DPE-RS"))
+        self.assertTrue(ar.eh_direito_penal("Estágio em Direito Penal"))
+        # Edital cível da DPE-RS que cita 'criminal' apenas na lista padrão de atribuições
+        self.assertFalse(
+            ar.eh_direito_penal(
+                "22352 - PÓS GRADUAÇÃO: 5 Defensoria Pública Cível de 2 Grau",
+                descricao="minutas de petições nas áreas cível, criminal, de direito público",
+                instituicao="Defensoria Pública do Estado do RS (DPE-RS)",
+            )
+        )
+
+    def test_detectar_lado_trabalhista(self) -> None:
+        souto = ar.encontrar_instituicao("Souto Correa Advogados", self.instituicoes)
+        trt4 = ar.encontrar_instituicao("TRT4", self.instituicoes)
+
+        # Fato Empregador
+        r1 = ar.detectar_lado_trabalhista(
+            "Estágio em Direito - Trabalhista",
+            descricao="Condução de defesa de empresas em reclamatórias e adequação ao eSocial.",
+            instituicao_nome="Souto Correa Advogados",
+            inst_curada=souto,
+        )
+        self.assertEqual(r1["lado_curto"], "Empregador")
+        self.assertEqual(r1["tipo"], "fato")
+
+        # Fato Empregado
+        r2 = ar.detectar_lado_trabalhista(
+            "Estágio em Direito Trabalhista",
+            descricao="Atuação voltada à defesa dos trabalhadores e ajuizamento de reclamatórias.",
+            instituicao_nome="Escritório Trabalhista Popular",
+        )
+        self.assertEqual(r2["lado_curto"], "Empregado")
+        self.assertEqual(r2["tipo"], "fato")
+
+        # Estimativa corporativa
+        r3 = ar.detectar_lado_trabalhista(
+            "Estágio em Direito Trabalhista",
+            descricao="Elaboração de peças processuais.",
+            instituicao_nome="Souto Correa Advogados",
+            inst_curada=souto,
+        )
+        self.assertEqual(r3["lado_curto"], "Empregador")
+        self.assertEqual(r3["tipo"], "estimativa")
+
+        # Confidencial (CIEE-RS)
+        r4 = ar.detectar_lado_trabalhista(
+            "Estágio em Direito Trabalhista",
+            descricao="Vaga confidencial.",
+            instituicao_nome="Escritório confidencial via CIEE-RS",
+        )
+        self.assertEqual(r4["lado_curto"], "Confirmar lado")
+        self.assertEqual(r4["tipo"], "nao_informado")
+
+        # Órgão julgador
+        r5 = ar.detectar_lado_trabalhista("Estágio Direito", descricao="Atuação no TRT4", instituicao_nome="TRT4", inst_curada=trt4)
+        self.assertEqual(r5["lado_curto"], "Órgão Julgador")
+
+        # Não trabalhista
+        self.assertIsNone(ar.detectar_lado_trabalhista("Estágio em Direito Tributário", descricao="CARF e RFB."))
+
+    def test_eh_empresa_grande_e_notificacao_e_pin_widget(self) -> None:
+        rbs = ar.encontrar_instituicao("Grupo RBS", self.instituicoes)
+        self.assertTrue(ar.eh_empresa_grande("Grupo RBS", rbs))
+        self.assertTrue(ar.eh_empresa_grande("Solar Coca-Cola"))
+        self.assertTrue(ar.eh_empresa_grande("SBT"))
+        self.assertTrue(ar.eh_empresa_grande("CAPEMISA Seguradora e Capitalização"))
+        self.assertFalse(ar.eh_empresa_grande("Escritório Pequeno Silva & Cia"))
+
+        v_geral = {"id": "a", "titulo": "Cível", "instituicao": {"nome": "Banca A", "natureza": "Privada"}, "modalidade": "Híbrido", "nivel": "Graduação", "remuneracao": {"texto": "R$ 2.000", "tipo": "fato"}, "prazo_iso": "2027-02-01", "prazo_label": "01/02/2027", "link_candidatura": "https://a.test", "nova_hoje": True, "banco_talentos": False, "destaque_penal": False, "destaque_empresa_grande": False, "lado_trabalhista": None, "score": {"nota_geral": 9.3}}
+        v_penal = dict(v_geral, id="b", titulo="Criminal / Júri", instituicao={"nome": "DPE-RS", "natureza": "Pública"}, destaque_penal=True, score={"nota_geral": 6.6})
+        v_grande = dict(v_geral, id="c", titulo="Jurídico", instituicao={"nome": "Grupo RBS", "natureza": "Privada"}, destaque_empresa_grande=True, score={"nota_geral": 8.0})
+        v_extra = [dict(v_geral, id=f"x{i}", score={"nota_geral": 8.8 - i * 0.1}) for i in range(16)]
+        payload = {
+            "meta": {
+                "atualizado_em": "2026-12-27T14:00:00-03:00",
+                "atualizado_br": "27/12/2026 às 14:00 (Brasília)",
+                "total_ativas": 19,
+                "novas_hoje": 3,
+                "total_poa": 15,
+                "total_remoto": 4,
+                "total_penal": 1,
+                "total_empresas_grandes": 1,
+                "fontes": [],
+            },
+            "vagas": [v_geral, v_penal, v_grande, *v_extra],
+        }
+        w = ar.gerar_widget_json(payload)
+        self.assertEqual(len(w["top_vagas"]), 15)
+        top3_ids = {x["id"] for x in w["top_vagas"][:3]}
+        self.assertIn("b", top3_ids)  # Penal pinado no Top 3
+        self.assertIn("c", top3_ids)  # Grande pinada no Top 3
+
+        notif = ar.gerar_notificacao(payload)
+        self.assertIn("Direito Penal", notif)
+        self.assertIn("Empresas Grandes", notif)
+        self.assertLess(len(notif), 400)
+
 
 if __name__ == "__main__":
     unittest.main()

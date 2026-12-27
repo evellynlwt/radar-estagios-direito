@@ -2,8 +2,9 @@
   "meta": {
     "titulo": "Radar de Estágios em Direito",
     "escopo": "Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
-    "atualizado_em": "2026-12-27T01:53:18-03:00",
-    "atualizado_br": "27/12/2026 às 01:53 (Brasília)",
+    "atualizado_em": "2026-12-27T02:08:31-03:00",
+    "atualizado_br": "27/12/2026 às 02:08 (Brasília)",
+    "horario_agendado": "14h00 (horário de Brasília)",
     "data_referencia": "2026-12-27",
     "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
     "total_ativas": 27,
@@ -12,15 +13,18 @@
     "total_remoto": 6,
     "total_publicas": 4,
     "total_privadas": 23,
+    "total_penal": 2,
+    "total_empresas_grandes": 1,
+    "total_trabalhista": 4,
     "formula_score": "Nota Geral (0–10) = 40% Aprendizado + 30% Crescimento + 30% Efetivação (estimativa transparente). Em órgãos públicos, efetivação direta é limitada (concurso público).",
     "fontes": [
       {
         "nome": "Gupy (Busca Global + 18 páginas de carreira)",
         "url": "https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito",
         "status": "ok",
-        "encontradas_brutas": 1098,
+        "encontradas_brutas": 4516,
         "aprovadas": 19,
-        "observacao": "19 vagas válidas de 1098 coletadas (0 falhas parciais)."
+        "observacao": "19 vagas válidas de 4516 coletadas (0 falhas parciais)."
       },
       {
         "nome": "Remotar (API JSON Pública — 100% Remoto)",
@@ -93,6 +97,14 @@
         "encontradas_brutas": 0,
         "aprovadas": 0,
         "observacao": "Consulte editais públicos federais (AGU, ministérios e autarquias)."
+      },
+      {
+        "nome": "Coca-Cola FEMSA Brasil (Trabalhe Conosco)",
+        "url": "https://trabalheconosco.vagas.com.br/femsa/oportunidades",
+        "status": "monitoramento_link_oficial",
+        "encontradas_brutas": 0,
+        "aprovadas": 0,
+        "observacao": "Portal Vagas.com.br (sem API aberta); link direto para acompanhar oportunidades jurídicas."
       }
     ]
   },
@@ -213,6 +225,17 @@
         ]
       },
       "area": "Direito do Trabalho",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": {
+        "lado": "Empregador (Reclamada / Empresas)",
+        "lado_curto": "Empregador",
+        "tipo": "fato",
+        "evidencia": "Texto oficial cita defesa de empresas, reclamada, passivo trabalhista, eSocial ou clientes corporativos."
+      },
+      "destaques": [
+        "Trabalhista: Empregador"
+      ],
       "score": {
         "nota_geral": 9.3,
         "aprendizado": 9.6,
@@ -327,6 +350,10 @@
         ]
       },
       "area": "Direito / Jurídico Geral",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.9,
         "aprendizado": 9.7,
@@ -444,6 +471,10 @@
         ]
       },
       "area": "Direito Tributário",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.7,
         "aprendizado": 9.5,
@@ -565,6 +596,17 @@
         ]
       },
       "area": "Direito do Trabalho",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": {
+        "lado": "Empregador (Reclamada — perfil da instituição)",
+        "lado_curto": "Empregador",
+        "tipo": "estimativa",
+        "evidencia": "Escritório empresarial ou jurídico corporativo (confirmar na entrevista)."
+      },
+      "destaques": [
+        "Trabalhista: Empregador"
+      ],
       "score": {
         "nota_geral": 8.7,
         "aprendizado": 9.5,
@@ -689,6 +731,10 @@
         ]
       },
       "area": "Contencioso Cível / Consumidor",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.7,
         "aprendizado": 9.5,
@@ -807,6 +853,10 @@
         ]
       },
       "area": "Contencioso Cível / Consumidor",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.7,
         "aprendizado": 9.3,
@@ -924,6 +974,10 @@
         ]
       },
       "area": "Empresarial / Societário & M&A",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.7,
         "aprendizado": 9.5,
@@ -1047,6 +1101,10 @@
         ]
       },
       "area": "PI, Direito Digital & LGPD",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.5,
         "aprendizado": 8.9,
@@ -1151,6 +1209,10 @@
         ]
       },
       "area": "Direito Tributário",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.4,
         "aprendizado": 8.8,
@@ -1268,6 +1330,10 @@
         ]
       },
       "area": "Empresarial / Societário & M&A",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 8.2,
         "aprendizado": 9.1,
@@ -1377,6 +1443,12 @@
         ]
       },
       "area": "Direito / Jurídico Geral",
+      "destaque_penal": false,
+      "destaque_empresa_grande": true,
+      "lado_trabalhista": null,
+      "destaques": [
+        "Empresa Grande"
+      ],
       "score": {
         "nota_geral": 7.7,
         "aprendizado": 7.8,
@@ -1480,6 +1552,10 @@
         ]
       },
       "area": "Direito Tributário",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 7.6,
         "aprendizado": 7.6,
@@ -1584,6 +1660,17 @@
         ]
       },
       "area": "Direito do Trabalho",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": {
+        "lado": "Empregador (Reclamada — perfil da instituição)",
+        "lado_curto": "Empregador",
+        "tipo": "estimativa",
+        "evidencia": "Escritório empresarial ou jurídico corporativo (confirmar na entrevista)."
+      },
+      "destaques": [
+        "Trabalhista: Empregador"
+      ],
       "score": {
         "nota_geral": 7.6,
         "aprendizado": 7.6,
@@ -1685,6 +1772,10 @@
         ]
       },
       "area": "Direito Tributário",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 7.4,
         "aprendizado": 7.2,
@@ -1783,6 +1874,10 @@
         "fontes": []
       },
       "area": "PI, Direito Digital & LGPD",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 7.2,
         "aprendizado": 7.4,
@@ -1886,6 +1981,10 @@
         ]
       },
       "area": "Direito Tributário",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 7.2,
         "aprendizado": 7.2,
@@ -1987,6 +2086,10 @@
         ]
       },
       "area": "Direito Tributário",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 7.2,
         "aprendizado": 7.2,
@@ -2074,6 +2177,17 @@
         "fontes": []
       },
       "area": "Direito do Trabalho",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": {
+        "lado": "Não informado (confirmar na entrevista)",
+        "lado_curto": "Confirmar lado",
+        "tipo": "nao_informado",
+        "evidencia": "O anúncio não especifica se a atuação é pelo empregador (reclamada) ou pelo empregado (reclamante)."
+      },
+      "destaques": [
+        "Trabalhista: Confirmar lado"
+      ],
       "score": {
         "nota_geral": 7.0,
         "aprendizado": 7.0,
@@ -2168,6 +2282,10 @@
         "fontes": []
       },
       "area": "Direito / Jurídico Geral",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 7.0,
         "aprendizado": 7.4,
@@ -2249,6 +2367,10 @@
         "fontes": []
       },
       "area": "Direito / Jurídico Geral",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 6.9,
         "aprendizado": 7.0,
@@ -2350,6 +2472,10 @@
         ]
       },
       "area": "Direito Tributário",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 6.8,
         "aprendizado": 6.5,
@@ -2450,6 +2576,10 @@
         ]
       },
       "area": "Contencioso Cível / Consumidor",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 6.7,
         "aprendizado": 6.5,
@@ -2550,6 +2680,10 @@
         ]
       },
       "area": "Contencioso Cível / Consumidor",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 6.7,
         "aprendizado": 6.5,
@@ -2671,7 +2805,11 @@
           }
         ]
       },
-      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "area": "Defensoria Pública (Cível / Família / Direitos Humanos)",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 6.6,
         "aprendizado": 10.0,
@@ -2793,7 +2931,11 @@
           }
         ]
       },
-      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "area": "Defensoria Pública (Cível / Família / Direitos Humanos)",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
       "score": {
         "nota_geral": 6.6,
         "aprendizado": 10.0,
@@ -2860,10 +3002,10 @@
         ],
         "atribuicoes_tipo": "fato",
         "exemplos_rotina": [
-          "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
-          "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
-          "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
-          "Pesquisar jurisprudência atualizada do TJRS, STJ e STF para fundamentar teses."
+          "Analisar inquéritos policiais, denúncias e autos criminais eletrônicos (eproc/SEEU).",
+          "Redigir minutas de resposta à acusação, alegações finais, memoriais ou habeas corpus.",
+          "Pesquisar jurisprudência penal (TJRS, STJ e STF) sobre tipicidade, dosimetria e nulidades.",
+          "Apoiar a preparação de audiências de instrução, custódia ou sessões do Tribunal do Júri."
         ],
         "exemplos_tipo": "estimativa"
       },
@@ -2916,7 +3058,13 @@
           }
         ]
       },
-      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "area": "Direito Penal / Criminal / Júri",
+      "destaque_penal": true,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [
+        "Direito Penal"
+      ],
       "score": {
         "nota_geral": 6.6,
         "aprendizado": 10.0,
@@ -2982,10 +3130,10 @@
         ],
         "atribuicoes_tipo": "fato",
         "exemplos_rotina": [
-          "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
-          "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
-          "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
-          "Pesquisar jurisprudência atualizada do TJRS, STJ e STF para fundamentar teses."
+          "Analisar inquéritos policiais, denúncias e autos criminais eletrônicos (eproc/SEEU).",
+          "Redigir minutas de resposta à acusação, alegações finais, memoriais ou habeas corpus.",
+          "Pesquisar jurisprudência penal (TJRS, STJ e STF) sobre tipicidade, dosimetria e nulidades.",
+          "Apoiar a preparação de audiências de instrução, custódia ou sessões do Tribunal do Júri."
         ],
         "exemplos_tipo": "estimativa"
       },
@@ -3038,7 +3186,13 @@
           }
         ]
       },
-      "area": "Defensoria Pública (Cível / Criminal / Júri)",
+      "area": "Direito Penal / Criminal / Júri",
+      "destaque_penal": true,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [
+        "Direito Penal"
+      ],
       "score": {
         "nota_geral": 6.5,
         "aprendizado": 9.7,

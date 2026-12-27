@@ -31,7 +31,7 @@
       <div class="header-actions">
         <button id="btn-iphone-setup" type="button" class="btn btn-primary btn-sm">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
-          Widget &amp; Nota
+          Widget &amp; Avisos
         </button>
         <button id="btn-sources" type="button" class="btn btn-ghost btn-sm">Fontes</button>
         <button id="btn-theme-toggle" type="button" class="btn btn-ghost btn-sm btn-icon-label" aria-label="Alternar tema">
@@ -83,9 +83,10 @@
     <section class="filters-panel" aria-label="Filtros e ordenação">
       <div class="search-row">
         <label for="search-input" class="sr-only">Buscar vagas</label>
-        <input id="search-input" type="search" class="search-input" placeholder="Buscar por instituição, área (tributário, trabalhista, penal) ou requisito&hellip;" autocomplete="off" />
+        <input id="search-input" type="search" class="search-input" placeholder="Buscar por instituição, área (penal, trabalhista, tributário) ou requisito&hellip;" autocomplete="off" />
         <label for="sort-select" class="sr-only">Ordenar por</label>
         <select id="sort-select" class="select-control">
+          <option value="destaques">Destaques primeiro</option>
           <option value="nota">Melhor nota (0–10)</option>
           <option value="novas">Novas primeiro</option>
           <option value="prazo">Prazo mais próximo</option>
@@ -94,6 +95,13 @@
       </div>
 
       <div class="chip-groups">
+        <div class="chip-group" role="group" aria-label="Destaques especiais">
+          <button type="button" class="filter-chip is-selected" data-filter="destaque" data-value="todos">Todos destaques</button>
+          <button type="button" class="filter-chip chip-highlight-penal" data-filter="destaque" data-value="penal">&#9733; Direito Penal <span id="chip-count-penal"></span></button>
+          <button type="button" class="filter-chip chip-highlight-grande" data-filter="destaque" data-value="grandes">&#9733; Empresas Grandes <span id="chip-count-grandes"></span></button>
+          <button type="button" class="filter-chip" data-filter="destaque" data-value="empregador">Trabalhista: Empregador</button>
+          <button type="button" class="filter-chip" data-filter="destaque" data-value="empregado">Trabalhista: Empregado</button>
+        </div>
         <div class="chip-group" role="group" aria-label="Local e modalidade">
           <button type="button" class="filter-chip is-selected" data-filter="geo" data-value="todos">Todas regiões</button>
           <button type="button" class="filter-chip" data-filter="geo" data-value="poa">Porto Alegre</button>
@@ -119,10 +127,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Atualização automática diária às <strong>07h30 (Brasília)</strong> via GitHub Actions, sem consumo de tokens de IA. Dados de <strong>Fato</strong> vêm das páginas/editais oficiais; <strong>Estimativas</strong> seguem referências de mercado e são sempre rotuladas.</p>
+      <p>Atualização automática diária às <strong>14h00 (Brasília)</strong> via GitHub Actions, sem consumo de tokens de IA. Dados de <strong>Fato</strong> vêm das páginas/editais oficiais; <strong>Estimativas</strong> seguem referências de mercado e são sempre rotuladas.</p>
       <p class="footer-links">
         <a href="./data/vagas.json" target="_blank" rel="noopener">vagas.json</a>
         <a href="./data/widget.json" target="_blank" rel="noopener">widget.json</a>
+        <a href="./data/notificacao.txt" target="_blank" rel="noopener">notificacao.txt</a>
         <a href="./data/nota-diaria.txt" target="_blank" rel="noopener">nota-diaria.txt</a>
         <a href="./ios/radar-direito-widget.js" target="_blank" rel="noopener">script do widget</a>
       </p>
@@ -170,13 +179,13 @@
     </div>
   </dialog>
 
-  <!-- Modal Widget & Nota no iPhone -->
+  <!-- Modal Widget, Lista Rolável & Notificações no iPhone -->
   <dialog id="modal-iphone" class="modal" aria-labelledby="iphone-title">
     <div class="modal-surface modal-lg">
       <div class="modal-header">
         <div>
-          <p class="modal-eyebrow">iPhone &middot; Baixíssimo uso de bateria</p>
-          <h2 id="iphone-title" class="modal-title">Widget rosa &amp; Nota diária</h2>
+          <p class="modal-eyebrow">iPhone &middot; Atualização diária às 14h00 (Brasília)</p>
+          <h2 id="iphone-title" class="modal-title">Widget rosa, lista rolável &amp; avisos</h2>
         </div>
         <button type="button" class="modal-close" data-close="modal-iphone" aria-label="Fechar guia">&times;</button>
       </div>
@@ -196,19 +205,23 @@
             </div>
             <div id="preview-list" class="w-list"></div>
             <div class="w-foot">
-              <span id="preview-meta">Atualizado automaticamente</span>
-              <span>Toque para abrir</span>
+              <span id="preview-meta">Atualizado às 14h00</span>
+              <span>Ver todas &#8597;</span>
             </div>
           </div>
         </div>
 
         <div class="guide-section">
-          <h3>Opção 1 &mdash; Widget personalizado na Tela de Início (Scriptable)</h3>
-          <p class="guide-note">O código usa <strong>tema automático</strong> (claro/escuro conforme o iPhone) e paleta em <strong>tons de rosa</strong>. Nada roda continuamente no fundo: o iOS atualiza o widget em janelas automáticas baixando um JSON minúsculo.</p>
+          <h3>Opção 1 &mdash; Widget Rosa + Lista Rolável (Scriptable)</h3>
+          <p class="guide-note"><strong>Como deslizar por todas as vagas:</strong></p>
+          <ul class="guide-steps">
+            <li><strong>Dentro do app Scriptable:</strong> ao abrir o script (ou tocar em <em>Ver todas &#8597;</em> no rodapé do widget), abre uma <strong>lista vertical rolável</strong> em tons de rosa com <strong>todas as vagas ativas</strong>, filtros (<em>Todas</em>, <em>&#9733; Penal</em>, <em>&#9733; Grandes</em>, <em>Remoto</em>) e ficha completa ao tocar em cada vaga.</li>
+            <li><strong>Direto na Tela de Início (Conjunto Inteligente / Smart Stack):</strong> empilhe 2 ou 3 widgets do mesmo script usando o campo <em>Parameter</em> = <code>1</code>, <code>2</code>, <code>3</code> (ou <code>penal</code> / <code>grandes</code> / <code>remoto</code>) e deslize para cima e para baixo entre os blocos.</li>
+          </ul>
           <ol class="guide-steps">
             <li>Instale o app gratuito <strong>Scriptable</strong> na App Store.</li>
-            <li>Toque em <strong>Copiar código do widget</strong> abaixo, abra o Scriptable, toque em <strong>+</strong>, cole e salve com o nome <strong>Radar Direito</strong>.</li>
-            <li>Volte à Tela de Início, segure em um espaço vazio &rarr; <strong>+</strong> &rarr; <strong>Scriptable</strong> &rarr; escolha o <strong>tamanho médio</strong> (penúltimo maior no iPhone) &rarr; segure o widget &rarr; <strong>Editar Widget</strong> &rarr; selecione <strong>Radar Direito</strong>.</li>
+            <li>Toque em <strong>Copiar código do widget</strong> abaixo, abra o Scriptable &rarr; <strong>+</strong> &rarr; cole e salve como <strong>Radar Direito</strong>.</li>
+            <li>Na Tela de Início: segure &rarr; <strong>+</strong> &rarr; <strong>Scriptable</strong> &rarr; <strong>tamanho Médio</strong> &rarr; segure &rarr; <strong>Editar Widget</strong> &rarr; selecione <strong>Radar Direito</strong>.</li>
           </ol>
           <div class="guide-actions">
             <button id="btn-copy-widget" type="button" class="btn btn-primary">Copiar código do widget</button>
@@ -217,16 +230,28 @@
         </div>
 
         <div class="guide-section">
-          <h3>Opção 2 &mdash; Nota automática diária no app Notas (Atalhos)</h3>
-          <p class="guide-note">Se quiser também uma nota atualizada todo dia sem app extra, use o app nativo <strong>Atalhos</strong> (1 leitura de texto por dia, ~1 segundo):</p>
+          <h3>Opção 2 &mdash; Notificação diária às 14h10 no iPhone (nativo, sem app extra)</h3>
+          <p class="guide-note">Usa apenas 2 blocos no app nativo <strong>Atalhos</strong> (1 leitura minúscula por dia, impacto praticamente zero na bateria):</p>
+          <div class="copy-url-row">
+            <input id="notif-url-input" type="text" readonly class="search-input mono-input" value="" aria-label="URL da notificação diária" />
+            <button id="btn-copy-notif-url" type="button" class="btn btn-ghost btn-sm">Copiar URL</button>
+          </div>
+          <ol class="guide-steps">
+            <li>Abra <strong>Atalhos</strong> &rarr; <strong>Automação</strong> &rarr; <strong>+</strong> &rarr; <strong>Horário</strong> (<strong>14:10</strong>, <em>Diariamente</em>, <em>Executar imediatamente</em>).</li>
+            <li>Ação 1: <strong>Obter conteúdo de URL</strong> &rarr; cole a URL de <code>notificacao.txt</code> acima.</li>
+            <li>Ação 2: <strong>Mostrar Notificação</strong> &rarr; corpo = conteúdo da URL; título = <em>Radar de Estágios em Direito</em>.</li>
+          </ol>
+          <p class="guide-note" style="margin-top:6px"><em>Opcional (push instantâneo direto da nuvem):</em> o GitHub Actions também suporta enviar via <strong>ntfy.sh</strong> assim que terminar de atualizar às 14h00 — basta adicionar o secret <code>NTFY_TOPIC</code> no repositório.</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>Opção 3 &mdash; Nota automática diária no app Notas (14h10)</h3>
           <div class="copy-url-row">
             <input id="nota-url-input" type="text" readonly class="search-input mono-input" value="" aria-label="URL da nota diária" />
             <button id="btn-copy-nota-url" type="button" class="btn btn-ghost btn-sm">Copiar URL</button>
           </div>
           <ol class="guide-steps">
-            <li>No app <strong>Atalhos</strong> &rarr; <strong>Automação</strong> &rarr; <strong>+</strong> &rarr; <strong>Horário</strong> (ex.: 07h45, Diariamente, <em>Executar imediatamente</em>).</li>
-            <li>Ação 1: <strong>Obter conteúdo de URL</strong> &rarr; cole o link acima (<code>nota-diaria.txt</code>).</li>
-            <li>Ação 2: <strong>Criar Nota</strong> (ou <em>Anexar à nota</em>) usando o conteúdo da URL.</li>
+            <li>No mesmo horário (<strong>14:10</strong>) ou nova automação: <strong>Obter conteúdo de URL</strong> (<code>nota-diaria.txt</code>) &rarr; <strong>Criar Nota</strong>.</li>
           </ol>
         </div>
       </div>

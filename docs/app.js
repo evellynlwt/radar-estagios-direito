@@ -9,11 +9,12 @@
     meta: null,
     vagas: [],
     tab: "todas",
+    destaque: "todos",
     geo: "todos",
     natureza: "todos",
     nivel: "todos",
     search: "",
-    sort: "nota",
+    sort: "destaques",
     favorites: new Set(),
     discarded: new Set(),
     compare: [],
@@ -56,9 +57,7 @@
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.favorites)) state.favorites = new Set(parsed.favorites);
       if (Array.isArray(parsed.discarded)) state.discarded = new Set(parsed.discarded);
-    } catch {
-      // Silencia se storage estiver bloqueado
-    }
+    } catch {}
   }
 
   function savePrefs() {
@@ -70,9 +69,7 @@
           discarded: [...state.discarded],
         })
       );
-    } catch {
-      // Silencia se storage estiver bloqueado
-    }
+    } catch {}
   }
 
   // --- Tema Auto / Claro / Escuro ---
@@ -99,6 +96,13 @@
     applyTheme(next);
   }
 
+  // --- Badges ---
+  function badgeTipo(tipo, labelFato = "Fato", labelEst = "Estimativa") {
+    if (tipo === "fato") return `<span class="badge badge-fact">${labelFato}</span>`;
+    if (tipo === "nao_informado") return `<span class="badge badge-neutral">Info</span>`;
+    return `<span class="badge badge-est">${labelEst}</span>`;
+  }
+
   // --- Filtros e ordenação ---
   function getFilteredVagas() {
     const q = norm(state.search.trim());
@@ -111,6 +115,11 @@
         if (isDisc) return false;
         if (state.tab === "favoritas" && !isFav) return false;
         if (state.tab === "novas" && !v.nova_hoje) return false;
+
+        if (state.destaque === "penal" && !v.destaque_penal) return false;
+        if (state.destaque === "grandes" && !v.destaque_empresa_grande) return false;
+        if (state.destaque === "empregador" && norm(v.lado_trabalhista?.lado_curto) !== "empregador") return false;
+        if (state.destaque === "empregado" && norm(v.lado_trabalhista?.lado_curto) !== "empregado") return false;
 
         if (state.geo === "poa" && v.escopo_geo !== "Porto Alegre") return false;
         if (state.geo === "remoto" && v.modalidade !== "Remoto") return false;
@@ -127,6 +136,8 @@
               v.modalidade,
               v.requisitos?.resumo,
               v.descricao_resumo,
+              v.lado_trabalhista?.lado,
+              (v.destaques || []).join(" "),
             ].join(" ")
           );
           if (!hay.includes(q)) return false;
@@ -134,6 +145,12 @@
         return true;
       })
       .sort((a, b) => {
+        if (state.sort === "destaques") {
+          const scoreDest = (x) => (x.destaque_penal ? 2 : 0) + (x.destaque_empresa_grande ? 1 : 0);
+          const dd = scoreDest(b) - scoreDest(a);
+          if (dd !== 0) return dd;
+          return (b.score?.nota_geral ?? 0) - (a.score?.nota_geral ?? 0);
+        }
         if (state.sort === "novas") {
           const diffNew = (b.nova_hoje ? 1 : 0) - (a.nova_hoje ? 1 : 0);
           if (diffNew !== 0) return diffNew;
@@ -155,11 +172,6 @@
       });
   }
 
-  function badgeTipo(tipo, labelFato = "Fato", labelEst = "Estimativa") {
-    if (tipo === "fato") return `<span class="badge badge-fact">${labelFato}</span>`;
-    return `<span class="badge badge-est">${labelEst}</span>`;
-  }
-
   function updateSummaryAndCounts() {
     const ativas = state.vagas.filter((v) => !state.discarded.has(v.id));
     const novas = ativas.filter((v) => v.nova_hoje);
@@ -167,6 +179,8 @@
     const discs = state.vagas.filter((v) => state.discarded.has(v.id));
     const poa = ativas.filter((v) => v.escopo_geo === "Porto Alegre");
     const rem = ativas.filter((v) => v.modalidade === "Remoto");
+    const penais = ativas.filter((v) => v.destaque_penal);
+    const grandes = ativas.filter((v) => v.destaque_empresa_grande);
 
     $("stat-total").textContent = ativas.length;
     $("stat-new").textContent = novas.length;
@@ -178,8 +192,12 @@
     $("count-favoritas").textContent = favs.length;
     $("count-descartadas").textContent = discs.length;
 
+    $("chip-count-penal").textContent = penais.length ? `(${penais.length})` : "";
+    $("chip-count-grandes").textContent = grandes.length ? `(${grandes.length})` : "";
+
     if (state.meta) {
-      $("last-updated").textContent = `Última coleta: ${state.meta.atualizado_br} • ${state.meta.total_publicas ?? 0} públicas e ${state.meta.total_privadas ?? 0} privadas`;
+      $("last-updated").textContent =
+        `Última coleta: ${state.meta.atualizado_br} • ${penais.length} em Direito Penal • ${grandes.length} em Empresas Grandes • Atualiza às 14h00 (BRT)`;
     }
   }
 
@@ -217,21 +235,36 @@
         const natBadge = v.instituicao?.natureza === "Pública" ? "badge-pub" : "badge-priv";
         const bolsaTxt = v.remuneracao?.texto || "A confirmar";
         const bolsaCurta = bolsaTxt.length > 52 ? bolsaTxt.slice(0, 50) + "…" : bolsaTxt;
+        const cardClasses = [
+          "job-card",
+          v.destaque_penal ? "is-penal" : "",
+          v.destaque_empresa_grande ? "is-grande" : "",
+        ].filter(Boolean).join(" ");
+
+        const lt = v.lado_trabalhista;
+        const ltLine = lt
+          ? `<div class="fact-line">
+              <span><strong>Lado trabalhista:</strong> ${esc(lt.lado_curto)}</span>
+              ${badgeTipo(lt.tipo, "Fato", "Est.")}
+            </div>`
+          : "";
 
         return `
-          <article class="job-card" data-id="${esc(v.id)}">
+          <article class="${cardClasses}" data-id="${esc(v.id)}">
             <div class="job-card-head">
               <div>
                 <p class="job-inst">${esc(v.instituicao?.nome)}</p>
                 <h2 class="job-title">${esc(v.titulo)}</h2>
               </div>
-              <div class="score-pill" title="Estimativa: ${esc(sc.formula || '')}">
+              <div class="score-pill" title="Estimativa: ${esc(sc.formula || "")}">
                 <strong>${Number(sc.nota_geral).toFixed(1)}</strong>
                 <span>/ 10</span>
               </div>
             </div>
 
             <div class="badge-row">
+              ${v.destaque_penal ? `<span class="badge badge-penal">&#9733; Direito Penal</span>` : ""}
+              ${v.destaque_empresa_grande ? `<span class="badge badge-grande">&#9733; Empresa Grande</span>` : ""}
               ${v.nova_hoje ? `<span class="badge badge-new">NOVA</span>` : ""}
               <span class="badge ${natBadge}">${esc(v.instituicao?.natureza || "Privada")}</span>
               <span class="badge badge-neutral">${esc(v.modalidade)}</span>
@@ -239,6 +272,7 @@
             </div>
 
             <div class="job-facts">
+              ${ltLine}
               <div class="fact-line">
                 <span><strong>Local:</strong> ${esc(v.localizacao)}</span>
               </div>
@@ -286,10 +320,27 @@
     if (!v) return;
     const sc = v.score || {};
     const rep = v.reputacao || {};
+    const lt = v.lado_trabalhista;
     const isFav = state.favorites.has(v.id);
 
     $("detail-eyebrow").textContent = `${v.instituicao?.nome} • ${v.instituicao?.natureza} • ${v.modalidade}`;
     $("detail-title").textContent = v.titulo;
+
+    const destaquesHtml =
+      v.destaque_penal || v.destaque_empresa_grande
+        ? `<div class="badge-row">
+            ${v.destaque_penal ? `<span class="badge badge-penal">&#9733; Destaque: Direito Penal</span>` : ""}
+            ${v.destaque_empresa_grande ? `<span class="badge badge-grande">&#9733; Empresa Grande</span>` : ""}
+          </div>`
+        : "";
+
+    const trabBlock = lt
+      ? `<div class="kv-item" style="grid-column: 1 / -1">
+          <div class="kv-label"><span>Atuação Trabalhista (Empregador vs. Empregado)</span>${badgeTipo(lt.tipo)}</div>
+          <div class="kv-val">${esc(lt.lado)}</div>
+          <p style="margin:4px 0 0;font-size:.76rem">${esc(lt.evidencia || "")}</p>
+        </div>`
+      : "";
 
     const benefHtml =
       v.beneficios?.itens?.length > 0
@@ -336,9 +387,11 @@
     ].join("");
 
     $("detail-body").innerHTML = `
+      ${destaquesHtml}
       <section class="detail-section">
         <h3>1. Dados principais</h3>
         <div class="kv-grid">
+          ${trabBlock}
           <div class="kv-item">
             <div class="kv-label"><span>Remuneração</span>${badgeTipo(v.remuneracao?.tipo)}</div>
             <div class="kv-val">${esc(v.remuneracao?.texto || "A confirmar")}</div>
@@ -454,6 +507,8 @@
           <thead><tr><th>Critério</th>${headerCols}</tr></thead>
           <tbody>
             ${row("Nota Geral (0–10)", (v) => `<td class="${v.score?.nota_geral === maxNota ? "best-cell" : ""}">${Number(v.score?.nota_geral).toFixed(1)} / 10</td>`)}
+            ${row("Destaques", (v) => `<td>${v.destaque_penal ? `<span class="badge badge-penal">★ Penal</span> ` : ""}${v.destaque_empresa_grande ? `<span class="badge badge-grande">★ Grande</span>` : (!v.destaque_penal ? "—" : "")}</td>`)}
+            ${row("Lado Trabalhista", (v) => v.lado_trabalhista ? `<td>${esc(v.lado_trabalhista.lado_curto)}<br>${badgeTipo(v.lado_trabalhista.tipo, "Fato", "Est.")}</td>` : `<td>—</td>`)}
             ${row("Aprendizado", (v) => `<td class="${v.score?.aprendizado === maxApr ? "best-cell" : ""}">${Number(v.score?.aprendizado).toFixed(1)} / 10</td>`)}
             ${row("Crescimento", (v) => `<td class="${v.score?.crescimento === maxCresc ? "best-cell" : ""}">${Number(v.score?.crescimento).toFixed(1)} / 10</td>`)}
             ${row("Efetivação", (v) => `<td class="${v.score?.efetivacao === maxEfet ? "best-cell" : ""}">${Number(v.score?.efetivacao).toFixed(1)} / 10</td>`)}
@@ -478,23 +533,37 @@
   function renderWidgetPreview() {
     const ativas = state.vagas.filter((v) => !state.discarded.has(v.id));
     const novas = ativas.filter((v) => v.nova_hoje).length;
-    const top = [...ativas]
-      .sort((a, b) => (b.score?.nota_geral ?? 0) - (a.score?.nota_geral ?? 0))
-      .slice(0, 3);
+
+    const picked = [];
+    const seen = new Set();
+    const add = (v) => { if (v && !seen.has(v.id)) { picked.push(v); seen.add(v.id); } };
+    const sorted = [...ativas].sort((a, b) => (b.score?.nota_geral ?? 0) - (a.score?.nota_geral ?? 0));
+    add(sorted.find((v) => !v.banco_talentos) || sorted[0]);
+    add(sorted.find((v) => v.destaque_penal));
+    add(sorted.find((v) => v.destaque_empresa_grande));
+    for (const v of sorted) {
+      if (picked.length >= 3) break;
+      add(v);
+    }
 
     $("preview-new-pill").textContent = novas > 0 ? `+${novas} novas` : `${ativas.length} ativas`;
-    $("preview-meta").textContent = state.meta ? `Atualizado ${state.meta.atualizado_br.slice(0, 5)}` : "Atualizado diariamente";
-    $("preview-list").innerHTML = top
-      .map(
-        (v) => `
+    $("preview-meta").textContent = state.meta ? `Atualizado ${state.meta.atualizado_br.slice(0, 5)} · 14h` : "Atualizado às 14h00";
+    $("preview-list").innerHTML = picked
+      .slice(0, 3)
+      .map((v) => {
+        const tags = [];
+        if (v.destaque_penal) tags.push(`<span class="w-mini-tag w-mini-penal">PENAL</span>`);
+        if (v.destaque_empresa_grande) tags.push(`<span class="w-mini-tag w-mini-grande">GRANDE</span>`);
+        const lt = v.lado_trabalhista ? ` · ${esc(v.lado_trabalhista.lado_curto)}` : "";
+        return `
           <div class="w-row">
             <div class="w-row-main">
-              <div class="w-row-title">${v.nova_hoje ? "● " : ""}${esc(v.instituicao?.nome)}</div>
-              <div class="w-row-sub">${esc(v.modalidade)} &middot; ${esc((v.remuneracao?.texto || "").replace(/\(.*\)/, "").trim().slice(0, 26))}</div>
+              <div class="w-row-title">${tags.length ? `<span class="w-mini-tags">${tags.join("")}</span>` : ""}${esc(v.instituicao?.nome)}</div>
+              <div class="w-row-sub">${esc(v.modalidade)}${lt} &middot; ${esc((v.remuneracao?.texto || "").replace(/\(.*\)/, "").trim().slice(0, 24))}</div>
             </div>
             <div class="w-row-score">${Number(v.score?.nota_geral).toFixed(1)}</div>
-          </div>`
-      )
+          </div>`;
+      })
       .join("");
   }
 
@@ -506,6 +575,7 @@
         <h3>Metodologia Fato vs. Estimativa</h3>
         <p>${esc(state.meta?.formula_score || "")}</p>
         <p><strong>${badgeTipo("fato")}</strong> Informação publicada diretamente no anúncio, edital oficial ou Portal da Transparência. <strong>${badgeTipo("estimativa")}</strong> Referência de mercado ou síntese qualitativa usada quando a vaga omite um dado.</p>
+        <p><strong>Classificação Trabalhista:</strong> indica se a atuação é pelo <strong>Empregador (Reclamada)</strong> ou <strong>Empregado (Reclamante)</strong>. Quando o texto não informa e a empresa/banca é corporativa, é exibida como <em>Estimativa</em>; se for confidencial, aparece como <em>Confirmar lado</em>.</p>
       </div>
       <div class="detail-section">
         <h3>Status das fontes nesta coleta</h3>
@@ -525,6 +595,7 @@
         </div>
       </div>
     `;
+    $("sources-body").scrollTop = 0;
     $("modal-sources").showModal();
   }
 
@@ -610,6 +681,17 @@
     reader.readAsText(file);
   }
 
+  async function copyInput(id, okMsg) {
+    const inp = $(id);
+    try {
+      await navigator.clipboard.writeText(inp.value);
+      showToast(okMsg);
+    } catch {
+      inp.select();
+      showToast("Selecione e copie o link manualmente.");
+    }
+  }
+
   // --- Listeners ---
   function bindEvents() {
     $("btn-theme-toggle").addEventListener("click", cycleTheme);
@@ -617,6 +699,7 @@
     $("btn-iphone-setup").addEventListener("click", () => {
       const base = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "");
       $("nota-url-input").value = new URL("data/nota-diaria.txt", base).href;
+      $("notif-url-input").value = new URL("data/notificacao.txt", base).href;
       renderWidgetPreview();
       $("modal-iphone").showModal();
     });
@@ -633,22 +716,14 @@
         const res = await fetch("./ios/radar-direito-widget.js");
         const code = await res.text();
         await navigator.clipboard.writeText(code);
-        showToast("Código do widget copiado! Cole no Scriptable.");
+        showToast("Código v2 copiado! Atualize no Scriptable.");
       } catch {
         showToast("Não foi possível copiar — abra o arquivo .js ao lado.");
       }
     });
 
-    $("btn-copy-nota-url").addEventListener("click", async () => {
-      const inp = $("nota-url-input");
-      try {
-        await navigator.clipboard.writeText(inp.value);
-        showToast("URL da nota diária copiada!");
-      } catch {
-        inp.select();
-        showToast("Selecione e copie o link manualmente.");
-      }
-    });
+    $("btn-copy-notif-url").addEventListener("click", () => copyInput("notif-url-input", "URL da notificação copiada!"));
+    $("btn-copy-nota-url").addEventListener("click", () => copyInput("nota-url-input", "URL da nota diária copiada!"));
 
     $("btn-export").addEventListener("click", exportPrefs);
     $("input-import").addEventListener("change", (e) => importPrefs(e.target.files?.[0]));

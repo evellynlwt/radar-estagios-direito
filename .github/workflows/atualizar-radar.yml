@@ -2,8 +2,8 @@ name: Atualizar Radar de Estágios em Direito
 
 on:
   schedule:
-    # 07h30 horário de Brasília (UTC-3) todos os dias
-    - cron: "30 10 * * *"
+    # 14h00 horário de Brasília (UTC-3) todos os dias
+    - cron: "0 17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -36,22 +36,40 @@ jobs:
           v = json.loads(Path("docs/data/vagas.json").read_text(encoding="utf-8"))
           w = json.loads(Path("docs/data/widget.json").read_text(encoding="utf-8"))
           n = Path("docs/data/nota-diaria.txt").read_text(encoding="utf-8")
+          nt = Path("docs/data/notificacao.txt").read_text(encoding="utf-8")
           assert "vagas" in v and isinstance(v["vagas"], list)
-          assert "top_vagas" in w
+          assert "top_vagas" in w and len(w["top_vagas"]) <= 15
           assert Path("docs/data/widget.json").stat().st_size < 20000
           assert len(n.strip()) > 20
-          print(f"OK: {len(v['vagas'])} vagas, widget {Path('docs/data/widget.json').stat().st_size} bytes")
+          assert 20 < len(nt.strip()) < 600
+          print(f"OK: {len(v['vagas'])} vagas, penal={v['meta']['total_penal']}, grandes={v['meta']['total_empresas_grandes']}, widget {Path('docs/data/widget.json').stat().st_size} bytes, notif {len(nt)} chars")
           EOF
 
       - name: Publicar atualização se houver mudanças
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/vagas.json docs/data/widget.json docs/data/nota-diaria.txt
+          git add docs/data/vagas.json docs/data/widget.json docs/data/nota-diaria.txt docs/data/notificacao.txt
           if git diff --cached --quiet; then
             echo "Nenhuma alteração nos dados de vagas."
           else
             DATA_BR="$(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')"
             git commit -m "chore(dados): atualizar radar em ${DATA_BR}"
             git push
+          fi
+
+      - name: Enviar notificação push opcional (ntfy.sh)
+        if: success()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ] && [ -f docs/data/notificacao.txt ]; then
+            curl -fsS -m 15 \
+              -H "Title: Radar de Estágios em Direito" \
+              -H "Click: https://evellynlwt.github.io/radar-estagios-direito/" \
+              -H "Tags: scales,cherry_blossom" \
+              --data-binary @docs/data/notificacao.txt \
+              "https://ntfy.sh/${NTFY_TOPIC}" || true
+          else
+            echo "NTFY_TOPIC não configurado — use a automação nativa do app Atalhos (14h10) com docs/data/notificacao.txt."
           fi

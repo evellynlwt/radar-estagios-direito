@@ -13,6 +13,7 @@ Critérios estritos:
 from __future__ import annotations
 
 import base64
+import concurrent.futures
 import datetime as dt
 import hashlib
 import html
@@ -35,6 +36,7 @@ INSTITUICOES_PATH = DATA_DIR / "instituicoes.json"
 VAGAS_OUT = OUT_DIR / "vagas.json"
 WIDGET_OUT = OUT_DIR / "widget.json"
 NOTA_OUT = OUT_DIR / "nota-diaria.txt"
+NOTIF_OUT = OUT_DIR / "notificacao.txt"
 
 SITE_URL = os.environ.get(
     "RADAR_SITE_URL", "https://evellynlwt.github.io/radar-estagios-direito/"
@@ -47,6 +49,7 @@ USER_AGENT = (
 )
 
 GUPY_CAREER_SUBDOMAINS = [
+    # Grandes bancas POA & Remoto BR
     "soutocorrea",
     "silveiroadvogados",
     "tozzinifreire",
@@ -65,16 +68,47 @@ GUPY_CAREER_SUBDOMAINS = [
     "villelabrasilbank",
     "ativagr",
     "capemisa",
+    # Grandes marcas / empresas (mídia, bebidas, varejo, bancos, RS)
+    "gruporbs",
+    "sejasbt",
+    "gss",
+    "cocacola",
+    "solarcocacola",
+    "koandina",
+    "globo",
+    "ambev",
+    "lojasrenner",
+    "renner",
+    "grupoboticario",
+    "vemproitau",
+    "lojaspanvel",
+    "hospitalmoinhos",
+    "unimedpoa",
+    "slcagricola",
+    "zenvia",
+    "ipiranga",
+    "vivo",
+    "localiza",
+    "randoncorp",
+    "mondelez",
+    "weg",
+    "vibra",
+    "getnet",
+    "stone",
 ]
 
 GUPY_SEARCH_QUERIES = [
     "term=Est%C3%A1gio%20Direito&state=Rio%20Grande%20do%20Sul",
     "term=Estagi%C3%A1rio%20Direito&state=Rio%20Grande%20do%20Sul",
     "term=Est%C3%A1gio%20Jur%C3%ADdico&state=Rio%20Grande%20do%20Sul",
+    "term=Est%C3%A1gio%20Direito%20Penal&state=Rio%20Grande%20do%20Sul",
+    "term=Est%C3%A1gio%20Criminal&state=Rio%20Grande%20do%20Sul",
     "term=Est%C3%A1gio%20Direito&workplaceTypes[]=remote",
     "term=Direito&workplaceTypes[]=remote",
     "term=Jur%C3%ADdico&workplaceTypes[]=remote",
     "term=Est%C3%A1gio%20Jur%C3%ADdico&workplaceTypes[]=remote",
+    "term=Direito%20Penal&workplaceTypes[]=remote",
+    "term=Criminal&workplaceTypes[]=remote",
 ]
 
 REMOTAR_SEARCHES = [
@@ -601,10 +635,158 @@ def extrair_beneficios_texto(texto: str) -> list[str]:
     return encontrados
 
 
+EMPRESAS_GRANDES_TERMOS = [
+    "grupo rbs", "gruporbs", "rbs",
+    "coca-cola", "coca cola", "solar coca-cola", "coca-cola andina", "coca-cola femsa", "koandina",
+    "sbt", "grupo silvio santos", "sejasbt",
+    "globo", "lojas renner", "renner s.a", "ambev", "gerdau", "tramontina",
+    "itau", "bradesco", "santander", "banco do brasil", "caixa economica", "nubank",
+    "mercado livre", "grupo boticario", "boticario", "natura",
+    "vivo", "telefonica brasil", "claro", "tim ",
+    "petrobras", "vale ", "braskem", "ipiranga", "dell", "sap ",
+    "nestle", "unilever", "pepsico", "heineken", "mondelez",
+    "panvel", "zaffari", "unimed", "hospital moinhos", "slc agricola",
+    "randoncorp", "empresas randon", "randon", "marcopolo", "weg",
+    "localiza", "magalu", "magazine luiza", "ifood", "stone", "xp inc", "btg pactual",
+    "capemisa", "sicredi", "banrisul", "vibra", "getnet", "agibank", "b3 ", "embraer", "raizen",
+]
+
+
+def eh_direito_penal(titulo: str, area: str = "", descricao: str = "", instituicao: str = "") -> bool:
+    """
+    Detecta atuação em Direito Penal/Criminal/Júri sem falsos positivos
+    (ex.: editais cíveis da DPE-RS que apenas listam matérias padrão no rodapé).
+    """
+    t = norm_text(f"{titulo} {area}")
+    pat_penal = r"\b(?:direito\s+penal|penal|criminal|juri|tribunal\s+do\s+juri|execucao\s+penal|processo\s+penal|inquerito\s+policial|audiencia\s+de\s+custodia|crimes?|delitos?)\b"
+    if re.search(pat_penal, t):
+        return True
+    # Em órgãos públicos com texto padrão multiárea (DPE-RS), confiar apenas no título/unidade
+    inst_n = norm_text(instituicao)
+    if "defensoria" in inst_n or "ministerio publico" in inst_n or "tribunal de justica" in inst_n:
+        return False
+    d = norm_text(descricao[:1200])
+    return bool(re.search(r"\b(?:direito\s+penal|advocacia\s+criminal|contencioso\s+criminal|defesa\s+criminal|execucao\s+penal|tribunal\s+do\s+juri|processos?\s+criminais|acoes?\s+penais)\b", d))
+
+
+def detectar_lado_trabalhista(
+    titulo: str,
+    descricao: str = "",
+    instituicao_nome: str = "",
+    inst_curada: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """
+    Identifica em vagas de Direito Trabalhista se a atuação é pelo Empregador (Reclamada),
+    Empregado (Reclamante), Órgão Julgador, Ambos, ou Não informado.
+    Sempre diferencia Fato (evidência no texto) de Estimativa (perfil institucional).
+    """
+    t_all = norm_text(f"{titulo} {descricao}")
+    eh_trab = bool(
+        re.search(r"\b(?:trabalhist[ao]s?|direito\s+do\s+trabalho|clt|trt\d*|reclamatori[ao]s?|relacoes\s+sindicais|passivo\s+trabalhista|esocial)\b", norm_text(titulo))
+        or re.search(r"\b(?:direito\s+do\s+trabalho|contencioso\s+trabalhista|consultivo\s+trabalhista|reclamatori[ao]s?\s+trabalhistas|trt\d*)\b", norm_text(descricao[:1500]))
+    )
+    if not eh_trab:
+        return None
+
+    # Órgão julgador
+    inst_n = norm_text(instituicao_nome)
+    if (inst_curada and inst_curada.get("atuacao_trabalhista") == "orgao_julgador") or "trt4" in inst_n or "justica do trabalho" in inst_n:
+        return {
+            "lado": "Órgão Julgador (Justiça do Trabalho)",
+            "lado_curto": "Órgão Julgador",
+            "tipo": "fato",
+            "evidencia": "Tribunal/órgão julgador — não atua por reclamante nem reclamada.",
+        }
+
+    pat_empregador = [
+        r"\bdefesa\s+de\s+empresas\b",
+        r"\breclamad[ao]s?\b",
+        r"\bpassivo\s+trabalhista\b",
+        r"\besocial\b",
+        r"\brevisao\s+de\s+praticas\s+trabalhistas\b",
+        r"\bclientes\s+empresariais\b",
+        r"\bclientes\s+nacionais\s+e\s+multinacionais\b",
+        r"\bconsultivo\s+trabalhista[^.\n]{0,30}empresas\b",
+        r"\bcontencioso\s+trabalhista\s+empresarial\b",
+        r"\bdepartamento\s+juridico[^.\n]{0,30}trabalhista\b",
+        r"\bdefesa\s+patronal\b",
+        r"\bsindicato\s+patronal\b",
+        r"\bempregador(?:es)?\b",
+    ]
+    pat_empregado = [
+        r"\breclamantes?\b",
+        r"\bdefesa\s+d[eo]s?\s+trabalhador(?:es)?\b",
+        r"\bdireitos?\s+d[eo]s?\s+trabalhador(?:es)?\b",
+        r"\bsindicato\s+(?:laboral|profissional|dos\s+trabalhadores)\b",
+        r"\brepresentacao\s+de\s+empregados\b",
+        r"\batuacao\s+pelo\s+empregado\b",
+        r"\bdefesa\s+dos\s+empregados\b",
+        r"\bajuizamento\s+de\s+reclamatorias\b",
+    ]
+
+    tem_empregador = any(re.search(p, t_all) for p in pat_empregador)
+    tem_empregado = any(re.search(p, t_all) for p in pat_empregado)
+
+    if tem_empregador and tem_empregado:
+        return {
+            "lado": "Ambos / Misto (Empregador e Empregado)",
+            "lado_curto": "Ambos / Misto",
+            "tipo": "fato",
+            "evidencia": "Descrição menciona atuação tanto pelo polo patronal quanto pelo trabalhador.",
+        }
+    if tem_empregador:
+        return {
+            "lado": "Empregador (Reclamada / Empresas)",
+            "lado_curto": "Empregador",
+            "tipo": "fato",
+            "evidencia": "Texto oficial cita defesa de empresas, reclamada, passivo trabalhista, eSocial ou clientes corporativos.",
+        }
+    if tem_empregado:
+        return {
+            "lado": "Empregado (Reclamante / Trabalhador)",
+            "lado_curto": "Empregado",
+            "tipo": "fato",
+            "evidencia": "Texto oficial cita atuação por reclamante, defesa de trabalhadores ou sindicato laboral.",
+        }
+
+    if inst_curada and inst_curada.get("atuacao_trabalhista") == "empregador":
+        return {
+            "lado": "Empregador (Reclamada — perfil da instituição)",
+            "lado_curto": "Empregador",
+            "tipo": "estimativa",
+            "evidencia": "Escritório empresarial ou jurídico corporativo (confirmar na entrevista).",
+        }
+
+    return {
+        "lado": "Não informado (confirmar na entrevista)",
+        "lado_curto": "Confirmar lado",
+        "tipo": "nao_informado",
+        "evidencia": "O anúncio não especifica se a atuação é pelo empregador (reclamada) ou pelo empregado (reclamante).",
+    }
+
+
+def eh_empresa_grande(instituicao_nome: str, inst_curada: dict[str, Any] | None = None) -> bool:
+    if inst_curada and inst_curada.get("empresa_grande") is True:
+        return True
+    nome_n = norm_text(instituicao_nome)
+    if not nome_n or "confidencial" in nome_n:
+        return False
+    return any(termo in f"{nome_n} " for termo in EMPRESAS_GRANDES_TERMOS)
+
+
 def inferir_area_e_rotina(titulo: str, descricao: str = "", natureza: str = "Privada") -> tuple[str, list[str]]:
+    t_only = norm_text(titulo)
     ctx = norm_text(f"{titulo} {descricao[:800]}")
+    # Direito Penal / Criminal / Júri sempre tem prioridade (inclusive na DPE-RS/MPRS)
+    if re.search(r"\b(?:penal|criminal|juri|execucao penal|inquerito policial)\b", t_only):
+        return "Direito Penal / Criminal / Júri", [
+            "Analisar inquéritos policiais, denúncias e autos criminais eletrônicos (eproc/SEEU).",
+            "Redigir minutas de resposta à acusação, alegações finais, memoriais ou habeas corpus.",
+            "Pesquisar jurisprudência penal (TJRS, STJ e STF) sobre tipicidade, dosimetria e nulidades.",
+            "Apoiar a preparação de audiências de instrução, custódia ou sessões do Tribunal do Júri.",
+        ]
     if "defensoria" in ctx:
-        return "Defensoria Pública (Cível / Criminal / Júri)", [
+        return "Defensoria Pública (Cível / Família / Direitos Humanos)", [
             "Ler intimações do dia no eproc e organizar prazos urgentes da Defensoria.",
             "Redigir minutas de petições, contestações ou habeas corpus sob supervisão do Defensor.",
             "Acompanhar atendimentos ao público assistido e audiências (presenciais ou virtuais).",
@@ -869,9 +1051,10 @@ def enriquecer_vaga(vaga: dict[str, Any], instituicoes: list[dict[str, Any]]) ->
         }
 
     # Área & Rotina prática
+    texto_pratica = vaga.get("descricao_resumo", "") + " " + " ".join(vaga.get("pratica", {}).get("atribuicoes_vaga", []))
     area, exemplos = inferir_area_e_rotina(
         vaga["titulo"],
-        vaga.get("descricao_resumo", "") + " " + " ".join(vaga.get("pratica", {}).get("atribuicoes_vaga", [])),
+        texto_pratica,
         vaga["instituicao"]["natureza"],
     )
     vaga["area"] = vaga.get("area") or area
@@ -879,6 +1062,24 @@ def enriquecer_vaga(vaga: dict[str, Any], instituicoes: list[dict[str, Any]]) ->
     vaga["pratica"]["atribuicoes_tipo"] = "fato" if vaga["pratica"].get("atribuicoes_vaga") else "nao_informado"
     vaga["pratica"]["exemplos_rotina"] = exemplos
     vaga["pratica"]["exemplos_tipo"] = "estimativa"
+
+    # Destaques v2: Direito Penal, Lado Trabalhista (Empregador/Empregado), Empresa Grande
+    texto_analise = vaga.pop("_texto_completo", None) or texto_pratica
+    vaga["destaque_penal"] = eh_direito_penal(
+        vaga["titulo"], vaga["area"], texto_analise, vaga["instituicao"]["nome"]
+    )
+    vaga["destaque_empresa_grande"] = eh_empresa_grande(vaga["instituicao"]["nome"], inst)
+    vaga["lado_trabalhista"] = detectar_lado_trabalhista(
+        vaga["titulo"], texto_analise, vaga["instituicao"]["nome"], inst
+    )
+    destaques = []
+    if vaga["destaque_penal"]:
+        destaques.append("Direito Penal")
+    if vaga["destaque_empresa_grande"]:
+        destaques.append("Empresa Grande")
+    if vaga["lado_trabalhista"]:
+        destaques.append(f"Trabalhista: {vaga['lado_trabalhista']['lado_curto']}")
+    vaga["destaques"] = destaques
 
     # Score 0-10
     vaga["score"] = calcular_score(vaga, inst)
@@ -957,39 +1158,42 @@ def coletar_gupy(hoje: dt.date) -> tuple[list[dict[str, Any]], dict[str, Any]]:
                 }
         time.sleep(0.15)
 
-    # 2. Páginas de carreira monitoradas (grandes bancas POA & empresas remotas)
-    for sub in GUPY_CAREER_SUBDOMAINS:
+    # 2. Páginas de carreira monitoradas (grandes bancas POA & grandes empresas como RBS, Coca-Cola, SBT, etc.)
+    def _fetch_career_page(sub: str) -> tuple[str, str, list[dict[str, Any]]]:
         url = f"https://{sub}.gupy.io/"
         st, body = http_get(url, timeout=12)
         if st != 200 or not body:
-            continue
+            return sub, sub, []
         nd = extract_next_data(body)
         if not nd:
-            continue
+            return sub, sub, []
         pp = nd.get("props", {}).get("pageProps", {})
         company_name = (pp.get("careerPage") or {}).get("name") or sub
         jobs = pp.get("jobs") or []
-        for it in jobs:
-            jid = str(it.get("id") or "")
-            if not jid:
-                continue
-            jurl = f"https://{sub}.gupy.io/jobs/{jid}"
-            if jid not in raw_by_id:
-                raw_by_id[jid] = {
-                    "id": jid,
-                    "name": it.get("name", ""),
-                    "careerPageName": company_name,
-                    "type": it.get("type", ""),
-                    "workplaceType": it.get("workplaceType", ""),
-                    "isRemoteWork": it.get("isRemoteWork"),
-                    "city": it.get("city") or "",
-                    "state": it.get("state") or "",
-                    "publishedDate": it.get("publishedDate"),
-                    "applicationDeadline": it.get("applicationDeadline"),
-                    "jobUrl": jurl,
-                    "subdomain": sub,
-                }
-        time.sleep(0.1)
+        return sub, company_name, jobs
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        for sub, company_name, jobs in ex.map(_fetch_career_page, GUPY_CAREER_SUBDOMAINS):
+            for it in jobs:
+                jid = str(it.get("id") or "")
+                if not jid:
+                    continue
+                jurl = f"https://{sub}.gupy.io/jobs/{jid}"
+                if jid not in raw_by_id:
+                    raw_by_id[jid] = {
+                        "id": jid,
+                        "name": it.get("name", ""),
+                        "careerPageName": company_name,
+                        "type": it.get("type", ""),
+                        "workplaceType": it.get("workplaceType", ""),
+                        "isRemoteWork": it.get("isRemoteWork"),
+                        "city": it.get("city") or "",
+                        "state": it.get("state") or "",
+                        "publishedDate": it.get("publishedDate"),
+                        "applicationDeadline": it.get("applicationDeadline"),
+                        "jobUrl": jurl,
+                        "subdomain": sub,
+                    }
 
     vagas: list[dict[str, Any]] = []
     for jid, item in raw_by_id.items():
@@ -1657,6 +1861,14 @@ def fontes_referencia_fixas() -> list[dict[str, Any]]:
             "aprovadas": 0,
             "observacao": "Consulte editais públicos federais (AGU, ministérios e autarquias).",
         },
+        {
+            "nome": "Coca-Cola FEMSA Brasil (Trabalhe Conosco)",
+            "url": "https://trabalheconosco.vagas.com.br/femsa/oportunidades",
+            "status": "monitoramento_link_oficial",
+            "encontradas_brutas": 0,
+            "aprovadas": 0,
+            "observacao": "Portal Vagas.com.br (sem API aberta); link direto para acompanhar oportunidades jurídicas.",
+        },
     ]
 
 
@@ -1760,113 +1972,208 @@ def aplicar_historico_novidades(vagas: list[dict[str, Any]], hoje: dt.date) -> N
 # Geração das saídas (vagas.json, widget.json, nota-diaria.txt)
 # ---------------------------------------------------------------------------
 
+def _compactar_vaga_widget(v: dict[str, Any]) -> dict[str, Any]:
+    rem_txt = v["remuneracao"]["texto"]
+    if rem_txt and len(rem_txt) > 36:
+        m = re.search(r"R\$\s*[\d.,]+(?:\s*a\s*R\$\s*[\d.,]+)?(?:/mês|/hora|/h)?", rem_txt)
+        rem_curto = m.group(0) if m else "A confirmar"
+        if v["remuneracao"]["tipo"] == "estimativa":
+            rem_curto = f"~{rem_curto}"
+    else:
+        rem_curto = rem_txt or "A confirmar"
+
+    mod_curta = "Remoto" if v["modalidade"] == "Remoto" else f"POA · {v['modalidade']}"
+    lt = v.get("lado_trabalhista")
+    return {
+        "id": v["id"],
+        "titulo": v["titulo"][:58],
+        "instituicao": v["instituicao"]["nome"][:42],
+        "natureza": v["instituicao"]["natureza"],
+        "modalidade": mod_curta,
+        "nivel": "Pós/Res." if "Pós" in v["nivel"] else "Grad.",
+        "bolsa": rem_curto,
+        "bolsa_tipo": v["remuneracao"]["tipo"],
+        "nota": v["score"]["nota_geral"],
+        "nova": bool(v.get("nova_hoje")),
+        "prazo": v["prazo_label"] if v.get("prazo_iso") else "Aberta",
+        "url": v["link_candidatura"],
+        "destaque_penal": bool(v.get("destaque_penal")),
+        "destaque_empresa_grande": bool(v.get("destaque_empresa_grande")),
+        "lado_trabalhista": lt["lado_curto"] if isinstance(lt, dict) else None,
+    }
+
+
 def gerar_widget_json(payload_completo: dict[str, Any]) -> dict[str, Any]:
     vagas = payload_completo["vagas"]
-    # Prioriza vagas imediatas (não banco de talentos), graduação, novas e maiores notas
     ordered = sorted(
         vagas,
         key=lambda x: (
             0 if x.get("banco_talentos") else 1,
             1 if x["nivel"] == "Graduação" else 0,
             1 if x.get("nova_hoje") else 0,
+            1 if (x.get("destaque_penal") or x.get("destaque_empresa_grande")) else 0,
             x["score"]["nota_geral"],
         ),
         reverse=True,
     )
-    top_compact = []
-    for v in ordered[:6]:
-        rem_txt = v["remuneracao"]["texto"]
-        if rem_txt and len(rem_txt) > 36:
-            m = re.search(r"R\$\s*[\d.,]+(?:\s*a\s*R\$\s*[\d.,]+)?(?:/mês|/hora|/h)?", rem_txt)
-            rem_curto = m.group(0) if m else "A confirmar"
-            if v["remuneracao"]["tipo"] == "estimativa":
-                rem_curto = f"~{rem_curto}"
-        else:
-            rem_curto = rem_txt or "A confirmar"
 
-        mod_curta = "Remoto" if v["modalidade"] == "Remoto" else f"POA · {v['modalidade']}"
-        top_compact.append(
-            {
-                "id": v["id"],
-                "titulo": v["titulo"][:56],
-                "instituicao": v["instituicao"]["nome"][:42],
-                "natureza": v["instituicao"]["natureza"],
-                "modalidade": mod_curta,
-                "nivel": "Pós/Res." if "Pós" in v["nivel"] else "Grad.",
-                "bolsa": rem_curto,
-                "bolsa_tipo": v["remuneracao"]["tipo"],
-                "nota": v["score"]["nota_geral"],
-                "nova": bool(v.get("nova_hoje")),
-                "prazo": v["prazo_label"] if v.get("prazo_iso") else "Aberta",
-                "url": v["link_candidatura"],
-            }
-        )
+    # Pin inteligente no Top 3: garante a melhor vaga geral + melhor Penal + melhor Empresa Grande (quando existirem)
+    selecionadas: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
 
+    def _add_if_new(v: dict[str, Any] | None) -> None:
+        if v and v["id"] not in seen_ids:
+            selecionadas.append(v)
+            seen_ids.add(v["id"])
+
+    por_nota = sorted(
+        vagas,
+        key=lambda x: (
+            0 if x.get("banco_talentos") else 1,
+            1 if x["nivel"] == "Graduação" else 0,
+            x["score"]["nota_geral"],
+        ),
+        reverse=True,
+    )
+    melhor_geral = next((v for v in por_nota if not v.get("banco_talentos")), por_nota[0] if por_nota else None)
+    _add_if_new(melhor_geral)
+
+    melhor_penal = next(
+        (v for v in sorted(vagas, key=lambda x: (1 if x["nivel"] == "Graduação" else 0, x["score"]["nota_geral"]), reverse=True) if v.get("destaque_penal") and v["id"] not in seen_ids),
+        None,
+    )
+    _add_if_new(melhor_penal)
+
+    melhor_grande = next(
+        (v for v in sorted(vagas, key=lambda x: (0 if x.get("banco_talentos") else 1, x["score"]["nota_geral"]), reverse=True) if v.get("destaque_empresa_grande") and v["id"] not in seen_ids),
+        None,
+    )
+    _add_if_new(melhor_grande)
+
+    for v in ordered:
+        if len(selecionadas) >= 15:
+            break
+        _add_if_new(v)
+
+    top_compact = [_compactar_vaga_widget(v) for v in selecionadas[:15]]
+    m = payload_completo["meta"]
     return {
-        "atualizado_em": payload_completo["meta"]["atualizado_em"],
+        "atualizado_em": m["atualizado_em"],
         "atualizado_br": dt.datetime.now(BRT).strftime("%d/%m %H:%M"),
         "site_url": SITE_URL,
-        "total_ativas": payload_completo["meta"]["total_ativas"],
-        "novas_hoje": payload_completo["meta"]["novas_hoje"],
-        "total_poa": payload_completo["meta"]["total_poa"],
-        "total_remoto": payload_completo["meta"]["total_remoto"],
+        "vagas_url": f"{SITE_URL.rstrip('/')}/data/vagas.json",
+        "total_ativas": m["total_ativas"],
+        "novas_hoje": m["novas_hoje"],
+        "total_poa": m["total_poa"],
+        "total_remoto": m["total_remoto"],
+        "total_penal": m.get("total_penal", 0),
+        "total_empresas_grandes": m.get("total_empresas_grandes", 0),
         "top_vagas": top_compact,
     }
+
+
+def gerar_notificacao(payload_completo: dict[str, Any]) -> str:
+    """Resumo curto (~180-320 chars) ideal para banner de notificação diária do iPhone."""
+    m = payload_completo["meta"]
+    vagas = payload_completo["vagas"]
+    hora_curta = dt.datetime.now(BRT).strftime("%d/%m às %H:%M")
+    penal_n = m.get("total_penal", 0)
+    grandes_n = m.get("total_empresas_grandes", 0)
+
+    partes_dest = []
+    if penal_n:
+        partes_dest.append(f"{penal_n} em Direito Penal")
+    if grandes_n:
+        partes_dest.append(f"{grandes_n} em Empresas Grandes")
+    linha_dest = f"Destaques: {' • '.join(partes_dest)}." if partes_dest else "Sem destaques especiais hoje."
+
+    tops = sorted(vagas, key=lambda x: (0 if x.get("banco_talentos") else 1, x["score"]["nota_geral"]), reverse=True)
+    top_snippets = []
+    for v in tops[:2]:
+        tag = " (Penal)" if v.get("destaque_penal") else (" (Grande)" if v.get("destaque_empresa_grande") else "")
+        top_snippets.append(f"{v['instituicao']['nome'].split(' (')[0]}{tag} {v['score']['nota_geral']:.1f}/10")
+
+    linhas = [
+        f"Radar Direito ({hora_curta}): {m['total_ativas']} vagas ativas ({m['novas_hoje']} novas).",
+        linha_dest,
+    ]
+    if top_snippets:
+        linhas.append(f"Top: {' • '.join(top_snippets)}.")
+    return "\n".join(linhas).strip() + "\n"
 
 
 def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
     m = payload_completo["meta"]
     vagas = payload_completo["vagas"]
     novas = [v for v in vagas if v.get("nova_hoje")]
+    penais = [v for v in vagas if v.get("destaque_penal")]
+    grandes = [v for v in vagas if v.get("destaque_empresa_grande")]
     melhores = sorted(vagas, key=lambda x: x["score"]["nota_geral"], reverse=True)[:8]
+
+    def _fmt_item(v: dict[str, Any], prefix: str = "•") -> list[str]:
+        tag_bolsa = "FATO" if v["remuneracao"]["tipo"] == "fato" else "ESTIM."
+        tags = []
+        if v.get("destaque_penal"):
+            tags.append("★ PENAL")
+        if v.get("destaque_empresa_grande"):
+            tags.append("★ GRANDE")
+        tag_str = f" [{' | '.join(tags)}]" if tags else ""
+        bloco = [
+            f"{prefix} [{v['score']['nota_geral']:.1f}/10]{tag_str} {v['instituicao']['nome']} — {v['titulo']}",
+            f"  {v['localizacao']} ({v['modalidade']}) | {v['nivel']} | {v['instituicao']['natureza']}",
+        ]
+        lt = v.get("lado_trabalhista")
+        if isinstance(lt, dict):
+            tag_lt = "Fato" if lt.get("tipo") == "fato" else ("Est." if lt.get("tipo") == "estimativa" else "Info")
+            bloco.append(f"  Lado trabalhista ({tag_lt}): {lt['lado']}")
+        bloco.extend(
+            [
+                f"  Bolsa ({tag_bolsa}): {v['remuneracao']['texto']}",
+                f"  Prazo: {v['prazo_label']}",
+                f"  Link: {v['link_candidatura']}",
+                "",
+            ]
+        )
+        return bloco
 
     linhas = [
         f"RADAR DE ESTÁGIOS EM DIREITO — {m['atualizado_br']}",
         "=" * 48,
-        f"Ativas: {m['total_ativas']} | Novas hoje: {m['novas_hoje']} | Porto Alegre: {m['total_poa']} | Remoto: {m['total_remoto']}",
-        f"Painel completo (comparar, favoritar e descartar): {SITE_URL}",
+        f"Ativas: {m['total_ativas']} | Novas: {m['novas_hoje']} | POA: {m['total_poa']} | Remoto: {m['total_remoto']}",
+        f"Destaques: Direito Penal: {m.get('total_penal', 0)} | Empresas Grandes: {m.get('total_empresas_grandes', 0)}",
+        f"Painel completo: {SITE_URL}",
         "",
     ]
 
+    if penais:
+        linhas.append(f"★ DESTAQUES: DIREITO PENAL ({len(penais)})")
+        linhas.append("-" * 36)
+        for v in penais[:5]:
+            linhas.extend(_fmt_item(v))
+
+    if grandes:
+        linhas.append(f"★ DESTAQUES: EMPRESAS GRANDES ({len(grandes)})")
+        linhas.append("-" * 36)
+        for v in grandes[:5]:
+            linhas.extend(_fmt_item(v))
+
     if novas:
-        linhas.append(f"★ NOVAS HOJE ({len(novas)})")
-        linhas.append("-" * 32)
+        linhas.append(f"● NOVAS HOJE ({len(novas)})")
+        linhas.append("-" * 28)
         for v in novas[:6]:
-            tag_bolsa = "FATO" if v["remuneracao"]["tipo"] == "fato" else "ESTIM."
-            linhas.extend(
-                [
-                    f"• [{v['score']['nota_geral']:.1f}/10] {v['instituicao']['nome']} — {v['titulo']}",
-                    f"  {v['localizacao']} ({v['modalidade']}) | {v['nivel']} | {v['instituicao']['natureza']}",
-                    f"  Bolsa ({tag_bolsa}): {v['remuneracao']['texto']}",
-                    f"  Prazo: {v['prazo_label']}",
-                    f"  Link: {v['link_candidatura']}",
-                    "",
-                ]
-            )
+            linhas.extend(_fmt_item(v))
 
     linhas.append("◆ MELHORES OPORTUNIDADES (RANKING 0–10)")
     linhas.append("-" * 38)
     for i, v in enumerate(melhores, start=1):
-        sc = v["score"]
-        tag_b = "Fato" if v["remuneracao"]["tipo"] == "fato" else "Est."
-        linhas.extend(
-            [
-                f"{i}. {v['instituicao']['nome']} — {v['titulo']} ({sc['nota_geral']:.1f}/10)",
-                f"   Aprend.: {sc['aprendizado']:.1f} | Cresc.: {sc['crescimento']:.1f} | Efetiv.: {sc['efetivacao']:.1f} (estimativa)",
-                f"   Local: {v['localizacao']} ({v['modalidade']}) | {v['nivel']}",
-                f"   Bolsa ({tag_b}): {v['remuneracao']['texto']}",
-                f"   Prazo: {v['prazo_label']}",
-                f"   Candidatura: {v['link_candidatura']}",
-                "",
-            ]
-        )
+        linhas.extend(_fmt_item(v, prefix=f"{i}."))
 
     linhas.extend(
         [
             "FONTES ATUALIZADAS:",
             *[f"- {f['nome']}: {f['aprovadas']} aprovadas ({f['url']})" for f in m["fontes"]],
             "",
-            "Obs.: Valores marcados como 'Est.' ou 'estimativa' não constavam na vaga e seguem referências de mercado.",
+            "Obs.: Itens marcados como 'Est.'/'ESTIM.'/'estimativa' não constavam na vaga e seguem referências de mercado.",
         ]
     )
     return "\n".join(linhas).strip() + "\n"
@@ -1929,6 +2236,9 @@ def executar() -> int:
     novas_hoje = sum(1 for v in finais if v.get("nova_hoje"))
     publicas = sum(1 for v in finais if v["instituicao"]["natureza"] == "Pública")
     privadas = len(finais) - publicas
+    total_penal = sum(1 for v in finais if v.get("destaque_penal"))
+    total_grandes = sum(1 for v in finais if v.get("destaque_empresa_grande"))
+    total_trabalhista = sum(1 for v in finais if v.get("lado_trabalhista"))
 
     payload = {
         "meta": {
@@ -1936,6 +2246,7 @@ def executar() -> int:
             "escopo": "Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
             "atualizado_em": now_brt_iso(),
             "atualizado_br": now_brt_label(),
+            "horario_agendado": "14h00 (horário de Brasília)",
             "data_referencia": hoje.isoformat(),
             "site_url": SITE_URL,
             "total_ativas": len(finais),
@@ -1944,6 +2255,9 @@ def executar() -> int:
             "total_remoto": total_remoto,
             "total_publicas": publicas,
             "total_privadas": privadas,
+            "total_penal": total_penal,
+            "total_empresas_grandes": total_grandes,
+            "total_trabalhista": total_trabalhista,
             "formula_score": "Nota Geral (0–10) = 40% Aprendizado + 30% Crescimento + 30% Efetivação (estimativa transparente). Em órgãos públicos, efetivação direta é limitada (concurso público).",
             "fontes": status_fontes,
         },
@@ -1959,13 +2273,19 @@ def executar() -> int:
     nota_txt = gerar_nota_diaria(payload)
     NOTA_OUT.write_text(nota_txt, encoding="utf-8")
 
+    notif_txt = gerar_notificacao(payload)
+    NOTIF_OUT.write_text(notif_txt, encoding="utf-8")
+
     print(
         f"[Radar Direito] Concluído: {len(finais)} vagas únicas "
-        f"(Novas: {novas_hoje} | POA: {total_poa} | Remoto: {total_remoto} | Públicas: {publicas} | Privadas: {privadas})."
+        f"(Novas: {novas_hoje} | POA: {total_poa} | Remoto: {total_remoto} | "
+        f"Penal: {total_penal} | Grandes: {total_grandes} | Trab: {total_trabalhista} | "
+        f"Públicas: {publicas} | Privadas: {privadas})."
     )
     print(f"  -> {VAGAS_OUT} ({VAGAS_OUT.stat().st_size:,} bytes)")
     print(f"  -> {WIDGET_OUT} ({WIDGET_OUT.stat().st_size:,} bytes)")
     print(f"  -> {NOTA_OUT} ({NOTA_OUT.stat().st_size:,} bytes)")
+    print(f"  -> {NOTIF_OUT} ({NOTIF_OUT.stat().st_size:,} bytes)")
     return 0
 
 

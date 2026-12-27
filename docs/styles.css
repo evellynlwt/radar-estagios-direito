@@ -412,7 +412,7 @@ html, body {
 
 .search-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
+  grid-template-columns: minmax(0, 1fr) 250px;
   gap: 10px;
 }
 
@@ -1279,4 +1279,109 @@ html, body {
     gap: 8px;
     width: calc(100vw - 24px);
   }
+}
+
+/* ==========================================================================
+   v2 Highlights — Direito Penal, Empresas Grandes & Lado Trabalhista
+   ========================================================================== */
+:root {
+  --penal-bg: hsl(346, 84%, 44%);
+  --penal-text: hsl(0, 0%, 100%);
+  --penal-soft: hsl(346, 92%, 95%);
+  --penal-accent: hsl(346, 80%, 40%);
+  --grande-bg: hsl(318, 52%, 34%);
+  --grande-text: hsl(320, 80%, 97%);
+  --grande-soft: hsl(318, 56%, 94%);
+  --grande-accent: hsl(318, 52%, 32%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --penal-bg: hsl(346, 85%, 64%);
+    --penal-text: hsl(342, 48%, 10%);
+    --penal-soft: hsl(344, 42%, 17%);
+    --penal-accent: hsl(346, 86%, 74%);
+    --grande-bg: hsl(316, 56%, 72%);
+    --grande-text: hsl(320, 44%, 11%);
+    --grande-soft: hsl(318, 34%, 18%);
+    --grande-accent: hsl(316, 62%, 80%);
+  }
+}
+
+:root[data-theme="dark"] {
+  --penal-bg: hsl(346, 85%, 64%);
+  --penal-text: hsl(342, 48%, 10%);
+  --penal-soft: hsl(344, 42%, 17%);
+  --penal-accent: hsl(346, 86%, 74%);
+  --grande-bg: hsl(316, 56%, 72%);
+  --grande-text: hsl(320, 44%, 11%);
+  --grande-soft: hsl(318, 34%, 18%);
+  --grande-accent: hsl(316, 62%, 80%);
+}
+
+.badge-penal {
+  background: var(--penal-bg);
+  color: var(--penal-text);
+}
+
+.badge-grande {
+  background: var(--grande-bg);
+  color: var(--grande-text);
+}
+
+.chip-highlight-penal.is-selected {
+  background: var(--penal-soft);
+  border-color: var(--penal-bg);
+  color: var(--penal-accent);
+}
+
+.chip-highlight-grande.is-selected {
+  background: var(--grande-soft);
+  border-color: var(--grande-bg);
+  color: var(--grande-accent);
+}
+
+.job-card.is-penal {
+  border-color: color-mix(in srgb, var(--penal-bg) 52%, var(--border));
+  box-shadow: inset 4px 0 0 var(--penal-bg), var(--shadow-sm);
+}
+
+.job-card.is-grande:not(.is-penal) {
+  border-color: color-mix(in srgb, var(--grande-bg) 42%, var(--border));
+  box-shadow: inset 4px 0 0 var(--grande-bg), var(--shadow-sm);
+}
+
+.w-mini-tags {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.w-mini-tag {
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.w-mini-penal {
+  background: #be123c;
+  color: #fff;
+}
+
+.ios-widget-preview.is-dark .w-mini-penal {
+  background: #fb7185;
+  color: #290913;
+}
+
+.w-mini-grande {
+  background: #832968;
+  color: #fff;
+}
+
+.ios-widget-preview.is-dark .w-mini-grande {
+  background: #d896c8;
+  color: #230d1e;
 }
