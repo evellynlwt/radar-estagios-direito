@@ -30,14 +30,23 @@ fi
 echo "--- LIVE NOTIFICACAO ---"
 curl -fsS -m 15 "${BASE_URL}/data/notificacao.txt?t=$(date +%s)"
 echo "--- LIVE WIDGET SUMMARY ---"
-curl -fsS -m 15 "${BASE_URL}/data/widget.json?t=$(date +%s)" | python3 - <<'EOF'
+WIDGET_JSON="$(curl -fsS -m 15 "${BASE_URL}/data/widget.json?t=$(date +%s)")"
+python3 - <<'EOF' "$WIDGET_JSON"
 import json, sys
-w = json.load(sys.stdin)
+w = json.loads(sys.argv[1])
 print(
-    f"vagas={w['total_ativas']} inst={w.get('total_instituicoes')} "
-    f"penal={w.get('total_penal')} grandes={w.get('total_empresas_grandes')} "
-    f"top_count={len(w.get('top_vagas', []))}"
+    "vagas=%s inst=%s penal=%s grandes=%s top_count=%s"
+    % (
+        w["total_ativas"],
+        w.get("total_instituicoes"),
+        w.get("total_penal"),
+        w.get("total_empresas_grandes"),
+        len(w.get("top_vagas", [])),
+    )
 )
 for i, it in enumerate(w.get("top_vagas", [])[:3], 1):
-    print(f"  {i}. {it['instituicao']} (qtd={it.get('qtd_vagas',1)}, nota={it['nota']}, penal={it['destaque_penal']}, grande={it['destaque_empresa_grande']})")
+    print(
+        "  %d. %s (qtd=%s, nota=%s, penal=%s, grande=%s)"
+        % (i, it["instituicao"], it.get("qtd_vagas", 1), it["nota"], it["destaque_penal"], it["destaque_empresa_grande"])
+    )
 EOF
