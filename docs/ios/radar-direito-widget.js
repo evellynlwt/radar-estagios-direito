@@ -1,15 +1,17 @@
 // Radar de Estágios em Direito — Widget Rosa & Lista Rolável (Scriptable iOS)
 // Tema automático (Claro / Escuro) em tons de rosa • Baixíssimo consumo de bateria
 //
-// Recursos v2:
+// Recursos:
 // - Na Tela de Início (Widget Médio = penúltimo maior no iPhone, ou Grande):
-//   * Destaques para ★ Direito Penal (PENAL), ★ Empresas Grandes (GRANDE) e Lado Trabalhista (Empregador/Empregado).
+//   * Empresas agrupadas em 1 linha com contagem (ex.: "5 vagas"), sem repetir a mesma empresa.
+//   * Apenas dados confirmados nos anúncios/editais (sem estimativas nem selos Fato/Est.).
+//   * Destaques para ★ Direito Penal (PENAL), ★ Empresas Grandes (GRANDE) e Lado Trabalhista confirmado.
 //   * Suporta Parâmetro no "Editar Widget" para Conjunto Inteligente (Smart Stack):
 //     digite 1, 2, 3, 4 ou 5 para deslizar entre páginas na Tela de Início,
 //     ou digite "penal", "grandes" ou "remoto" para filtrar!
-// - No app Scriptable (ao abrir o script ou tocar em "Ver todas ↕" no widget):
-//   * Lista vertical rolável (UITable) em tons de rosa para deslizar para cima e para baixo
-//     por TODAS as vagas ativas, com filtros e ficha detalhada ao tocar em cada vaga!
+// - No app Scriptable (ao abrir o script ou tocar em "Ver todas ↕" / empresa agrupada):
+//   * Lista vertical rolável (UITable) em tons de rosa, agrupada por empresa,
+//     para deslizar para cima e para baixo por TODAS as vagas ativas com ficha completa!
 
 const WIDGET_URL = "https://evellynlwt.github.io/radar-estagios-direito/data/widget.json";
 const VAGAS_URL = "https://evellynlwt.github.io/radar-estagios-direito/data/vagas.json";
@@ -26,6 +28,7 @@ const THEME = {
   gradBottom: dyn("#FDE8F0", "#170A11"),
   bg: dyn("#FFF7FA", "#160D12"),
   cardBg: dyn("#FFFFFFDD", "#2A1520DC"),
+  groupBg: dyn("#FCEAF2", "#321725"),
   cardBorder: dyn("#F3CFD9", "#4F283C"),
   title: dyn("#361321", "#FCEAF1"),
   sub: dyn("#734B5C", "#CFA7B7"),
@@ -88,8 +91,10 @@ function truncar(txt, maxLen) {
 }
 
 function formatarBolsaCurta(txt) {
-  if (!txt) return "A confirmar";
-  return truncar(String(txt).replace(/\s*\(.*?\)/g, "").trim(), 20);
+  if (!txt) return "";
+  const s = String(txt).trim();
+  if (s.toLowerCase().includes("tabela oficial")) return "Tabela oficial";
+  return truncar(s.replace(/\s*\(.*?\)/g, "").trim(), 20);
 }
 
 function adicionarBadge(stack, texto, bgColor, textColor) {
@@ -103,6 +108,7 @@ function adicionarBadge(stack, texto, bgColor, textColor) {
 }
 
 function adicionarLinhaVagaWidget(container, vaga, modoGrande) {
+  const qtd = Number(vaga.qtd_vagas || 1);
   const row = container.addStack();
   row.layoutHorizontally();
   row.centerAlignContent();
@@ -111,7 +117,7 @@ function adicionarLinhaVagaWidget(container, vaga, modoGrande) {
   row.borderColor = THEME.cardBorder;
   row.borderWidth = 0.5;
   row.setPadding(modoGrande ? 7 : 5, 9, modoGrande ? 7 : 5, 8);
-  row.url = vaga.url || SITE_URL;
+  row.url = qtd > 1 ? RUN_SCRIPT_URL : (vaga.url || SITE_URL);
 
   const left = row.addStack();
   left.layoutVertically();
@@ -135,30 +141,40 @@ function adicionarLinhaVagaWidget(container, vaga, modoGrande) {
     adicionarBadge(topLine, "PÚBLICA", THEME.pubBg, THEME.pubText);
   }
 
-  const instTxt = topLine.addText(truncar(vaga.instituicao, modoGrande ? 26 : 21));
+  const instTxt = topLine.addText(truncar(vaga.instituicao, modoGrande ? 24 : (qtd > 1 ? 18 : 21)));
   instTxt.font = Font.semiboldSystemFont(modoGrande ? 11.5 : 10.5);
   instTxt.textColor = THEME.title;
   instTxt.lineLimit = 1;
 
-  const trabStr = vaga.lado_trabalhista ? ` • ${vaga.lado_trabalhista}` : "";
+  if (qtd > 1) {
+    adicionarBadge(topLine, `${qtd} vagas`, THEME.scoreBg, THEME.scoreText);
+  }
+
+  const bolsaCurta = formatarBolsaCurta(vaga.bolsa);
 
   if (modoGrande) {
-    const sub1 = left.addText(truncar(vaga.titulo, 40));
-    sub1.font = Font.regularSystemFont(10);
-    sub1.textColor = THEME.sub;
-    sub1.lineLimit = 1;
+    if (vaga.titulo) {
+      const sub1 = left.addText(truncar(vaga.titulo, 40));
+      sub1.font = Font.regularSystemFont(10);
+      sub1.textColor = THEME.sub;
+      sub1.lineLimit = 1;
+    }
 
-    const metaTxt = left.addText(
-      `${vaga.modalidade}${trabStr} • ${formatarBolsaCurta(vaga.bolsa)} • ${vaga.prazo || "Aberta"}`
-    );
-    metaTxt.font = Font.mediumSystemFont(8.8);
-    metaTxt.textColor = THEME.muted;
-    metaTxt.lineLimit = 1;
+    const metaPartes = [vaga.modalidade, vaga.lado_trabalhista, bolsaCurta, vaga.prazo].filter(Boolean);
+    if (metaPartes.length) {
+      const metaTxt = left.addText(metaPartes.join(" • "));
+      metaTxt.font = Font.mediumSystemFont(8.8);
+      metaTxt.textColor = THEME.muted;
+      metaTxt.lineLimit = 1;
+    }
   } else {
-    const sub = left.addText(`${vaga.modalidade}${trabStr} • ${formatarBolsaCurta(vaga.bolsa)}`);
-    sub.font = Font.regularSystemFont(9.2);
-    sub.textColor = THEME.sub;
-    sub.lineLimit = 1;
+    const subPartes = [vaga.modalidade, vaga.lado_trabalhista, bolsaCurta].filter(Boolean);
+    if (subPartes.length) {
+      const sub = left.addText(subPartes.join(" • "));
+      sub.font = Font.regularSystemFont(9.2);
+      sub.textColor = THEME.sub;
+      sub.lineLimit = 1;
+    }
   }
 
   row.addSpacer();
@@ -192,6 +208,7 @@ async function montarWidget() {
     atualizado_br: "offline",
     site_url: SITE_URL,
     total_ativas: 0,
+    total_instituicoes: 0,
     novas_hoje: 0,
     total_poa: 0,
     total_remoto: 0,
@@ -263,12 +280,14 @@ async function montarWidget() {
     const top1 = pool[0];
     if (top1) {
       if (top1.destaque_penal) adicionarBadge(w, "★ PENAL", THEME.penalBg, THEME.penalText);
-      const iTxt = w.addText(truncar(top1.instituicao, 22));
+      const qtd1 = Number(top1.qtd_vagas || 1);
+      const iTxt = w.addText(`${truncar(top1.instituicao, qtd1 > 1 ? 18 : 22)}${qtd1 > 1 ? ` (${qtd1})` : ""}`);
       iTxt.font = Font.semiboldSystemFont(11);
       iTxt.textColor = THEME.title;
       iTxt.lineLimit = 2;
 
-      const sTxt = w.addText(`${top1.modalidade} • ${Number(top1.nota).toFixed(1)}/10`);
+      const sPartes = [top1.modalidade, `${Number(top1.nota).toFixed(1)}/10`].filter(Boolean);
+      const sTxt = w.addText(sPartes.join(" • "));
       sTxt.font = Font.boldSystemFont(9.5);
       sTxt.textColor = THEME.accent;
     } else {
@@ -355,7 +374,7 @@ async function montarWidget() {
 }
 
 // =========================================================================
-// Lista Vertical Rolável dentro do app Scriptable (UITable)
+// Lista Vertical Rolável dentro do app Scriptable (UITable agrupada)
 // =========================================================================
 async function abrirListaRolavel() {
   const { data: loaded, offline } = await carregarJSON(
@@ -384,12 +403,13 @@ async function abrirListaRolavel() {
   table.backgroundColor = THEME.bg;
 
   function filtrar() {
-    if (filtro === "penal") return todas.filter((v) => v.destaque_penal);
-    if (filtro === "grandes") return todas.filter((v) => v.destaque_empresa_grande);
-    if (filtro === "remoto") return todas.filter((v) => v.modalidade === "Remoto");
-    if (filtro === "trabalhista") return todas.filter((v) => Boolean(v.lado_trabalhista));
-    // Destaques primeiro (Penal & Grandes), depois nota
-    return [...todas].sort((a, b) => {
+    let base = todas;
+    if (filtro === "penal") base = todas.filter((v) => v.destaque_penal);
+    else if (filtro === "grandes") base = todas.filter((v) => v.destaque_empresa_grande);
+    else if (filtro === "remoto") base = todas.filter((v) => v.modalidade === "Remoto");
+    else if (filtro === "trabalhista") base = todas.filter((v) => Boolean(v.lado_trabalhista));
+
+    return [...base].sort((a, b) => {
       const sa = (a.destaque_penal ? 2 : 0) + (a.destaque_empresa_grande ? 1 : 0);
       const sb = (b.destaque_penal ? 2 : 0) + (b.destaque_empresa_grande ? 1 : 0);
       if (sb !== sa) return sb - sa;
@@ -397,46 +417,91 @@ async function abrirListaRolavel() {
     });
   }
 
+  function agruparEmpresas(lista) {
+    const map = new Map();
+    for (const v of lista) {
+      const nome = v.instituicao?.nome || "Instituição";
+      if (!map.has(nome)) map.set(nome, []);
+      map.get(nome).push(v);
+    }
+    return [...map.entries()];
+  }
+
   async function mostrarDetalhesVaga(v) {
     const sheet = new Alert();
     sheet.title = v.instituicao?.nome || "Vaga";
     const sc = v.score || {};
-    const lt = v.lado_trabalhista
-      ? `\nLado trabalhista (${v.lado_trabalhista.tipo === "fato" ? "Fato" : v.lado_trabalhista.tipo === "estimativa" ? "Est." : "Info"}): ${v.lado_trabalhista.lado}`
-      : "";
+    const linhas = [v.titulo];
+
     const tags = [];
     if (v.destaque_penal) tags.push("★ Direito Penal");
     if (v.destaque_empresa_grande) tags.push("★ Empresa Grande");
-    const tagsLinha = tags.length ? `\n${tags.join(" • ")}` : "";
-    const bolsaTipo = v.remuneracao?.tipo === "fato" ? "Fato" : "Estimativa";
-    const gd = v.reputacao?.glassdoor_nota
-      ? `\nGlassdoor: ${Number(v.reputacao.glassdoor_nota).toFixed(1)}/5,0`
-      : `\nReputação: ${truncar(v.reputacao?.glassdoor_resumo || "Consulte no link", 140)}`;
+    if (tags.length) linhas.push(tags.join(" • "));
 
-    sheet.message =
-      `${v.titulo}${tagsLinha}\n\n` +
-      `Nota geral: ${Number(sc.nota_geral || 0).toFixed(1)}/10 (Aprend. ${sc.aprendizado} | Cresc. ${sc.crescimento} | Efetiv. ${sc.efetivacao})\n` +
-      `Local: ${v.localizacao} (${v.modalidade}) • ${v.nivel}\n` +
-      `Bolsa (${bolsaTipo}): ${v.remuneracao?.texto || "A confirmar"}\n` +
-      `Prazo: ${v.prazo_label || "Aberta"}${lt}${gd}`;
+    linhas.push("");
+    linhas.push(`Nota geral: ${Number(sc.nota_geral || 0).toFixed(1)}/10`);
+    if (sc.por_que) {
+      if (sc.por_que.aprendizado) linhas.push(`• Aprendizado ${sc.aprendizado}/10: ${sc.por_que.aprendizado}`);
+      if (sc.por_que.crescimento) linhas.push(`• Crescimento ${sc.crescimento}/10: ${sc.por_que.crescimento}`);
+      if (sc.por_que.efetivacao) linhas.push(`• Efetivação ${sc.efetivacao}/10: ${sc.por_que.efetivacao}`);
+    } else {
+      linhas.push(`Aprend. ${sc.aprendizado} | Cresc. ${sc.crescimento} | Efetiv. ${sc.efetivacao}`);
+    }
+    linhas.push("");
+    linhas.push(`Local: ${v.localizacao} (${v.modalidade})`);
+
+    if (v.remuneracao?.texto) linhas.push(`Bolsa: ${v.remuneracao.texto}`);
+    if (v.horario?.texto) linhas.push(`Jornada: ${v.horario.texto}`);
+    if (v.prazo_label) linhas.push(`Prazo: ${v.prazo_label}`);
+    if (v.lado_trabalhista?.lado) linhas.push(`Lado trabalhista: ${v.lado_trabalhista.lado}`);
+    if (v.beneficios?.itens?.length) linhas.push(`Benefícios: ${v.beneficios.itens.join(", ")}`);
+
+    const rep = v.reputacao || null;
+    if (rep) {
+      if (rep.glassdoor_nota) {
+        linhas.push(`Glassdoor: ${Number(rep.glassdoor_nota).toFixed(1).replace(".", ",")}/5,0`);
+      } else if (rep.glassdoor_resumo) {
+        linhas.push(`Glassdoor: ${truncar(rep.glassdoor_resumo, 140)}`);
+      } else if (rep.destaques_verificados?.length) {
+        linhas.push(`Destaque: ${truncar(rep.destaques_verificados[0], 140)}`);
+      } else if (rep.relatos_funcionarios?.length) {
+        linhas.push(`Relato: ${truncar(rep.relatos_funcionarios[0].texto, 140)}`);
+      }
+    }
+
+    const temGlassdoor = Boolean(rep && (rep.glassdoor_disponivel || rep.glassdoor_nota) && rep.glassdoor_url);
+
+    sheet.message = linhas.join("\n");
 
     sheet.addAction("Ir para candidatura ↗");
-    if (v.reputacao?.glassdoor_url) sheet.addAction("Ver avaliações (Glassdoor)");
+    if (temGlassdoor) sheet.addAction("Ver avaliações (Glassdoor)");
     sheet.addAction("Abrir Radar completo (comparar)");
     sheet.addCancelAction("Voltar à lista");
 
     const choice = await sheet.presentSheet();
     if (choice === 0 && v.link_candidatura) {
       Safari.open(v.link_candidatura);
-    } else if (choice === 1 && v.reputacao?.glassdoor_url) {
-      Safari.open(v.reputacao.glassdoor_url);
-    } else if ((choice === 1 && !v.reputacao?.glassdoor_url) || (choice === 2 && v.reputacao?.glassdoor_url)) {
+    } else if (temGlassdoor && choice === 1) {
+      Safari.open(rep.glassdoor_url);
+    } else if ((temGlassdoor && choice === 2) || (!temGlassdoor && choice === 1)) {
       Safari.open(SITE_URL);
     }
   }
 
+  function formatarSubtituloVaga(v) {
+    const partes = [v.modalidade];
+    if (v.lado_trabalhista?.lado_curto) partes.push(v.lado_trabalhista.lado_curto);
+    const bolsa = formatarBolsaCurta(v.remuneracao?.texto);
+    if (bolsa) partes.push(bolsa);
+    if (v.prazo_label) {
+      partes.push(v.prazo_label.startsWith("Fluxo") ? "Fluxo contínuo" : `Prazo: ${v.prazo_label}`);
+    }
+    return partes.filter(Boolean).join(" • ");
+  }
+
   function renderTabela() {
     table.removeAllRows();
+    const totalEmpresas = new Set(todas.map((v) => v.instituicao?.nome || "Instituição")).size;
 
     // Cabeçalho
     const hRow = new UITableRow();
@@ -444,11 +509,11 @@ async function abrirListaRolavel() {
     hRow.height = 68;
     hRow.backgroundColor = THEME.headerBg;
     const hCell = hRow.addText(
-      `● Radar Direito (${todas.length} vagas)`,
+      `● Radar Direito (${todas.length} vagas • ${totalEmpresas} empresas)`,
       `${offline ? "Offline (cache)" : `Atualizado ${meta.atualizado_br || ""}`} • ★ Penal: ${meta.total_penal || 0} • ★ Grandes: ${meta.total_empresas_grandes || 0}`
     );
-    hCell.titleFont = Font.boldSystemFont(17);
-    hCell.subtitleFont = Font.mediumSystemFont(11.5);
+    hCell.titleFont = Font.boldSystemFont(15.5);
+    hCell.subtitleFont = Font.mediumSystemFont(11.2);
     hCell.titleColor = THEME.title;
     hCell.subtitleColor = THEME.sub;
     table.addRow(hRow);
@@ -485,41 +550,95 @@ async function abrirListaRolavel() {
       ec.subtitleColor = THEME.sub;
       table.addRow(emptyRow);
     } else {
-      for (const v of lista) {
-        const row = new UITableRow();
-        row.height = 74;
-        row.backgroundColor = THEME.cardBg;
-        row.dismissOnSelect = false;
+      const grupos = agruparEmpresas(lista);
+      for (const [nome, grp] of grupos) {
+        if (grp.length === 1) {
+          const v = grp[0];
+          const row = new UITableRow();
+          row.height = 72;
+          row.backgroundColor = THEME.cardBg;
+          row.dismissOnSelect = false;
 
-        const tags = [];
-        if (v.destaque_penal) tags.push("★ PENAL");
-        if (v.destaque_empresa_grande) tags.push("★ GRANDE");
-        if (v.nova_hoje && tags.length === 0) tags.push("NOVA");
-        const prefix = tags.length ? `[${tags.join(" · ")}] ` : "";
+          const tags = [];
+          if (v.destaque_penal) tags.push("★ PENAL");
+          if (v.destaque_empresa_grande) tags.push("★ GRANDE");
+          if (v.nova_hoje && tags.length === 0) tags.push("NOVA");
+          const prefix = tags.length ? `[${tags.join(" · ")}] ` : "";
 
-        const lt = v.lado_trabalhista ? ` • ${v.lado_trabalhista.lado_curto}` : "";
-        const bolsa = formatarBolsaCurta(v.remuneracao?.texto);
+          const mainCell = row.addText(
+            `${prefix}${nome}`,
+            `${truncar(v.titulo, 46)}\n${formatarSubtituloVaga(v)}`
+          );
+          mainCell.widthWeight = 82;
+          mainCell.titleFont = Font.semiboldSystemFont(13.5);
+          mainCell.subtitleFont = Font.regularSystemFont(11);
+          mainCell.titleColor = v.destaque_penal ? THEME.penalBg : THEME.title;
+          mainCell.subtitleColor = THEME.sub;
 
-        const mainCell = row.addText(
-          `${prefix}${v.instituicao?.nome}`,
-          `${truncar(v.titulo, 44)}\n${v.modalidade}${lt} • ${bolsa} • Prazo: ${v.prazo_label || "Aberta"}`
-        );
-        mainCell.widthWeight = 82;
-        mainCell.titleFont = Font.semiboldSystemFont(13.5);
-        mainCell.subtitleFont = Font.regularSystemFont(11);
-        mainCell.titleColor = v.destaque_penal ? THEME.penalBg : THEME.title;
-        mainCell.subtitleColor = THEME.sub;
+          const scoreCell = row.addText(`${Number(v.score?.nota_geral || 0).toFixed(1)}`, "/10");
+          scoreCell.widthWeight = 18;
+          scoreCell.rightAligned();
+          scoreCell.titleFont = Font.boldSystemFont(15);
+          scoreCell.subtitleFont = Font.mediumSystemFont(10);
+          scoreCell.titleColor = THEME.accent;
+          scoreCell.subtitleColor = THEME.muted;
 
-        const scoreCell = row.addText(`${Number(v.score?.nota_geral || 0).toFixed(1)}`, "/10");
-        scoreCell.widthWeight = 18;
-        scoreCell.rightAligned();
-        scoreCell.titleFont = Font.boldSystemFont(15);
-        scoreCell.subtitleFont = Font.mediumSystemFont(10);
-        scoreCell.titleColor = THEME.accent;
-        scoreCell.subtitleColor = THEME.muted;
+          row.onSelect = () => mostrarDetalhesVaga(v);
+          table.addRow(row);
+        } else {
+          const hasPenal = grp.some((x) => x.destaque_penal);
+          const hasGrande = grp.some((x) => x.destaque_empresa_grande);
+          const maxNota = Math.max(...grp.map((x) => Number(x.score?.nota_geral || 0)));
 
-        row.onSelect = () => mostrarDetalhesVaga(v);
-        table.addRow(row);
+          const gTags = [];
+          if (hasPenal) gTags.push("★ PENAL");
+          if (hasGrande) gTags.push("★ GRANDE");
+          const gPrefix = gTags.length ? `[${gTags.join(" · ")}] ` : "";
+
+          const gRow = new UITableRow();
+          gRow.height = 46;
+          gRow.backgroundColor = THEME.groupBg;
+          const gCell = gRow.addText(`${gPrefix}${nome} • ${grp.length} vagas`);
+          gCell.widthWeight = 78;
+          gCell.titleFont = Font.boldSystemFont(13.5);
+          gCell.titleColor = hasPenal ? THEME.penalBg : THEME.title;
+
+          const gScore = gRow.addText(`até ${maxNota.toFixed(1)}`, "/10");
+          gScore.widthWeight = 22;
+          gScore.rightAligned();
+          gScore.titleFont = Font.boldSystemFont(13);
+          gScore.subtitleFont = Font.mediumSystemFont(9.5);
+          gScore.titleColor = THEME.accent;
+          gScore.subtitleColor = THEME.muted;
+          table.addRow(gRow);
+
+          for (const v of grp) {
+            const sRow = new UITableRow();
+            sRow.height = 62;
+            sRow.backgroundColor = THEME.cardBg;
+            sRow.dismissOnSelect = false;
+
+            const rTag = v.destaque_penal ? "★ " : "";
+            const subCell = sRow.addText(
+              `↳ ${rTag}${truncar(v.titulo, 44)}`,
+              formatarSubtituloVaga(v)
+            );
+            subCell.widthWeight = 82;
+            subCell.titleFont = Font.semiboldSystemFont(12.5);
+            subCell.subtitleFont = Font.regularSystemFont(10.5);
+            subCell.titleColor = v.destaque_penal ? THEME.penalBg : THEME.title;
+            subCell.subtitleColor = THEME.sub;
+
+            const scCell = sRow.addText(`${Number(v.score?.nota_geral || 0).toFixed(1)}`);
+            scCell.widthWeight = 18;
+            scCell.rightAligned();
+            scCell.titleFont = Font.boldSystemFont(13.5);
+            scCell.titleColor = THEME.accent;
+
+            sRow.onSelect = () => mostrarDetalhesVaga(v);
+            table.addRow(sRow);
+          }
+        }
       }
     }
 

@@ -4,6 +4,7 @@
   const STORAGE_KEY = "radar_direito_prefs_v1";
   const THEME_KEY = "radar_direito_theme_v1";
   const MAX_COMPARE = 4;
+  const DEFAULT_GROUP_VISIBLE = 3;
 
   const state = {
     meta: null,
@@ -12,12 +13,12 @@
     destaque: "todos",
     geo: "todos",
     natureza: "todos",
-    nivel: "todos",
     search: "",
     sort: "destaques",
     favorites: new Set(),
     discarded: new Set(),
     compare: [],
+    expandedGroups: new Set(),
   };
 
   // --- Helpers ---
@@ -37,6 +38,20 @@
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
+  }
+
+  function shortText(txt, max = 46) {
+    const s = String(txt || "").trim();
+    return s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+  }
+
+  function shortBolsa(txt) {
+    if (!txt) return "";
+    if (norm(txt).includes("tabela oficial")) return "Tabela oficial";
+    const s = String(txt).trim();
+    if (s.length <= 30) return s;
+    const m = s.match(/R\$\s*[\d.,]+(?:\s*a\s*R\$\s*[\d.,]+)?(?:\/mês|\/hora|\/h)?/i);
+    return m ? m[0] : shortText(s, 30);
   }
 
   function showToast(msg) {
@@ -96,14 +111,7 @@
     applyTheme(next);
   }
 
-  // --- Badges ---
-  function badgeTipo(tipo, labelFato = "Fato", labelEst = "Estimativa") {
-    if (tipo === "fato") return `<span class="badge badge-fact">${labelFato}</span>`;
-    if (tipo === "nao_informado") return `<span class="badge badge-neutral">Info</span>`;
-    return `<span class="badge badge-est">${labelEst}</span>`;
-  }
-
-  // --- Filtros e ordenação ---
+  // --- Agrupamento, filtros e ordenação ---
   function getFilteredVagas() {
     const q = norm(state.search.trim());
     return state.vagas
@@ -124,7 +132,6 @@
         if (state.geo === "poa" && v.escopo_geo !== "Porto Alegre") return false;
         if (state.geo === "remoto" && v.modalidade !== "Remoto") return false;
         if (state.natureza !== "todos" && v.instituicao?.natureza !== state.natureza) return false;
-        if (state.nivel !== "todos" && v.nivel !== state.nivel) return false;
 
         if (q) {
           const hay = norm(
@@ -172,6 +179,18 @@
       });
   }
 
+  function groupVagasByCompany(list) {
+    const map = new Map();
+    for (const v of list) {
+      const name = v.instituicao?.nome || "Instituição";
+      if (!map.has(name)) {
+        map.set(name, { name, vagas: [] });
+      }
+      map.get(name).vagas.push(v);
+    }
+    return [...map.values()];
+  }
+
   function updateSummaryAndCounts() {
     const ativas = state.vagas.filter((v) => !state.discarded.has(v.id));
     const novas = ativas.filter((v) => v.nova_hoje);
@@ -181,6 +200,8 @@
     const rem = ativas.filter((v) => v.modalidade === "Remoto");
     const penais = ativas.filter((v) => v.destaque_penal);
     const grandes = ativas.filter((v) => v.destaque_empresa_grande);
+    const instCount = new Set(ativas.map((v) => v.instituicao?.nome || "Instituição")).size;
+    const instWord = instCount === 1 ? "instituição" : "instituições";
 
     $("stat-total").textContent = ativas.length;
     $("stat-new").textContent = novas.length;
@@ -197,7 +218,7 @@
 
     if (state.meta) {
       $("last-updated").textContent =
-        `Última coleta: ${state.meta.atualizado_br} • ${penais.length} em Direito Penal • ${grandes.length} em Empresas Grandes • Atualiza às 14h00 (BRT)`;
+        `Última coleta: ${state.meta.atualizado_br} • ${ativas.length} vagas em ${instCount} ${instWord} • ${penais.length} em Direito Penal • ${grandes.length} em Empresas Grandes • Atualiza às 14h00 (BRT)`;
     }
   }
 
@@ -207,6 +228,196 @@
     tray.hidden = count === 0;
     $("compare-count").textContent = count;
     $("btn-open-compare").disabled = count < 2;
+  }
+
+  function renderSingleCard(v) {
+    const isFav = state.favorites.has(v.id);
+    const isDisc = state.discarded.has(v.id);
+    const inComp = state.compare.includes(v.id);
+    const sc = v.score || { nota_geral: 0, aprendizado: 0, crescimento: 0, efetivacao: 0 };
+    const natBadge = v.instituicao?.natureza === "Pública" ? "badge-pub" : "badge-priv";
+    const cardClasses = [
+      "job-card",
+      v.destaque_penal ? "is-penal" : "",
+      v.destaque_empresa_grande ? "is-grande" : "",
+    ].filter(Boolean).join(" ");
+
+    const factLines = [];
+    if (v.lado_trabalhista?.lado_curto) {
+      factLines.push(`<div class="fact-line"><span><strong>Lado trabalhista:</strong> ${esc(v.lado_trabalhista.lado_curto)}</span></div>`);
+    }
+    if (v.localizacao) {
+      factLines.push(`<div class="fact-line"><span><strong>Local:</strong> ${esc(v.localizacao)}</span></div>`);
+    }
+    if (v.remuneracao?.texto) {
+      factLines.push(`<div class="fact-line"><span><strong>Bolsa:</strong> ${esc(shortText(v.remuneracao.texto, 52))}</span></div>`);
+    }
+    if (v.horario?.texto) {
+      factLines.push(`<div class="fact-line"><span><strong>Jornada:</strong> ${esc(shortText(v.horario.texto, 46))}</span></div>`);
+    }
+    if (v.prazo_label) {
+      factLines.push(`<div class="fact-line"><span><strong>Prazo:</strong> ${esc(v.prazo_label)}</span></div>`);
+    }
+
+    return `
+      <article class="${cardClasses}" data-id="${esc(v.id)}">
+        <div class="job-card-head">
+          <div>
+            <p class="job-inst">${esc(v.instituicao?.nome)}</p>
+            <h2 class="job-title">${esc(v.titulo)}</h2>
+          </div>
+          <div class="score-pill" title="${esc(sc.formula || "")}">
+            <strong>${Number(sc.nota_geral).toFixed(1)}</strong>
+            <span>/ 10</span>
+          </div>
+        </div>
+
+        <div class="badge-row">
+          ${v.destaque_penal ? `<span class="badge badge-penal">&#9733; Direito Penal</span>` : ""}
+          ${v.destaque_empresa_grande ? `<span class="badge badge-grande">&#9733; Empresa Grande</span>` : ""}
+          ${v.nova_hoje ? `<span class="badge badge-new">NOVA</span>` : ""}
+          <span class="badge ${natBadge}">${esc(v.instituicao?.natureza || "Privada")}</span>
+          <span class="badge badge-neutral">${esc(v.modalidade)}</span>
+        </div>
+
+        ${factLines.length ? `<div class="job-facts">${factLines.join("")}</div>` : ""}
+
+        <div class="mini-bars" aria-label="Subnotas de 0 a 10">
+          <div>
+            <div class="mini-bar-label"><span>Aprend.</span><strong>${Number(sc.aprendizado).toFixed(1)}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.aprendizado * 10)}%"></div></div>
+          </div>
+          <div>
+            <div class="mini-bar-label"><span>Cresc.</span><strong>${Number(sc.crescimento).toFixed(1)}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.crescimento * 10)}%"></div></div>
+          </div>
+          <div>
+            <div class="mini-bar-label"><span>Efetiv.</span><strong>${Number(sc.efetivacao).toFixed(1)}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.efetivacao * 10)}%"></div></div>
+          </div>
+        </div>
+
+        <div class="job-actions">
+          <button type="button" class="btn btn-soft btn-sm" data-action="detail" data-id="${esc(v.id)}">Ver ficha completa</button>
+          <div class="icon-actions">
+            <button type="button" class="icon-btn ${isFav ? "is-active" : ""}" data-action="fav" data-id="${esc(v.id)}" title="${isFav ? "Remover favorito" : "Favoritar"}" aria-label="${isFav ? "Remover favorito" : "Favoritar"}">${isFav ? "♥" : "♡"}</button>
+            <button type="button" class="icon-btn ${inComp ? "is-active" : ""}" data-action="compare" data-id="${esc(v.id)}" title="${inComp ? "Remover da comparação" : "Adicionar ao comparador"}" aria-label="Comparar">⇄</button>
+            <button type="button" class="icon-btn" data-action="discard" data-id="${esc(v.id)}" title="${isDisc ? "Restaurar vaga" : "Descartar vaga"}" aria-label="${isDisc ? "Restaurar vaga" : "Descartar vaga"}">${isDisc ? "↺" : "✕"}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGroupCard(group) {
+    const vagas = group.vagas;
+    const first = vagas[0];
+    const hasPenal = vagas.some((v) => v.destaque_penal);
+    const hasGrande = vagas.some((v) => v.destaque_empresa_grande);
+    const hasNova = vagas.some((v) => v.nova_hoje);
+    const natureza = first.instituicao?.natureza || "Privada";
+    const natBadge = natureza === "Pública" ? "badge-pub" : "badge-priv";
+    const maxScore = Math.max(...vagas.map((v) => v.score?.nota_geral ?? 0));
+    const mods = [...new Set(vagas.map((v) => v.modalidade).filter(Boolean))];
+    const locs = [...new Set(vagas.map((v) => v.localizacao).filter(Boolean))];
+    const mixedMods = mods.length > 1;
+    const gdNota = vagas.find((v) => v.reputacao?.glassdoor_nota)?.reputacao?.glassdoor_nota;
+
+    const cardClasses = [
+      "job-card",
+      "job-group-card",
+      hasPenal ? "is-penal" : "",
+      hasGrande ? "is-grande" : "",
+    ].filter(Boolean).join(" ");
+
+    const sharedFacts = [];
+    if (locs.length === 1) {
+      sharedFacts.push(`<span><strong>Local:</strong> ${esc(locs[0])}</span>`);
+    }
+    if (gdNota) {
+      sharedFacts.push(`<span><strong>Glassdoor:</strong> ${Number(gdNota).toFixed(1).replace(".", ",")}/5</span>`);
+    }
+
+    const isExpanded = state.expandedGroups.has(group.name);
+    const visible = isExpanded ? vagas : vagas.slice(0, DEFAULT_GROUP_VISIBLE);
+    const remaining = vagas.length - visible.length;
+
+    const rowsHtml = visible
+      .map((v) => {
+        const isFav = state.favorites.has(v.id);
+        const isDisc = state.discarded.has(v.id);
+        const inComp = state.compare.includes(v.id);
+        const roleBadges = [];
+        if (v.destaque_penal) roleBadges.push(`<span class="badge badge-penal">&#9733; Penal</span>`);
+        if (v.lado_trabalhista?.lado_curto) {
+          roleBadges.push(`<span class="badge badge-neutral">Trab.: ${esc(v.lado_trabalhista.lado_curto)}</span>`);
+        }
+        if (v.nova_hoje && !hasNova) {
+          roleBadges.push(`<span class="badge badge-new">NOVA</span>`);
+        }
+
+        const metaParts = [];
+        if (mixedMods && v.modalidade) metaParts.push(v.modalidade);
+        if (v.remuneracao?.texto) metaParts.push(shortBolsa(v.remuneracao.texto));
+        if (v.horario?.texto) metaParts.push(shortText(v.horario.texto, 26));
+        if (v.prazo_label) metaParts.push(v.prazo_label.startsWith("Fluxo") ? "Fluxo contínuo" : `Prazo ${v.prazo_label}`);
+        metaParts.push(`${Number(v.score?.nota_geral ?? 0).toFixed(1)}/10`);
+
+        return `
+          <div class="group-role-row">
+            <button type="button" class="group-role-btn" data-action="detail" data-id="${esc(v.id)}">
+              <span class="group-role-title">${esc(v.titulo)}</span>
+              ${roleBadges.length ? `<span class="group-role-badges">${roleBadges.join("")}</span>` : ""}
+              <span class="group-role-meta">${esc(metaParts.join(" · "))}</span>
+            </button>
+            <div class="group-role-actions">
+              <button type="button" class="icon-btn icon-btn-sm ${isFav ? "is-active" : ""}" data-action="fav" data-id="${esc(v.id)}" title="${isFav ? "Remover favorito" : "Favoritar"}" aria-label="${isFav ? "Remover favorito" : "Favoritar"}">${isFav ? "♥" : "♡"}</button>
+              <button type="button" class="icon-btn icon-btn-sm ${inComp ? "is-active" : ""}" data-action="compare" data-id="${esc(v.id)}" title="${inComp ? "Remover da comparação" : "Adicionar ao comparador"}" aria-label="Comparar">⇄</button>
+              <button type="button" class="icon-btn icon-btn-sm" data-action="discard" data-id="${esc(v.id)}" title="${isDisc ? "Restaurar vaga" : "Descartar vaga"}" aria-label="${isDisc ? "Restaurar vaga" : "Descartar vaga"}">${isDisc ? "↺" : "✕"}</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const toggleHtml =
+      vagas.length > DEFAULT_GROUP_VISIBLE
+        ? `<button type="button" class="btn-expand-group" data-action="toggle-group" data-group="${esc(group.name)}">${
+            isExpanded
+              ? "Recolher vagas &#9652;"
+              : `Ver mais ${remaining} ${remaining === 1 ? "vaga" : "vagas"} &#9662;`
+          }</button>`
+        : "";
+
+    return `
+      <article class="${cardClasses}" data-company="${esc(group.name)}">
+        <div class="job-group-head">
+          <div class="job-group-title-wrap">
+            <div class="job-group-title-row">
+              <h2 class="job-group-title">${esc(group.name)}</h2>
+              <span class="badge badge-count">${vagas.length} vagas</span>
+            </div>
+          </div>
+          <div class="score-pill" title="Maior nota entre as vagas desta instituição">
+            <strong>${Number(maxScore).toFixed(1)}</strong>
+            <span>/ 10</span>
+          </div>
+        </div>
+
+        <div class="badge-row">
+          ${hasPenal ? `<span class="badge badge-penal">&#9733; Direito Penal</span>` : ""}
+          ${hasGrande ? `<span class="badge badge-grande">&#9733; Empresa Grande</span>` : ""}
+          ${hasNova ? `<span class="badge badge-new">NOVA</span>` : ""}
+          <span class="badge ${natBadge}">${esc(natureza)}</span>
+          ${mods.map((m) => `<span class="badge badge-neutral">${esc(m)}</span>`).join("")}
+        </div>
+
+        ${sharedFacts.length ? `<div class="group-shared-facts">${sharedFacts.join("")}</div>` : ""}
+
+        <div class="group-roles">${rowsHtml}</div>
+        ${toggleHtml}
+      </article>
+    `;
   }
 
   function renderJobs() {
@@ -226,91 +437,9 @@
       return;
     }
 
-    grid.innerHTML = list
-      .map((v) => {
-        const isFav = state.favorites.has(v.id);
-        const isDisc = state.discarded.has(v.id);
-        const inComp = state.compare.includes(v.id);
-        const sc = v.score || { nota_geral: 0, aprendizado: 0, crescimento: 0, efetivacao: 0 };
-        const natBadge = v.instituicao?.natureza === "Pública" ? "badge-pub" : "badge-priv";
-        const bolsaTxt = v.remuneracao?.texto || "A confirmar";
-        const bolsaCurta = bolsaTxt.length > 52 ? bolsaTxt.slice(0, 50) + "…" : bolsaTxt;
-        const cardClasses = [
-          "job-card",
-          v.destaque_penal ? "is-penal" : "",
-          v.destaque_empresa_grande ? "is-grande" : "",
-        ].filter(Boolean).join(" ");
-
-        const lt = v.lado_trabalhista;
-        const ltLine = lt
-          ? `<div class="fact-line">
-              <span><strong>Lado trabalhista:</strong> ${esc(lt.lado_curto)}</span>
-              ${badgeTipo(lt.tipo, "Fato", "Est.")}
-            </div>`
-          : "";
-
-        return `
-          <article class="${cardClasses}" data-id="${esc(v.id)}">
-            <div class="job-card-head">
-              <div>
-                <p class="job-inst">${esc(v.instituicao?.nome)}</p>
-                <h2 class="job-title">${esc(v.titulo)}</h2>
-              </div>
-              <div class="score-pill" title="Estimativa: ${esc(sc.formula || "")}">
-                <strong>${Number(sc.nota_geral).toFixed(1)}</strong>
-                <span>/ 10</span>
-              </div>
-            </div>
-
-            <div class="badge-row">
-              ${v.destaque_penal ? `<span class="badge badge-penal">&#9733; Direito Penal</span>` : ""}
-              ${v.destaque_empresa_grande ? `<span class="badge badge-grande">&#9733; Empresa Grande</span>` : ""}
-              ${v.nova_hoje ? `<span class="badge badge-new">NOVA</span>` : ""}
-              <span class="badge ${natBadge}">${esc(v.instituicao?.natureza || "Privada")}</span>
-              <span class="badge badge-neutral">${esc(v.modalidade)}</span>
-              <span class="badge badge-neutral">${esc(v.nivel === "Pós-Graduação / Residência" ? "Pós / Res." : "Graduação")}</span>
-            </div>
-
-            <div class="job-facts">
-              ${ltLine}
-              <div class="fact-line">
-                <span><strong>Local:</strong> ${esc(v.localizacao)}</span>
-              </div>
-              <div class="fact-line">
-                <span><strong>Bolsa:</strong> ${esc(bolsaCurta)}</span>
-                ${badgeTipo(v.remuneracao?.tipo, "Fato", "Est.")}
-              </div>
-              <div class="fact-line">
-                <span><strong>Prazo:</strong> ${esc(v.prazo_label || "Não informado")}</span>
-              </div>
-            </div>
-
-            <div class="mini-bars" aria-label="Subnotas estimadas de 0 a 10">
-              <div>
-                <div class="mini-bar-label"><span>Aprend.</span><strong>${Number(sc.aprendizado).toFixed(1)}</strong></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.aprendizado * 10)}%"></div></div>
-              </div>
-              <div>
-                <div class="mini-bar-label"><span>Cresc.</span><strong>${Number(sc.crescimento).toFixed(1)}</strong></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.crescimento * 10)}%"></div></div>
-              </div>
-              <div>
-                <div class="mini-bar-label"><span>Efetiv.</span><strong>${Number(sc.efetivacao).toFixed(1)}</strong></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.efetivacao * 10)}%"></div></div>
-              </div>
-            </div>
-
-            <div class="job-actions">
-              <button type="button" class="btn btn-soft btn-sm" data-action="detail" data-id="${esc(v.id)}">Ver ficha completa</button>
-              <div class="icon-actions">
-                <button type="button" class="icon-btn ${isFav ? "is-active" : ""}" data-action="fav" data-id="${esc(v.id)}" title="${isFav ? "Remover favorito" : "Favoritar"}" aria-label="${isFav ? "Remover favorito" : "Favoritar"}">${isFav ? "♥" : "♡"}</button>
-                <button type="button" class="icon-btn ${inComp ? "is-active" : ""}" data-action="compare" data-id="${esc(v.id)}" title="${inComp ? "Remover da comparação" : "Adicionar ao comparador"}" aria-label="Comparar">⇄</button>
-                <button type="button" class="icon-btn" data-action="discard" data-id="${esc(v.id)}" title="${isDisc ? "Restaurar vaga" : "Descartar vaga"}" aria-label="${isDisc ? "Restaurar vaga" : "Descartar vaga"}">${isDisc ? "↺" : "✕"}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
+    const groups = groupVagasByCompany(list);
+    grid.innerHTML = groups
+      .map((g) => (g.vagas.length === 1 ? renderSingleCard(g.vagas[0]) : renderGroupCard(g)))
       .join("");
   }
 
@@ -323,48 +452,108 @@
     const lt = v.lado_trabalhista;
     const isFav = state.favorites.has(v.id);
 
-    $("detail-eyebrow").textContent = `${v.instituicao?.nome} • ${v.instituicao?.natureza} • ${v.modalidade}`;
+    $("detail-eyebrow").textContent = [v.instituicao?.nome, v.instituicao?.natureza, v.modalidade].filter(Boolean).join(" • ");
     $("detail-title").textContent = v.titulo;
+
+    // Seletor de outras vagas da mesma empresa
+    const companyName = v.instituicao?.nome;
+    const siblings = state.vagas.filter(
+      (x) => x.instituicao?.nome === companyName && (!state.discarded.has(x.id) || x.id === v.id)
+    );
+    const switcherHtml =
+      siblings.length > 1
+        ? `<div class="company-switcher">
+            <p class="switcher-label">Vagas abertas em ${esc(companyName)} (${siblings.length})</p>
+            <div class="switcher-pills">
+              ${siblings
+                .map(
+                  (sib) => `<button type="button" class="switcher-pill ${sib.id === v.id ? "is-current" : ""}" data-switch-id="${esc(sib.id)}">${esc(shortText(sib.titulo, 48))}</button>`
+                )
+                .join("")}
+            </div>
+          </div>`
+        : "";
 
     const destaquesHtml =
       v.destaque_penal || v.destaque_empresa_grande
         ? `<div class="badge-row">
-            ${v.destaque_penal ? `<span class="badge badge-penal">&#9733; Destaque: Direito Penal</span>` : ""}
+            ${v.destaque_penal ? `<span class="badge badge-penal">&#9733; Direito Penal</span>` : ""}
             ${v.destaque_empresa_grande ? `<span class="badge badge-grande">&#9733; Empresa Grande</span>` : ""}
           </div>`
         : "";
 
-    const trabBlock = lt
-      ? `<div class="kv-item" style="grid-column: 1 / -1">
-          <div class="kv-label"><span>Atuação Trabalhista (Empregador vs. Empregado)</span>${badgeTipo(lt.tipo)}</div>
+    const kvItems = [];
+    if (lt?.lado) {
+      kvItems.push(
+        `<div class="kv-item" style="grid-column: 1 / -1">
+          <div class="kv-label"><span>Atuação Trabalhista</span></div>
           <div class="kv-val">${esc(lt.lado)}</div>
-          <p style="margin:4px 0 0;font-size:.76rem">${esc(lt.evidencia || "")}</p>
+          ${lt.evidencia ? `<p class="kv-subnote">${esc(lt.evidencia)}</p>` : ""}
         </div>`
-      : "";
+      );
+    }
+    if (v.remuneracao?.texto) {
+      kvItems.push(
+        `<div class="kv-item">
+          <div class="kv-label"><span>Remuneração</span></div>
+          <div class="kv-val">${esc(v.remuneracao.texto)}</div>
+        </div>`
+      );
+    }
+    if (v.horario?.texto) {
+      kvItems.push(
+        `<div class="kv-item">
+          <div class="kv-label"><span>Horários / Jornada</span></div>
+          <div class="kv-val">${esc(v.horario.texto)}</div>
+        </div>`
+      );
+    }
+    kvItems.push(
+      `<div class="kv-item">
+        <div class="kv-label"><span>Local &amp; Modalidade</span></div>
+        <div class="kv-val">${esc(v.localizacao)} &middot; ${esc(v.modalidade)}</div>
+      </div>`
+    );
+    if (v.prazo_label) {
+      kvItems.push(
+        `<div class="kv-item">
+          <div class="kv-label"><span>Prazo de inscrição</span></div>
+          <div class="kv-val">${esc(v.prazo_label)}</div>
+        </div>`
+      );
+    }
 
     const benefHtml =
       v.beneficios?.itens?.length > 0
-        ? `<ul class="detail-list">${v.beneficios.itens.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
-        : `<p>${esc(v.beneficios?.observacao || "Não informado na vaga.")}</p>`;
+        ? `<div style="margin-top:12px">
+            <p><strong>Benefícios</strong></p>
+            <ul class="detail-list">${v.beneficios.itens.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+          </div>`
+        : "";
 
     const reqHtml =
       v.requisitos?.lista?.length > 0
-        ? `<ul class="detail-list">${v.requisitos.lista.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`
-        : `<p>${esc(v.requisitos?.resumo || "Cursando Direito.")}</p>`;
+        ? `<div style="margin-top:10px">
+            <p><strong>Requisitos</strong></p>
+            <ul class="detail-list">${v.requisitos.lista.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+          </div>`
+        : v.requisitos?.resumo
+          ? `<div style="margin-top:10px"><p><strong>Requisitos</strong></p><p>${esc(v.requisitos.resumo)}</p></div>`
+          : "";
 
-    const attrHtml =
-      v.pratica?.atribuicoes_vaga?.length > 0
-        ? `<ul class="detail-list">${v.pratica.atribuicoes_vaga.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>`
-        : `<p>A descrição oficial não detalhou tarefas em tópicos.</p>`;
-
-    const rotinaHtml =
-      v.pratica?.exemplos_rotina?.length > 0
-        ? `<ul class="detail-list">${v.pratica.exemplos_rotina.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`
-        : "";
+    const GD_LABELS = {
+      diversidade_inclusao: "Diversidade & Inclusão",
+      cultura_valores: "Cultura & Valores",
+      remuneracao_beneficios: "Remuneração & Benefícios",
+      qualidade_vida: "Qualidade de Vida",
+      oportunidades_carreira: "Oportunidades de Carreira",
+      alta_lideranca: "Alta Liderança",
+      recomendacao: "Recomendação",
+    };
 
     const gdIndicadores = rep.glassdoor_indicadores
       ? `<div class="badge-row" style="margin:6px 0">${Object.entries(rep.glassdoor_indicadores)
-          .map(([k, val]) => `<span class="badge badge-neutral">${esc(k.replaceAll("_", " "))}: ${esc(val)}</span>`)
+          .map(([k, val]) => `<span class="badge badge-neutral">${esc(GD_LABELS[k] || k.replaceAll("_", " "))}: ${esc(val)}</span>`)
           .join("")}</div>`
       : "";
 
@@ -381,88 +570,99 @@
             .join("")
         : "";
 
-    const fontesHtml = [
+    const hasGlassdoor = Boolean(rep.glassdoor_disponivel || rep.glassdoor_nota);
+    const hasRepSection = Boolean(
+      v.reputacao &&
+        (rep.glassdoor_nota ||
+          rep.glassdoor_resumo ||
+          rep.glassdoor_indicadores ||
+          rep.destaques_verificados?.length ||
+          rep.relatos_funcionarios?.length)
+    );
+
+    const repSectionHtml = hasRepSection
+      ? `<section class="detail-section">
+          <h3>${hasGlassdoor ? "Reputação e Glassdoor" : "Reputação e destaques"}</h3>
+          ${rep.glassdoor_nota ? `<p><strong>Nota Glassdoor:</strong> ${Number(rep.glassdoor_nota).toFixed(1).replace(".", ",")} / 5,0</p>` : ""}
+          ${rep.glassdoor_resumo ? `<p>${esc(rep.glassdoor_resumo)}</p>` : ""}
+          ${gdIndicadores}
+          ${rep.destaques_verificados?.length ? `<ul class="detail-list">${rep.destaques_verificados.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+          ${relatosHtml}
+          ${hasGlassdoor && rep.glassdoor_url ? `<p style="margin-top:10px"><a class="btn btn-ghost btn-sm" href="${esc(rep.glassdoor_url)}" target="_blank" rel="noopener">Consultar no Glassdoor / Fonte &nearr;</a></p>` : ""}
+        </section>`
+      : "";
+
+    const attrList = v.pratica?.atribuicoes_vaga || [];
+    const praticaSectionHtml =
+      attrList.length > 0
+        ? `<section class="detail-section">
+            <h3>Na prática</h3>
+            <ul class="detail-list">${attrList.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+          </section>`
+        : v.descricao_resumo
+          ? `<section class="detail-section">
+              <h3>Na prática</h3>
+              <p>${esc(v.descricao_resumo)}</p>
+            </section>`
+          : "";
+
+    const fontesItems = [
       ...(v.fontes || []).map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a></li>`),
       ...(rep.fontes || []).map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo || f.nome)}</a></li>`),
-    ].join("");
+    ];
+    const fontesSectionHtml = fontesItems.length
+      ? `<section class="detail-section">
+          <h3>Links da vaga e das pesquisas</h3>
+          <ul class="detail-list">${fontesItems.join("")}</ul>
+        </section>`
+      : "";
+
+    const pq = sc.por_que || null;
 
     $("detail-body").innerHTML = `
+      ${switcherHtml}
       ${destaquesHtml}
       <section class="detail-section">
-        <h3>1. Dados principais</h3>
-        <div class="kv-grid">
-          ${trabBlock}
-          <div class="kv-item">
-            <div class="kv-label"><span>Remuneração</span>${badgeTipo(v.remuneracao?.tipo)}</div>
-            <div class="kv-val">${esc(v.remuneracao?.texto || "A confirmar")}</div>
-            ${v.remuneracao?.observacao ? `<p style="margin:4px 0 0;font-size:.75rem">${esc(v.remuneracao.observacao)}</p>` : ""}
-          </div>
-          <div class="kv-item">
-            <div class="kv-label"><span>Horários / Jornada</span>${badgeTipo(v.horario?.tipo)}</div>
-            <div class="kv-val">${esc(v.horario?.texto || "A confirmar")}</div>
-          </div>
-          <div class="kv-item">
-            <div class="kv-label"><span>Local &amp; Modalidade</span>${badgeTipo("fato")}</div>
-            <div class="kv-val">${esc(v.localizacao)} &middot; ${esc(v.modalidade)}</div>
-          </div>
-          <div class="kv-item">
-            <div class="kv-label"><span>Prazo de inscrição</span>${badgeTipo(v.prazo_iso ? "fato" : "estimativa", "Fato", "Verificar")}</div>
-            <div class="kv-val">${esc(v.prazo_label || "Enquanto aberta")}</div>
-          </div>
-        </div>
-        <div style="margin-top:12px">
-          <p><strong>Benefícios</strong> ${badgeTipo(v.beneficios?.tipo)}</p>
-          ${benefHtml}
-        </div>
-        <div style="margin-top:10px">
-          <p><strong>Requisitos</strong> ${badgeTipo(v.requisitos?.tipo)}</p>
-          ${reqHtml}
-        </div>
+        <h3>Dados principais</h3>
+        <div class="kv-grid">${kvItems.join("")}</div>
+        ${benefHtml}
+        ${reqHtml}
       </section>
 
-      <section class="detail-section">
-        <h3>2. Reputação, Glassdoor e relatos ${rep.glassdoor_disponivel ? badgeTipo("fato", "Fonte verificada") : badgeTipo("estimativa", "Consulta direta")}</h3>
-        ${rep.glassdoor_nota ? `<p><strong>Nota Glassdoor registrada:</strong> ${Number(rep.glassdoor_nota).toFixed(1)} / 5,0</p>` : ""}
-        <p>${esc(rep.glassdoor_resumo || "Sem dados automatizados do Glassdoor.")}</p>
-        ${gdIndicadores}
-        ${rep.destaques_verificados?.length ? `<ul class="detail-list">${rep.destaques_verificados.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
-        ${relatosHtml}
-        ${rep.glassdoor_url ? `<p style="margin-top:10px"><a class="btn btn-ghost btn-sm" href="${esc(rep.glassdoor_url)}" target="_blank" rel="noopener">Abrir avaliações no Glassdoor / Fonte &nearr;</a></p>` : ""}
-      </section>
+      ${repSectionHtml}
+      ${praticaSectionHtml}
 
       <section class="detail-section">
-        <h3>3. O que você fará na prática</h3>
-        <p><strong>Atribuições divulgadas na vaga</strong> ${v.pratica?.atribuicoes_tipo === "fato" ? badgeTipo("fato") : badgeTipo("estimativa", "Fato", "Não detalhado")}</p>
-        ${attrHtml}
-        <p style="margin-top:10px"><strong>Exemplos típicos da rotina (${esc(v.area || "Direito")})</strong> ${badgeTipo("estimativa")}</p>
-        ${rotinaHtml}
-      </section>
-
-      <section class="detail-section">
-        <h3>4. Potencial de aprendizado, crescimento e efetivação ${badgeTipo("estimativa")}</h3>
+        <h3>Potencial de aprendizado, crescimento e efetivação</h3>
         <p><strong>Nota geral: ${Number(sc.nota_geral).toFixed(1)} / 10</strong> &middot; Fórmula: ${esc(sc.formula)}</p>
         <div class="score-breakdown">
           <div>
             <div class="score-row-label"><span>Aprendizado (peso 40%)</span><strong>${Number(sc.aprendizado).toFixed(1)} / 10</strong></div>
             <div class="bar-track"><div class="bar-fill" style="width:${sc.aprendizado * 10}%"></div></div>
+            ${pq?.aprendizado ? `<p class="score-reason">${esc(pq.aprendizado)}</p>` : ""}
           </div>
           <div>
             <div class="score-row-label"><span>Crescimento (peso 30%)</span><strong>${Number(sc.crescimento).toFixed(1)} / 10</strong></div>
             <div class="bar-track"><div class="bar-fill" style="width:${sc.crescimento * 10}%"></div></div>
+            ${pq?.crescimento ? `<p class="score-reason">${esc(pq.crescimento)}</p>` : ""}
           </div>
           <div>
             <div class="score-row-label"><span>Efetivação (peso 30%)</span><strong>${Number(sc.efetivacao).toFixed(1)} / 10</strong></div>
             <div class="bar-track"><div class="bar-fill" style="width:${sc.efetivacao * 10}%"></div></div>
+            ${pq?.efetivacao ? `<p class="score-reason">${esc(pq.efetivacao)}</p>` : ""}
           </div>
         </div>
-        <p style="margin-top:10px">${esc(sc.justificativa || "")}</p>
+        ${!pq && sc.justificativa ? `<p style="margin-top:10px">${esc(sc.justificativa)}</p>` : ""}
       </section>
 
-      <section class="detail-section">
-        <h3>5. Links da vaga e das pesquisas</h3>
-        <ul class="detail-list">${fontesHtml}</ul>
-      </section>
+      ${fontesSectionHtml}
     `;
+
+    $("detail-body")
+      .querySelectorAll("[data-switch-id]")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => openDetail(btn.dataset.switchId));
+      });
 
     $("detail-footer").innerHTML = `
       <button type="button" class="btn btn-ghost btn-sm" id="detail-fav-btn">${isFav ? "♥ Favoritada" : "♡ Favoritar"}</button>
@@ -474,7 +674,8 @@
     });
 
     $("detail-body").scrollTop = 0;
-    $("modal-detail").showModal();
+    const dlg = $("modal-detail");
+    if (!dlg.open) dlg.showModal();
   }
 
   // --- Comparador ---
@@ -508,19 +709,19 @@
           <tbody>
             ${row("Nota Geral (0–10)", (v) => `<td class="${v.score?.nota_geral === maxNota ? "best-cell" : ""}">${Number(v.score?.nota_geral).toFixed(1)} / 10</td>`)}
             ${row("Destaques", (v) => `<td>${v.destaque_penal ? `<span class="badge badge-penal">★ Penal</span> ` : ""}${v.destaque_empresa_grande ? `<span class="badge badge-grande">★ Grande</span>` : (!v.destaque_penal ? "—" : "")}</td>`)}
-            ${row("Lado Trabalhista", (v) => v.lado_trabalhista ? `<td>${esc(v.lado_trabalhista.lado_curto)}<br>${badgeTipo(v.lado_trabalhista.tipo, "Fato", "Est.")}</td>` : `<td>—</td>`)}
-            ${row("Aprendizado", (v) => `<td class="${v.score?.aprendizado === maxApr ? "best-cell" : ""}">${Number(v.score?.aprendizado).toFixed(1)} / 10</td>`)}
-            ${row("Crescimento", (v) => `<td class="${v.score?.crescimento === maxCresc ? "best-cell" : ""}">${Number(v.score?.crescimento).toFixed(1)} / 10</td>`)}
-            ${row("Efetivação", (v) => `<td class="${v.score?.efetivacao === maxEfet ? "best-cell" : ""}">${Number(v.score?.efetivacao).toFixed(1)} / 10</td>`)}
-            ${row("Natureza / Nível", (v) => `<td>${esc(v.instituicao?.natureza)} &middot; ${esc(v.nivel)}</td>`)}
+            ${row("Lado Trabalhista", (v) => `<td>${v.lado_trabalhista?.lado_curto ? esc(v.lado_trabalhista.lado_curto) : "—"}</td>`)}
+            ${row("Aprendizado", (v) => `<td class="${v.score?.aprendizado === maxApr ? "best-cell" : ""}" title="${esc(v.score?.por_que?.aprendizado || "")}">${Number(v.score?.aprendizado).toFixed(1)} / 10</td>`)}
+            ${row("Crescimento", (v) => `<td class="${v.score?.crescimento === maxCresc ? "best-cell" : ""}" title="${esc(v.score?.por_que?.crescimento || "")}">${Number(v.score?.crescimento).toFixed(1)} / 10</td>`)}
+            ${row("Efetivação", (v) => `<td class="${v.score?.efetivacao === maxEfet ? "best-cell" : ""}" title="${esc(v.score?.por_que?.efetivacao || "")}">${Number(v.score?.efetivacao).toFixed(1)} / 10</td>`)}
+            ${row("Natureza", (v) => `<td>${esc(v.instituicao?.natureza)}</td>`)}
             ${row("Local / Modalidade", (v) => `<td>${esc(v.localizacao)} (${esc(v.modalidade)})</td>`)}
             ${row("Remuneração", (v) => {
               const best = maxBolsa > 0 && v.remuneracao?.valor_num === maxBolsa;
-              return `<td class="${best ? "best-cell" : ""}">${esc(v.remuneracao?.texto || "A confirmar")}<br>${badgeTipo(v.remuneracao?.tipo, "Fato", "Est.")}</td>`;
+              return `<td class="${best ? "best-cell" : ""}">${v.remuneracao?.texto ? esc(v.remuneracao.texto) : "—"}</td>`;
             })}
-            ${row("Jornada", (v) => `<td>${esc(v.horario?.texto || "A confirmar")}</td>`)}
-            ${row("Benefícios", (v) => `<td>${esc((v.beneficios?.itens || []).join(", ") || "Não detalhados")}</td>`)}
-            ${row("Prazo", (v) => `<td>${esc(v.prazo_label || "Aberta")}</td>`)}
+            ${row("Jornada", (v) => `<td>${v.horario?.texto ? esc(v.horario.texto) : "—"}</td>`)}
+            ${row("Benefícios", (v) => `<td>${v.beneficios?.itens?.length ? esc(v.beneficios.itens.join(", ")) : "—"}</td>`)}
+            ${row("Prazo", (v) => `<td>${v.prazo_label ? esc(v.prazo_label) : "—"}</td>`)}
             ${row("Candidatura", (v) => `<td><a class="btn btn-primary btn-sm" href="${esc(v.link_candidatura)}" target="_blank" rel="noopener">Abrir vaga &nearr;</a></td>`)}
           </tbody>
         </table>
@@ -529,39 +730,62 @@
     $("modal-compare").showModal();
   }
 
-  // --- Preview do Widget iPhone ---
+  // --- Preview do Widget iPhone (agrupado por empresa) ---
   function renderWidgetPreview() {
     const ativas = state.vagas.filter((v) => !state.discarded.has(v.id));
     const novas = ativas.filter((v) => v.nova_hoje).length;
+    const grupos = groupVagasByCompany(ativas).map((g) => {
+      const sorted = [...g.vagas].sort((a, b) => (b.score?.nota_geral ?? 0) - (a.score?.nota_geral ?? 0));
+      const mods = [...new Set(g.vagas.map((v) => v.modalidade).filter(Boolean))];
+      const modTxt = mods.length === 1 ? mods[0] : mods.map((m) => (m === "Presencial" ? "Pres." : m === "Híbrido" ? "Híb." : m)).join("/");
+      return {
+        name: g.name,
+        vagas: g.vagas,
+        maxScore: sorted[0]?.score?.nota_geral ?? 0,
+        allBt: g.vagas.every((v) => v.banco_talentos),
+        hasPenal: g.vagas.some((v) => v.destaque_penal),
+        hasGrande: g.vagas.some((v) => v.destaque_empresa_grande),
+        ladoTrab: g.vagas.find((v) => v.lado_trabalhista?.lado_curto)?.lado_trabalhista?.lado_curto || null,
+        bolsa: g.vagas.find((v) => v.remuneracao?.texto)?.remuneracao?.texto || null,
+        modTxt,
+      };
+    });
+
+    grupos.sort((a, b) => (b.maxScore - a.maxScore));
 
     const picked = [];
     const seen = new Set();
-    const add = (v) => { if (v && !seen.has(v.id)) { picked.push(v); seen.add(v.id); } };
-    const sorted = [...ativas].sort((a, b) => (b.score?.nota_geral ?? 0) - (a.score?.nota_geral ?? 0));
-    add(sorted.find((v) => !v.banco_talentos) || sorted[0]);
-    add(sorted.find((v) => v.destaque_penal));
-    add(sorted.find((v) => v.destaque_empresa_grande));
-    for (const v of sorted) {
+    const add = (g) => {
+      if (g && !seen.has(g.name)) {
+        picked.push(g);
+        seen.add(g.name);
+      }
+    };
+    add(grupos.find((g) => !g.allBt) || grupos[0]);
+    add(grupos.find((g) => g.hasPenal));
+    add(grupos.find((g) => g.hasGrande));
+    for (const g of grupos) {
       if (picked.length >= 3) break;
-      add(v);
+      add(g);
     }
 
     $("preview-new-pill").textContent = novas > 0 ? `+${novas} novas` : `${ativas.length} ativas`;
     $("preview-meta").textContent = state.meta ? `Atualizado ${state.meta.atualizado_br.slice(0, 5)} · 14h` : "Atualizado às 14h00";
     $("preview-list").innerHTML = picked
       .slice(0, 3)
-      .map((v) => {
+      .map((g) => {
         const tags = [];
-        if (v.destaque_penal) tags.push(`<span class="w-mini-tag w-mini-penal">PENAL</span>`);
-        if (v.destaque_empresa_grande) tags.push(`<span class="w-mini-tag w-mini-grande">GRANDE</span>`);
-        const lt = v.lado_trabalhista ? ` · ${esc(v.lado_trabalhista.lado_curto)}` : "";
+        if (g.hasPenal) tags.push(`<span class="w-mini-tag w-mini-penal">PENAL</span>`);
+        if (g.hasGrande) tags.push(`<span class="w-mini-tag w-mini-grande">GRANDE</span>`);
+        const qtyBadge = g.vagas.length > 1 ? `<span class="w-mini-tag w-mini-count">${g.vagas.length} vagas</span>` : "";
+        const subParts = [g.modTxt, g.ladoTrab, shortBolsa(g.bolsa)].filter(Boolean);
         return `
           <div class="w-row">
             <div class="w-row-main">
-              <div class="w-row-title">${tags.length ? `<span class="w-mini-tags">${tags.join("")}</span>` : ""}${esc(v.instituicao?.nome)}</div>
-              <div class="w-row-sub">${esc(v.modalidade)}${lt} &middot; ${esc((v.remuneracao?.texto || "").replace(/\(.*\)/, "").trim().slice(0, 24))}</div>
+              <div class="w-row-title">${tags.length ? `<span class="w-mini-tags">${tags.join("")}</span>` : ""}<span class="w-row-name">${esc(g.name)}</span>${qtyBadge}</div>
+              <div class="w-row-sub">${esc(subParts.join(" · "))}</div>
             </div>
-            <div class="w-row-score">${Number(v.score?.nota_geral).toFixed(1)}</div>
+            <div class="w-row-score">${Number(g.maxScore).toFixed(1)}</div>
           </div>`;
       })
       .join("");
@@ -572,10 +796,9 @@
     const fontes = state.meta?.fontes || [];
     $("sources-body").innerHTML = `
       <div class="detail-section">
-        <h3>Metodologia Fato vs. Estimativa</h3>
+        <h3>Como os dados são exibidos</h3>
         <p>${esc(state.meta?.formula_score || "")}</p>
-        <p><strong>${badgeTipo("fato")}</strong> Informação publicada diretamente no anúncio, edital oficial ou Portal da Transparência. <strong>${badgeTipo("estimativa")}</strong> Referência de mercado ou síntese qualitativa usada quando a vaga omite um dado.</p>
-        <p><strong>Classificação Trabalhista:</strong> indica se a atuação é pelo <strong>Empregador (Reclamada)</strong> ou <strong>Empregado (Reclamante)</strong>. Quando o texto não informa e a empresa/banca é corporativa, é exibida como <em>Estimativa</em>; se for confidencial, aparece como <em>Confirmar lado</em>.</p>
+        <p>O painel agrupa vagas da mesma instituição em um único cartão e exibe apenas informações confirmadas nos anúncios e editais oficiais. Quando um campo (como bolsa, horário, benefícios ou lado trabalhista) não consta na publicação, ele é omitido.</p>
       </div>
       <div class="detail-section">
         <h3>Status das fontes nesta coleta</h3>
@@ -716,7 +939,7 @@
         const res = await fetch("./ios/radar-direito-widget.js");
         const code = await res.text();
         await navigator.clipboard.writeText(code);
-        showToast("Código v2 copiado! Atualize no Scriptable.");
+        showToast("Código copiado! Atualize no Scriptable.");
       } catch {
         showToast("Não foi possível copiar — abra o arquivo .js ao lado.");
       }
@@ -760,11 +983,16 @@
     $("jobs-grid").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action]");
       if (!btn) return;
-      const { action, id } = btn.dataset;
+      const { action, id, group } = btn.dataset;
       if (action === "detail") openDetail(id);
       else if (action === "fav") toggleFav(id);
       else if (action === "compare") toggleCompare(id);
       else if (action === "discard") toggleDiscard(id);
+      else if (action === "toggle-group" && group) {
+        if (state.expandedGroups.has(group)) state.expandedGroups.delete(group);
+        else state.expandedGroups.add(group);
+        renderJobs();
+      }
     });
 
     $("btn-open-compare").addEventListener("click", openCompare);

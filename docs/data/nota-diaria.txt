@@ -1,20 +1,15 @@
-RADAR DE ESTÁGIOS EM DIREITO — 27/12/2026 às 02:11 (Brasília)
+RADAR DE ESTÁGIOS EM DIREITO — 27/12/2026 às 02:29 (Brasília)
 ================================================
-Ativas: 27 | Novas: 27 | POA: 21 | Remoto: 6
-Destaques: Direito Penal: 2 | Empresas Grandes: 1
+Ativas: 24 vagas em 13 instituições | Novas: 24 | POA: 18 | Remoto: 6
+Destaques: Direito Penal: 1 | Empresas Grandes: 1
 Painel completo: https://evellynlwt.github.io/radar-estagios-direito/
 
-★ DESTAQUES: DIREITO PENAL (2)
+★ DESTAQUES: DIREITO PENAL (1)
 ------------------------------------
-• [6.6/10] [★ PENAL] Defensoria Pública do Estado do RS (DPE-RS) — 22356 - PÓS GRADUAÇÃO EM ANDAMENTO - DIREITO: 14 Defensoria Pública Esp Criminal do Foro Central
-  Porto Alegre - RS (Rua Mucio Teixeira, 110, Menino Deus, Porto Alegre - RS) (Presencial) | Pós-Graduação / Residência | Pública
-  Bolsa (FATO): Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)
-  Prazo: 30/12/2026
-  Link: https://estagios.defensoria.rs.def.br/portal/logincandidato.aspx?ueUkV3NBi5DJeyNJ2TXuf5purlUC6Oi4OR9IyAY7N2Q%3d
-
 • [6.5/10] [★ PENAL] Defensoria Pública do Estado do RS (DPE-RS) — 22342 - ENSINO SUPERIOR EM ANDAMENTO - DIREITO - Estágio Presencial: 6 Defensoria Pública Esp do Júri do For
   Porto Alegre - RS (Presencial) | Graduação | Pública
-  Bolsa (FATO): Bolsa por hora + VA + VT conforme tabela oficial vigente da DPE-RS (consulte o PDF oficial em defensoria.rs.def.br/bolsa-auxilio)
+  Bolsa: Bolsa por hora + VA + VT (tabela oficial DPE-RS)
+  Horário: 30h semanais (turno manhã/tarde, podendo ser reduzida pela chefia)
   Prazo: 06/01/2027
   Link: https://estagios.defensoria.rs.def.br/portal/logincandidato.aspx?ueUkV3NBi5DJeyNJ2TXufwIZAcVF5V9QPI77SrkWF%2fA%3d
 
@@ -22,107 +17,100 @@ Painel completo: https://evellynlwt.github.io/radar-estagios-direito/
 ------------------------------------
 • [7.7/10] [★ GRANDE] CAPEMISA Seguradora e Capitalização — Estágio | Jurídico - Capitalização
   100% Remoto (Brasil) (Remoto) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.400 a R$ 2.100/mês (estimativa para jurídico interno de seguradora)
   Prazo: 15/02/2027
   Link: https://capemisa.gupy.io/jobs/13031059
 
-● NOVAS HOJE (27)
+● NOVAS HOJE (24)
 ----------------------------
 • [9.3/10] Souto Correa Advogados — Estágio em Direito - Trabalhista - Porto Alegre
   Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Lado trabalhista (Fato): Empregador (Reclamada / Empresas)
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.800/mês (estimativa de mercado POA para banca full-service de grande porte)
+  Lado trabalhista: Empregador (Reclamada / Empresas)
   Prazo: 04/01/2027
   Link: https://soutocorrea.gupy.io/jobs/12981463
 
 • [8.9/10] Lefosse Advogados — [Banco de Talentos - Estagiários (Jurídico)]
   100% Remoto (Brasil) (Remoto) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 2.200 a R$ 3.500/mês (estimativa para banca tier-1 nacional)
   Prazo: 31/12/2026
   Link: https://lefosse.gupy.io/jobs/990112
 
-• [8.7/10] TozziniFreire Advogados — Estagiário(a) em Direito - Tributário
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)
-  Prazo: 21/02/2027
-  Link: https://tozzinifreire.gupy.io/jobs/13074155
+• [até 8.7/10] TozziniFreire Advogados (5 vagas) — Privada
+  - Estagiário(a) em Direito - Tributário
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 21/02/2027
+    Link: https://tozzinifreire.gupy.io/jobs/13074155
+  - Estagiário(a) em Direito - Trabalhista
+    8.7/10 | Híbrido | Graduação | Trab.: Empregador | 30h semanais (6h/dia) | Prazo: 14/02/2027
+    Link: https://tozzinifreire.gupy.io/jobs/13044215
+  - Estagiário(a) em Direito - Contencioso Cível
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 09/02/2027
+    Link: https://tozzinifreire.gupy.io/jobs/13024018
+  - Estagiário de Direito | Empresarial M&A
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 10/01/2027
+    Link: https://tozzinifreire.gupy.io/jobs/12871290
+  - Banco de Talentos | Estagiário(a) em Direito
+    8.2/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: Fluxo contínuo (Banco de Talentos)
+    Link: https://tozzinifreire.gupy.io/jobs/7562896
 
-• [8.7/10] TozziniFreire Advogados — Estagiário(a) em Direito - Trabalhista
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Lado trabalhista (Est.): Empregador (Reclamada — perfil da instituição)
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)
-  Prazo: 14/02/2027
-  Link: https://tozzinifreire.gupy.io/jobs/13044215
+• [até 8.7/10] Silveiro Advogados (2 vagas) — Privada
+  - Estagiário(a) de Direito | Consumidor | POA
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 11/01/2027
+    Link: https://silveiroadvogados.gupy.io/jobs/13015934
+  - Estagiário(a) de Direito | PI & Digital | POA
+    8.5/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 05/02/2027
+    Link: https://silveiroadvogados.gupy.io/jobs/13074670
 
-• [8.7/10] TozziniFreire Advogados — Estagiário(a) em Direito - Contencioso Cível
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)
-  Prazo: 09/02/2027
-  Link: https://tozzinifreire.gupy.io/jobs/13024018
-
-• [8.7/10] Silveiro Advogados — Estagiário(a) de Direito | Consumidor | POA
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.600 a R$ 2.500/mês (estimativa de mercado POA para banca full-service)
-  Prazo: 11/01/2027
-  Link: https://silveiroadvogados.gupy.io/jobs/13015934
+• [8.4/10] ROIT — Estágio Jurídico Tributário
+  100% Remoto (Brasil) (Remoto) | Graduação | Privada
+  Horário: 30h semanais (6h/dia)
+  Link: https://roit-vagas.factorialhr.com.br/job_posting/estagio-juridico-tributario-333702?utm_source=remotar
 
 ◆ MELHORES OPORTUNIDADES (RANKING 0–10)
 --------------------------------------
 1. [9.3/10] Souto Correa Advogados — Estágio em Direito - Trabalhista - Porto Alegre
   Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Lado trabalhista (Fato): Empregador (Reclamada / Empresas)
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.800/mês (estimativa de mercado POA para banca full-service de grande porte)
+  Lado trabalhista: Empregador (Reclamada / Empresas)
   Prazo: 04/01/2027
   Link: https://soutocorrea.gupy.io/jobs/12981463
 
 2. [8.9/10] Lefosse Advogados — [Banco de Talentos - Estagiários (Jurídico)]
   100% Remoto (Brasil) (Remoto) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 2.200 a R$ 3.500/mês (estimativa para banca tier-1 nacional)
   Prazo: 31/12/2026
   Link: https://lefosse.gupy.io/jobs/990112
 
-3. [8.7/10] TozziniFreire Advogados — Estagiário(a) em Direito - Tributário
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)
-  Prazo: 21/02/2027
-  Link: https://tozzinifreire.gupy.io/jobs/13074155
+3. [até 8.7/10] TozziniFreire Advogados (5 vagas) — Privada
+  - Estagiário(a) em Direito - Tributário
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 21/02/2027
+    Link: https://tozzinifreire.gupy.io/jobs/13074155
+  - Estagiário(a) em Direito - Trabalhista
+    8.7/10 | Híbrido | Graduação | Trab.: Empregador | 30h semanais (6h/dia) | Prazo: 14/02/2027
+    Link: https://tozzinifreire.gupy.io/jobs/13044215
+  - Estagiário(a) em Direito - Contencioso Cível
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 09/02/2027
+    Link: https://tozzinifreire.gupy.io/jobs/13024018
+  - Estagiário de Direito | Empresarial M&A
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 10/01/2027
+    Link: https://tozzinifreire.gupy.io/jobs/12871290
+  - Banco de Talentos | Estagiário(a) em Direito
+    8.2/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: Fluxo contínuo (Banco de Talentos)
+    Link: https://tozzinifreire.gupy.io/jobs/7562896
 
-4. [8.7/10] TozziniFreire Advogados — Estagiário(a) em Direito - Trabalhista
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Lado trabalhista (Est.): Empregador (Reclamada — perfil da instituição)
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)
-  Prazo: 14/02/2027
-  Link: https://tozzinifreire.gupy.io/jobs/13044215
+4. [até 8.7/10] Silveiro Advogados (2 vagas) — Privada
+  - Estagiário(a) de Direito | Consumidor | POA
+    8.7/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 11/01/2027
+    Link: https://silveiroadvogados.gupy.io/jobs/13015934
+  - Estagiário(a) de Direito | PI & Digital | POA
+    8.5/10 | Híbrido | Graduação | 30h semanais (6h/dia) | Prazo: 05/02/2027
+    Link: https://silveiroadvogados.gupy.io/jobs/13074670
 
-5. [8.7/10] TozziniFreire Advogados — Estagiário(a) em Direito - Contencioso Cível
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)
-  Prazo: 09/02/2027
-  Link: https://tozzinifreire.gupy.io/jobs/13024018
-
-6. [8.7/10] Silveiro Advogados — Estagiário(a) de Direito | Consumidor | POA
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.600 a R$ 2.500/mês (estimativa de mercado POA para banca full-service)
-  Prazo: 11/01/2027
-  Link: https://silveiroadvogados.gupy.io/jobs/13015934
-
-7. [8.7/10] TozziniFreire Advogados — Estagiário de Direito | Empresarial M&A
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.800 a R$ 2.900/mês (estimativa para escritório full-service nacional em POA)
-  Prazo: 10/01/2027
-  Link: https://tozzinifreire.gupy.io/jobs/12871290
-
-8. [8.5/10] Silveiro Advogados — Estagiário(a) de Direito | PI & Digital | POA
-  Porto Alegre - RS (Híbrido) | Graduação | Privada
-  Bolsa (ESTIM.): R$ 1.600 a R$ 2.500/mês (estimativa de mercado POA para banca full-service)
-  Prazo: 05/02/2027
-  Link: https://silveiroadvogados.gupy.io/jobs/13074670
+5. [8.4/10] ROIT — Estágio Jurídico Tributário
+  100% Remoto (Brasil) (Remoto) | Graduação | Privada
+  Horário: 30h semanais (6h/dia)
+  Link: https://roit-vagas.factorialhr.com.br/job_posting/estagio-juridico-tributario-333702?utm_source=remotar
 
 FONTES ATUALIZADAS:
-- Gupy (Busca Global + 18 páginas de carreira): 19 aprovadas (https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito)
+- Gupy (Busca Global + 44 páginas de carreira): 19 aprovadas (https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito)
 - Remotar (API JSON Pública — 100% Remoto): 5 aprovadas (https://remotar.com.br/)
 - CIEE-RS (Porto Alegre — 1ª página SSR de maior bolsa): 2 aprovadas (https://cieers.org.br/conjuntos/vagas?cidades=14)
-- Defensoria Pública do RS (DPE-RS): 4 aprovadas (https://estagios.defensoria.rs.def.br/site)
+- Defensoria Pública do RS (DPE-RS): 1 aprovadas (https://estagios.defensoria.rs.def.br/site)
 - TRF4 / Justiça Federal (Porto Alegre): 0 aprovadas (https://www.trf4.jus.br/estagioportoalegre)
 - Ministério Público do RS (MPRS — Porto Alegre): 0 aprovadas (https://www.mprs.mp.br/concursos/estagiario/comarcas/96/)
 - TJRS (Estágios): 0 aprovadas (https://www.tjrs.jus.br/novo/institucional/concursos-e-processos-seletivos/estagios/)
@@ -130,5 +118,3 @@ FONTES ATUALIZADAS:
 - PGE-RS (Procuradoria-Geral do Estado): 0 aprovadas (https://www.pge.rs.gov.br/estagios)
 - CIEE Nacional — Processos Públicos (AGU, órgãos federais): 0 aprovadas (https://pp.ciee.org.br/vitrine/processos-seletivos/publico)
 - Coca-Cola FEMSA Brasil (Trabalhe Conosco): 0 aprovadas (https://trabalheconosco.vagas.com.br/femsa/oportunidades)
-
-Obs.: Itens marcados como 'Est.'/'ESTIM.'/'estimativa' não constavam na vaga e seguem referências de mercado.
