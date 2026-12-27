@@ -2,8 +2,8 @@
   "meta": {
     "titulo": "Radar de Estágios em Direito",
     "escopo": "Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
-    "atualizado_em": "2026-12-27T01:49:49-03:00",
-    "atualizado_br": "27/12/2026 às 01:49 (Brasília)",
+    "atualizado_em": "2026-12-27T01:53:18-03:00",
+    "atualizado_br": "27/12/2026 às 01:53 (Brasília)",
     "data_referencia": "2026-12-27",
     "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
     "total_ativas": 27,
@@ -1220,8 +1220,8 @@
         "exemplos_tipo": "estimativa"
       },
       "descricao_resumo": "Quem Somos:\nTozziniFreire é um escritório full-service com atuação em 55 áreas do Direito Empresarial. Nosso compromisso com a integridade, a responsabilidade social, a diversidade e a inclusão está expresso em nossa missão e é reforçado diariamente em nosso desempenho.\nBenefícios:\nVale-refeição e/ou vale-alimentação;\nAuxílio transporte;\nSeguro de vida em grupo.\nLocal: Porto Alegre/RS (modelo híbrido)",
-      "prazo_iso": "2035-12-23",
-      "prazo_label": "23/12/2035",
+      "prazo_iso": null,
+      "prazo_label": "Fluxo contínuo (Banco de Talentos)",
       "publicada_iso": "2024-07-31",
       "link_candidatura": "https://tozzinifreire.gupy.io/jobs/7562896",
       "fontes": [
