@@ -2,8 +2,8 @@
   "meta": {
     "titulo": "Radar de Estágios em Direito",
     "escopo": "Estágio de Graduação em Direito • Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
-    "atualizado_em": "2026-12-27T02:33:10-03:00",
-    "atualizado_br": "27/12/2026 às 02:33 (Brasília)",
+    "atualizado_em": "2026-12-27T18:13:48-03:00",
+    "atualizado_br": "27/12/2026 às 18:13 (Brasília)",
     "horario_agendado": "14h00 (horário de Brasília)",
     "data_referencia": "2026-12-27",
     "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
@@ -23,17 +23,17 @@
         "nome": "Gupy (Busca Global + 44 páginas de carreira)",
         "url": "https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito",
         "status": "ok",
-        "encontradas_brutas": 4516,
+        "encontradas_brutas": 4522,
         "aprovadas": 19,
-        "observacao": "19 vagas válidas de 4516 coletadas (0 falhas parciais)."
+        "observacao": "19 vagas válidas de 4522 coletadas (0 falhas parciais)."
       },
       {
         "nome": "Remotar (API JSON Pública — 100% Remoto)",
         "url": "https://remotar.com.br/",
         "status": "ok",
-        "encontradas_brutas": 275,
+        "encontradas_brutas": 274,
         "aprovadas": 5,
-        "observacao": "5 vagas remotas de estágio em Direito entre 275 verificadas."
+        "observacao": "5 vagas remotas de estágio em Direito entre 274 verificadas."
       },
       {
         "nome": "CIEE-RS (Porto Alegre — 1ª página SSR de maior bolsa)",
