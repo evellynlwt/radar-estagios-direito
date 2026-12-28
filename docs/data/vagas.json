@@ -2,10 +2,10 @@
   "meta": {
     "titulo": "Radar de Estágios em Direito",
     "escopo": "Estágio de Graduação em Direito • Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
-    "atualizado_em": "2026-12-27T18:13:48-03:00",
-    "atualizado_br": "27/12/2026 às 18:13 (Brasília)",
+    "atualizado_em": "2026-12-28T17:36:20-03:00",
+    "atualizado_br": "28/12/2026 às 17:36 (Brasília)",
     "horario_agendado": "14h00 (horário de Brasília)",
-    "data_referencia": "2026-12-27",
+    "data_referencia": "2026-12-28",
     "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
     "total_ativas": 24,
     "total_instituicoes": 13,
@@ -23,17 +23,17 @@
         "nome": "Gupy (Busca Global + 44 páginas de carreira)",
         "url": "https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito",
         "status": "ok",
-        "encontradas_brutas": 4522,
+        "encontradas_brutas": 4578,
         "aprovadas": 19,
-        "observacao": "19 vagas válidas de 4522 coletadas (0 falhas parciais)."
+        "observacao": "19 vagas válidas de 4578 coletadas (0 falhas parciais)."
       },
       {
         "nome": "Remotar (API JSON Pública — 100% Remoto)",
         "url": "https://remotar.com.br/",
         "status": "ok",
-        "encontradas_brutas": 274,
+        "encontradas_brutas": 272,
         "aprovadas": 5,
-        "observacao": "5 vagas remotas de estágio em Direito entre 274 verificadas."
+        "observacao": "5 vagas remotas de estágio em Direito entre 272 verificadas."
       },
       {
         "nome": "CIEE-RS (Porto Alegre — 1ª página SSR de maior bolsa)",
@@ -47,9 +47,9 @@
         "nome": "Defensoria Pública do RS (DPE-RS)",
         "url": "https://estagios.defensoria.rs.def.br/site",
         "status": "ok",
-        "encontradas_brutas": 561,
+        "encontradas_brutas": 562,
         "aprovadas": 1,
-        "observacao": "1 editais abertos de Direito em Porto Alegre (entre 561 editais no portal)."
+        "observacao": "1 editais abertos de Direito em Porto Alegre (entre 562 editais no portal)."
       },
       {
         "nome": "TRF4 / Justiça Federal (Porto Alegre)",
