@@ -2,8 +2,8 @@ name: Atualizar Radar de Estágios em Direito
 
 on:
   schedule:
-    # 14h00 horário de Brasília (UTC-3) todos os dias
-    - cron: "0 17 * * *"
+    # 13h47 horário de Brasília (UTC-3) — minuto fora de pico para evitar fila do GitHub Actions e estar pronto às 14h00
+    - cron: "47 16 * * *"
   workflow_dispatch:
 
 permissions:

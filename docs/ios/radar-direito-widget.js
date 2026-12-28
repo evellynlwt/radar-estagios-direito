@@ -251,7 +251,7 @@ async function montarWidget() {
   w.backgroundGradient = criarGradiente();
   // Tocar fora das linhas abre a lista rolável dentro do Scriptable!
   w.url = RUN_SCRIPT_URL;
-  w.refreshAfterDate = new Date(Date.now() + 4 * 60 * 60 * 1000);
+  w.refreshAfterDate = new Date(Date.now() + 60 * 60 * 1000);
 
   if (family === "small") {
     w.setPadding(12, 12, 12, 12);
