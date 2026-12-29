@@ -9,7 +9,7 @@
     "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
     "total_ativas": 45,
     "total_instituicoes": 23,
-    "novas_hoje": 21,
+    "novas_hoje": 45,
     "total_poa": 32,
     "total_remoto": 13,
     "total_publicas": 1,
@@ -242,7 +242,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "linkedin:4497362904",
@@ -452,7 +452,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos. Banco de talentos sem vaga imediata ou prazo fixo divulgado."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:13083811",
@@ -672,7 +672,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:13044215",
@@ -792,7 +792,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:13024018",
@@ -909,7 +909,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:13015934",
@@ -1020,7 +1020,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:12871290",
@@ -1130,7 +1130,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "linkedin:4499523137",
@@ -1734,7 +1734,7 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "remotar:171540",
@@ -1817,7 +1817,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:7562896",
@@ -1927,7 +1927,7 @@
         "justificativa": "Banco de talentos sem vaga imediata ou prazo fixo divulgado."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:13031059",
@@ -2017,7 +2017,7 @@
         "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "linkedin:4494590090",
@@ -2234,7 +2234,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Vaga sinaliza explicitamente possibilidade de efetivação."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:12805772",
@@ -2318,7 +2318,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Vaga sinaliza explicitamente possibilidade de efetivação."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:12976156",
@@ -2399,7 +2399,7 @@
         "justificativa": "Vaga sinaliza explicitamente possibilidade de efetivação."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "remotar:173737",
@@ -2484,7 +2484,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:12976097",
@@ -2566,7 +2566,7 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:12976054",
@@ -2647,7 +2647,7 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:11715075",
@@ -2805,7 +2805,7 @@
         "justificativa": "Bolsa divulgada acima da média regional (R$ 1.973,68)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:12751089",
@@ -2886,7 +2886,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "linkedin:4506150592",
@@ -3694,7 +3694,7 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "gupy:12805790",
@@ -3774,7 +3774,7 @@
         "justificativa": "Foco em contencioso de volume/controladoria tende a ser mais repetitivo."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "remotar:174778",
@@ -3855,7 +3855,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Foco em contencioso de volume/controladoria tende a ser mais repetitivo. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "remotar:174777",
@@ -3936,7 +3936,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Foco em contencioso de volume/controladoria tende a ser mais repetitivo. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     },
     {
       "id": "dpers:22342",
@@ -4053,7 +4053,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Órgão público: efetivação direta não se aplica (ingresso via concurso); alto peso curricular."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": false
+      "nova_hoje": true
     }
   ]
 }

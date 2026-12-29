@@ -2374,19 +2374,30 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                 v = grp[0]
                 linhas_sec.append(f"{idx}. {nome}{tag_str} · ({v['score']['nota_geral']:.1f}/10)")
                 linhas_sec.append(f"- {_fmt_local_mod(v)}")
+                bolsa_hor = [
+                    x
+                    for x in (
+                        (v.get("remuneracao") or {}).get("texto"),
+                        (v.get("horario") or {}).get("texto"),
+                    )
+                    if x
+                ]
+                if bolsa_hor:
+                    linhas_sec.append(f"- {' · '.join(bolsa_hor)}")
                 area_ou_titulo = v.get("area") or v["titulo"]
                 lt = v.get("lado_trabalhista")
                 if isinstance(lt, dict) and lt.get("lado_curto"):
                     area_ou_titulo = f"{area_ou_titulo} - Trab.: {lt['lado_curto']}"
                 linhas_sec.append(f"- {area_ou_titulo}")
-                if (v.get("remuneracao") or {}).get("texto"):
-                    linhas_sec.append(f"- {v['remuneracao']['texto']}")
-                if (v.get("horario") or {}).get("texto"):
-                    linhas_sec.append(f"- {v['horario']['texto']}")
+                pratica = v.get("pratica") or []
+                if isinstance(pratica, list) and pratica:
+                    linhas_sec.append(f"- {'; '.join(str(p) for p in pratica[:3])}")
+                elif isinstance(pratica, str) and pratica.strip():
+                    linhas_sec.append(f"- {pratica.strip()}")
                 if v.get("prazo_label"):
                     linhas_sec.append(f"- Prazo: {v['prazo_label']}")
                 linhas_sec.append("")
-                linhas_sec.append(f"  {v['link_candidatura']}")
+                linhas_sec.append(f"   {v['link_candidatura']}")
                 linhas_sec.append("")
             else:
                 max_nota = max(v["score"]["nota_geral"] for v in grp)
@@ -2405,8 +2416,9 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                 linhas_sec.append("")
         return linhas_sec
 
-    def _fmt_basico(subset: list[dict[str, Any]]) -> list[str]:
+    def _fmt_basico(subset: list[dict[str, Any]], start_idx: int = 1) -> list[str]:
         linhas_sec: list[str] = []
+        idx = start_idx
         for nome, grp in agrupar_por_instituicao(subset):
             tag_str = _tags(grp)
             if len(grp) == 1:
@@ -2415,16 +2427,21 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                 partes = [v["localizacao"], v["modalidade"]]
                 if (v.get("remuneracao") or {}).get("texto"):
                     partes.append(v["remuneracao"]["texto"])
-                linhas_sec.append(f"◦ {nome}{tag_str} — {area_ou_titulo}")
+                linhas_sec.append(f"{idx}. {nome}{tag_str} — {area_ou_titulo}")
                 linhas_sec.append(" · ".join(partes))
                 linhas_sec.append(v["link_candidatura"])
                 linhas_sec.append("")
+                idx += 1
             else:
                 max_nota = max(v["score"]["nota_geral"] for v in grp)
-                linhas_sec.append(f"◦ {nome} ({len(grp)} vagas) · até {max_nota:.1f}{tag_str}")
+                linhas_sec.append(f"{nome} ({len(grp)} vagas) · até {max_nota:.1f}{tag_str}")
                 for v in grp:
                     area_ou_titulo = v.get("area") or v["titulo"]
-                    linhas_sec.append(f"– {area_ou_titulo} ({v['score']['nota_geral']:.1f} · {v['modalidade']})")
+                    bolsa = (v.get("remuneracao") or {}).get("texto")
+                    linha_v = f"– {area_ou_titulo} ({v['score']['nota_geral']:.1f} · {v['modalidade']})"
+                    if bolsa:
+                        linha_v += f" · {bolsa}"
+                    linhas_sec.append(linha_v)
                     linhas_sec.append(v["link_candidatura"])
                 linhas_sec.append("")
         return linhas_sec
@@ -2444,7 +2461,8 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
     if antigas:
         linhas.append(f"📌 ANTERIORES AINDA ABERTAS ({len(antigas)})")
         linhas.append("")
-        linhas.extend(_fmt_basico(antigas))
+        start_idx = len(agrupar_por_instituicao(novas)) + 1 if novas else 1
+        linhas.extend(_fmt_basico(antigas, start_idx=start_idx))
 
     linhas.extend(
         [
