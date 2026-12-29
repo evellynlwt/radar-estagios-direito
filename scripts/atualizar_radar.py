@@ -2473,6 +2473,70 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
     return "\n".join(linhas).strip() + "\n"
 
 
+def gerar_feed_rss(payload_completo: dict[str, Any]) -> str:
+    import datetime as _dt
+    import html as _html
+    from email.utils import format_datetime
+
+    m = payload_completo["meta"]
+    vagas = sorted(
+        payload_completo["vagas"],
+        key=lambda v: (0 if v.get("nova_hoje") else 1, -v["score"]["nota_geral"]),
+    )
+    pub_date = format_datetime(_dt.datetime.now(_dt.timezone.utc))
+
+    items: list[str] = []
+    for v in vagas:
+        inst = v["instituicao"]["nome"]
+        nota = f"{v['score']['nota_geral']:.1f}/10"
+        tags = []
+        if v.get("nova_hoje"):
+            tags.append("NOVA")
+        if v.get("destaque_penal"):
+            tags.append("★ Penal")
+        if v.get("destaque_empresa_grande"):
+            tags.append("★ Grande")
+        prefixo = f"[{' · '.join(tags)}] " if tags else ""
+        titulo = f"{prefixo}{inst} · {v['titulo']} ({nota})"
+
+        detalhes = [f"{v['localizacao']} · {v['modalidade']}"]
+        lt = v.get("lado_trabalhista")
+        if isinstance(lt, dict) and lt.get("lado_curto"):
+            detalhes.append(f"Trab.: {lt['lado_curto']}")
+        if (v.get("remuneracao") or {}).get("texto"):
+            detalhes.append(v["remuneracao"]["texto"])
+        if (v.get("horario") or {}).get("texto"):
+            detalhes.append(v["horario"]["texto"])
+        if v.get("prazo_label"):
+            detalhes.append(f"Prazo: {v['prazo_label']}")
+        desc = " · ".join(detalhes)
+
+        link = _html.escape(v["link_candidatura"])
+        guid = _html.escape(v["id"])
+        items.append(
+            "    <item>\n"
+            f"      <title>{_html.escape(titulo)}</title>\n"
+            f"      <link>{link}</link>\n"
+            f"      <guid isPermaLink=\"false\">{guid}</guid>\n"
+            f"      <pubDate>{pub_date}</pubDate>\n"
+            f"      <description>{_html.escape(desc)}</description>\n"
+            "    </item>"
+        )
+
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        "    <title>🌸 Radar de Estágios em Direito</title>\n"
+        f"    <link>{_html.escape(SITE_URL)}</link>\n"
+        f"    <description>{m['novas_hoje']} novas hoje · {m['total_ativas']} abertas ({m['atualizado_br']})</description>\n"
+        "    <language>pt-BR</language>\n"
+        f"    <lastBuildDate>{pub_date}</lastBuildDate>\n"
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+
+
 def executar() -> int:
     hoje = today_brt()
     instituicoes = carregar_instituicoes()
@@ -2569,6 +2633,7 @@ def executar() -> int:
 
     nota_txt = gerar_nota_diaria(payload)
     NOTA_OUT.write_text(nota_txt, encoding="utf-8")
+    (OUT_DIR / "feed.xml").write_text(gerar_feed_rss(payload_completo), encoding="utf-8")
 
     notif_txt = gerar_notificacao(payload)
     NOTIF_OUT.write_text(notif_txt, encoding="utf-8")
