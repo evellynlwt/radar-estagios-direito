@@ -101,12 +101,14 @@ GUPY_SEARCH_QUERIES = [
     "term=Est%C3%A1gio%20Direito&state=Rio%20Grande%20do%20Sul",
     "term=Estagi%C3%A1rio%20Direito&state=Rio%20Grande%20do%20Sul",
     "term=Est%C3%A1gio%20Jur%C3%ADdico&state=Rio%20Grande%20do%20Sul",
+    "term=Estagi%C3%A1rio%20Jur%C3%ADdico&state=Rio%20Grande%20do%20Sul",
     "term=Est%C3%A1gio%20Direito%20Penal&state=Rio%20Grande%20do%20Sul",
     "term=Est%C3%A1gio%20Criminal&state=Rio%20Grande%20do%20Sul",
     "term=Est%C3%A1gio%20Direito&workplaceTypes[]=remote",
     "term=Direito&workplaceTypes[]=remote",
     "term=Jur%C3%ADdico&workplaceTypes[]=remote",
     "term=Est%C3%A1gio%20Jur%C3%ADdico&workplaceTypes[]=remote",
+    "term=Estagi%C3%A1rio%20Jur%C3%ADdico&workplaceTypes[]=remote",
     "term=Direito%20Penal&workplaceTypes[]=remote",
     "term=Criminal&workplaceTypes[]=remote",
 ]
@@ -1757,6 +1759,153 @@ def coletar_dpers(hoje: dt.date) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return vagas, status
 
 
+def coletar_linkedin(hoje: dt.date) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """
+    Coleta pública e sem login no LinkedIn (endpoint guest de busca).
+    Usa poucas consultas direcionadas com pausa entre chamadas para evitar HTTP 429.
+    """
+    consultas = [
+        (
+            "Porto Alegre (Direito)",
+            "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
+            + urllib.parse.urlencode(
+                {
+                    "keywords": "Estágio Direito",
+                    "location": "Porto Alegre, Rio Grande do Sul, Brasil",
+                    "f_TPR": "r2592000",
+                    "start": "0",
+                }
+            ),
+            False,
+        ),
+        (
+            "Porto Alegre (Jurídico)",
+            "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
+            + urllib.parse.urlencode(
+                {
+                    "keywords": "Estágio Jurídico",
+                    "location": "Porto Alegre, Rio Grande do Sul, Brasil",
+                    "f_TPR": "r2592000",
+                    "start": "0",
+                }
+            ),
+            False,
+        ),
+        (
+            "Brasil Remoto (Direito)",
+            "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
+            + urllib.parse.urlencode(
+                {
+                    "keywords": "Estágio Direito",
+                    "geoId": "106057199",
+                    "f_WT": "2",
+                    "f_TPR": "r2592000",
+                    "start": "0",
+                }
+            ),
+            True,
+        ),
+    ]
+
+    brutas = 0
+    rate_limited = False
+    vagas: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for idx, (_rotulo, url, force_remote) in enumerate(consultas):
+        if idx > 0:
+            time.sleep(2.5)
+        st, body = http_get(url, timeout=16)
+        if st == 429:
+            rate_limited = True
+            break
+        if st != 200 or not body:
+            continue
+
+        cards = re.findall(r"<li[^>]*>(.*?)</li>", body, flags=re.S | re.I)
+        for card in cards:
+            m_id = re.search(r"urn:li:jobPosting:(\d+)", card)
+            if not m_id:
+                continue
+            jid = m_id.group(1)
+            if jid in seen_ids:
+                continue
+            brutas += 1
+
+            m_title = re.search(r'<h3[^>]*base-search-card__title[^>]*>(.*?)</h3>', card, flags=re.S)
+            m_comp = re.search(r'<h4[^>]*base-search-card__subtitle[^>]*>(.*?)</h4>', card, flags=re.S)
+            m_loc = re.search(r'<span[^>]*job-search-card__location[^>]*>(.*?)</span>', card, flags=re.S)
+            m_link = re.search(r'<a[^>]*base-card__full-link[^>]*href="([^"]+)"', card, flags=re.S)
+            m_date = re.search(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})"', card)
+
+            titulo = strip_html(m_title.group(1)).replace("\n", " ").strip() if m_title else ""
+            empresa = strip_html(m_comp.group(1)).replace("\n", " ").strip() if m_comp else ""
+            loc_raw = strip_html(m_loc.group(1)).replace("\n", " ").strip() if m_loc else ""
+            link = html.unescape(m_link.group(1)).split("?")[0] if m_link else f"https://www.linkedin.com/jobs/view/{jid}/"
+            pub_iso = m_date.group(1) if m_date else None
+
+            if not titulo or not empresa:
+                continue
+            if not eh_estagio_direito(titulo):
+                continue
+
+            t_n = norm_text(f"{titulo} {loc_raw}")
+            if force_remote or "remoto" in t_n or "home office" in t_n:
+                modalidade = "Remoto"
+            elif "hibrid" in t_n:
+                modalidade = "Híbrido"
+            else:
+                modalidade = "Presencial"
+
+            cidade = loc_raw.split(",")[0].strip() if loc_raw else ("Brasil (Remoto)" if force_remote else "")
+            if not passa_criterio_geografico(modalidade, cidade, titulo):
+                continue
+
+            seen_ids.add(jid)
+            em_poa = is_porto_alegre(cidade, titulo)
+            local_label = "Porto Alegre - RS" if em_poa else "100% Remoto (Brasil)"
+
+            vagas.append(
+                {
+                    "id": make_id("linkedin", jid),
+                    "chave_plataforma": f"linkedin:{jid}",
+                    "titulo": titulo,
+                    "instituicao": {"nome": empresa, "natureza": "Privada"},
+                    "localizacao": local_label,
+                    "cidade": "Porto Alegre" if em_poa else "Brasil (Remoto)",
+                    "modalidade": modalidade,
+                    "escopo_geo": "Porto Alegre" if em_poa else "Remoto (BR/RMPOA)",
+                    "nivel": "Graduação",
+                    "banco_talentos": "banco de talentos" in norm_text(titulo),
+                    "remuneracao": {"texto": None, "valor_num": None},
+                    "beneficios": {"itens": []},
+                    "horario": {"texto": None},
+                    "requisitos": {"resumo": None, "lista": []},
+                    "pratica": {"atribuicoes_vaga": []},
+                    "descricao_resumo": "",
+                    "prazo_iso": None,
+                    "prazo_label": None,
+                    "publicada_iso": pub_iso,
+                    "link_candidatura": link,
+                    "fontes": [{"nome": "LinkedIn (Busca pública de vagas)", "url": link}],
+                    "possibilidade_efetivacao": None,
+                }
+            )
+
+    status_label = "ok" if brutas > 0 else ("limitado_429" if rate_limited else "sem_resultados")
+    obs = f"{len(vagas)} vagas aprovadas entre {brutas} coletadas no LinkedIn público."
+    if rate_limited:
+        obs += " (parte das consultas limitada por HTTP 429)."
+    return vagas, {
+        "nome": "LinkedIn (Busca pública — POA + Remoto BR)",
+        "url": "https://www.linkedin.com/jobs/search/?keywords=Est%C3%A1gio%20Direito&location=Porto%20Alegre%2C%20Rio%20Grande%20do%20Sul%2C%20Brasil",
+        "status": status_label,
+        "encontradas_brutas": brutas,
+        "aprovadas": len(vagas),
+        "observacao": obs,
+    }
+
+
 def coletar_trf4() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     url = "https://www.trf4.jus.br/estagioportoalegre"
     st, body = http_get(url, timeout=18)
@@ -2294,6 +2443,7 @@ def executar() -> int:
     for nome, fn in [
         ("Gupy", lambda: coletar_gupy(hoje)),
         ("Remotar", lambda: coletar_remotar(hoje)),
+        ("LinkedIn", lambda: coletar_linkedin(hoje)),
         ("CIEE-RS", coletar_cieers),
         ("DPE-RS", lambda: coletar_dpers(hoje)),
         ("TRF4", coletar_trf4),
