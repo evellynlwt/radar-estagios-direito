@@ -2345,88 +2345,101 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
     vagas = payload_completo["vagas"]
     grupos_todos = agrupar_por_instituicao(vagas)
     novas = [v for v in vagas if v.get("nova_hoje")]
-    penais = [v for v in vagas if v.get("destaque_penal")]
-    grandes = [v for v in vagas if v.get("destaque_empresa_grande")]
-    melhores = sorted(vagas, key=lambda x: x["score"]["nota_geral"], reverse=True)[:10]
+    antigas = [v for v in vagas if not v.get("nova_hoje")]
 
-    def _fmt_grupos(subset: list[dict[str, Any]], numerar: bool = False) -> list[str]:
+    data_curta = m["atualizado_br"].split(" ")[0][:5] if m.get("atualizado_br") else ""
+
+    def _tags(grp: list[dict[str, Any]]) -> str:
+        tags = []
+        if any(v.get("destaque_penal") for v in grp):
+            tags.append("★ Penal")
+        if any(v.get("destaque_empresa_grande") for v in grp):
+            tags.append("★ Grande")
+        return f" · {' · '.join(tags)}" if tags else ""
+
+    def _fmt_detalhado(subset: list[dict[str, Any]]) -> list[str]:
         linhas_sec: list[str] = []
-        for idx, (nome, grp) in enumerate(agrupar_por_instituicao(subset), start=1):
-            prefix = f"{idx}." if numerar else "•"
-            tags = []
-            if any(v.get("destaque_penal") for v in grp):
-                tags.append("★ PENAL")
-            if any(v.get("destaque_empresa_grande") for v in grp):
-                tags.append("★ GRANDE")
-            tag_str = f" [{' | '.join(tags)}]" if tags else ""
+        for nome, grp in agrupar_por_instituicao(subset):
+            tag_str = _tags(grp)
             if len(grp) == 1:
                 v = grp[0]
-                linhas_sec.append(f"{prefix} [{v['score']['nota_geral']:.1f}/10]{tag_str} {nome} — {v['titulo']}")
-                linhas_sec.append(f"  {v['localizacao']} ({v['modalidade']}) | {v['nivel']} | {v['instituicao']['natureza']}")
+                linhas_sec.append(f"• {nome}{tag_str} ({v['score']['nota_geral']:.1f}/10)")
+                linhas_sec.append(f"  {v['titulo']}")
+                meta = [f"{v['localizacao']} ({v['modalidade']})"]
                 lt = v.get("lado_trabalhista")
-                if isinstance(lt, dict) and lt.get("lado"):
-                    linhas_sec.append(f"  Lado trabalhista: {lt['lado']}")
+                if isinstance(lt, dict) and lt.get("lado_curto"):
+                    meta.append(f"Trab.: {lt['lado_curto']}")
                 if (v.get("remuneracao") or {}).get("texto"):
-                    linhas_sec.append(f"  Bolsa: {v['remuneracao']['texto']}")
+                    meta.append(v["remuneracao"]["texto"])
                 if (v.get("horario") or {}).get("texto"):
-                    linhas_sec.append(f"  Horário: {v['horario']['texto']}")
+                    meta.append(v["horario"]["texto"])
                 if v.get("prazo_label"):
-                    linhas_sec.append(f"  Prazo: {v['prazo_label']}")
-                linhas_sec.append(f"  Link: {v['link_candidatura']}")
+                    meta.append(f"Prazo: {v['prazo_label']}")
+                linhas_sec.append(f"  {' · '.join(meta)}")
+                linhas_sec.append(f"  {v['link_candidatura']}")
                 linhas_sec.append("")
             else:
                 max_nota = max(v["score"]["nota_geral"] for v in grp)
-                nat = grp[0]["instituicao"]["natureza"]
-                linhas_sec.append(f"{prefix} [até {max_nota:.1f}/10]{tag_str} {nome} ({len(grp)} vagas) — {nat}")
+                linhas_sec.append(f"• {nome} ({len(grp)} vagas) · até {max_nota:.1f}/10{tag_str}")
                 for v in grp:
-                    meta_partes = [f"{v['score']['nota_geral']:.1f}/10", v["modalidade"], v["nivel"]]
+                    meta = [f"{v['score']['nota_geral']:.1f}", v["modalidade"]]
                     lt = v.get("lado_trabalhista")
                     if isinstance(lt, dict) and lt.get("lado_curto"):
-                        meta_partes.append(f"Trab.: {lt['lado_curto']}")
+                        meta.append(f"Trab.: {lt['lado_curto']}")
                     if (v.get("remuneracao") or {}).get("texto"):
-                        meta_partes.append(v["remuneracao"]["texto"])
-                    if (v.get("horario") or {}).get("texto"):
-                        meta_partes.append(v["horario"]["texto"])
+                        meta.append(v["remuneracao"]["texto"])
                     if v.get("prazo_label"):
-                        meta_partes.append(f"Prazo: {v['prazo_label']}")
-                    linhas_sec.append(f"  - {v['titulo']}")
-                    linhas_sec.append(f"    {' | '.join(meta_partes)}")
-                    linhas_sec.append(f"    Link: {v['link_candidatura']}")
+                        meta.append(f"Prazo: {v['prazo_label']}")
+                    linhas_sec.append(f"  – {v['titulo']} ({' · '.join(meta)})")
+                    linhas_sec.append(f"    {v['link_candidatura']}")
                 linhas_sec.append("")
         return linhas_sec
 
+    def _fmt_basico(subset: list[dict[str, Any]]) -> list[str]:
+        linhas_sec: list[str] = []
+        for nome, grp in agrupar_por_instituicao(subset):
+            tag_str = _tags(grp)
+            if len(grp) == 1:
+                v = grp[0]
+                partes = [f"{v['score']['nota_geral']:.1f}", v["localizacao"], v["modalidade"]]
+                if (v.get("remuneracao") or {}).get("texto"):
+                    partes.append(v["remuneracao"]["texto"])
+                linhas_sec.append(f"◦ {nome}{tag_str} — {v['titulo']}")
+                linhas_sec.append(f"  {' · '.join(partes)}")
+                linhas_sec.append(f"  {v['link_candidatura']}")
+            else:
+                max_nota = max(v["score"]["nota_geral"] for v in grp)
+                linhas_sec.append(f"◦ {nome} ({len(grp)} vagas) · até {max_nota:.1f}{tag_str}")
+                for v in grp:
+                    linhas_sec.append(f"  – {v['titulo']} ({v['score']['nota_geral']:.1f} · {v['modalidade']})")
+                    linhas_sec.append(f"    {v['link_candidatura']}")
+        linhas_sec.append("")
+        return linhas_sec
+
     linhas = [
-        f"RADAR DE ESTÁGIOS EM DIREITO — {m['atualizado_br']}",
-        "=" * 48,
-        f"Ativas: {m['total_ativas']} vagas em {len(grupos_todos)} instituições | Novas: {m['novas_hoje']} | POA: {m['total_poa']} | Remoto: {m['total_remoto']}",
-        f"Destaques: Direito Penal: {m.get('total_penal', 0)} | Empresas Grandes: {m.get('total_empresas_grandes', 0)}",
-        f"Painel completo: {SITE_URL}",
+        f"🌸 Radar Direito · {data_curta}",
+        f"{m['novas_hoje']} novas hoje · {m['total_ativas']} abertas ({len(grupos_todos)} inst.) · ★ Penal: {m.get('total_penal', 0)} · ★ Grandes: {m.get('total_empresas_grandes', 0)}",
         "",
     ]
 
-    if penais:
-        linhas.append(f"★ DESTAQUES: DIREITO PENAL ({len(penais)})")
-        linhas.append("-" * 36)
-        linhas.extend(_fmt_grupos(penais[:6]))
-
-    if grandes:
-        linhas.append(f"★ DESTAQUES: EMPRESAS GRANDES ({len(grandes)})")
-        linhas.append("-" * 36)
-        linhas.extend(_fmt_grupos(grandes[:6]))
-
     if novas:
-        linhas.append(f"● NOVAS HOJE ({len(novas)})")
-        linhas.append("-" * 28)
-        linhas.extend(_fmt_grupos(novas[:10]))
+        linhas.append(f"✨ NOVAS HOJE ({len(novas)})")
+        linhas.append("")
+        linhas.extend(_fmt_detalhado(novas))
+    else:
+        linhas.append("✨ NOVAS HOJE (0)")
+        linhas.append("Nenhuma vaga nova hoje — destaques abaixo continuam abertos.")
+        linhas.append("")
 
-    linhas.append("◆ MELHORES OPORTUNIDADES (RANKING 0–10)")
-    linhas.append("-" * 38)
-    linhas.extend(_fmt_grupos(melhores, numerar=True))
+    if antigas:
+        linhas.append(f"📌 ANTERIORES AINDA ABERTAS ({len(antigas)})")
+        linhas.append("")
+        linhas.extend(_fmt_basico(antigas))
 
     linhas.extend(
         [
-            "FONTES ATUALIZADAS:",
-            *[f"- {f['nome']}: {f['aprovadas']} aprovadas ({f['url']})" for f in m["fontes"]],
+            f"🔗 Painel completo: {SITE_URL}",
+            f"Atualizado: {m['atualizado_br']}",
         ]
     )
     return "\n".join(linhas).strip() + "\n"
