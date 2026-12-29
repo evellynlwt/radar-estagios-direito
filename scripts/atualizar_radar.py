@@ -2364,6 +2364,8 @@ def _extrair_atividades(v: dict[str, Any], max_itens: int = 2, max_chars: int = 
         "banco de talentos",
         "cadastre-se",
         "inscreva-se",
+        "reforçamos que",
+        "acreditamos na",
         "requisitos:",
         "benefícios:",
         "etapas do processo",
@@ -2709,8 +2711,8 @@ def gerar_widget_html(payload_completo: dict[str, Any], dark: bool = False) -> s
     return (
         '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>'
         f'html,body{{margin:0;padding:0;width:360px;height:380px;overflow:hidden;background:{bg};color:{fg};'
-        'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Liberation Sans","Noto Color Emoji",sans-serif}}'
-        '.wrap{position:fixed;inset:0;box-sizing:border-box;padding:22px 24px 18px;display:flex;flex-direction:column}'
+        'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Liberation Sans","Noto Color Emoji",sans-serif}'
+        '.wrap{position:fixed;inset:0;box-sizing:border-box;padding:24px 26px 20px;display:flex;flex-direction:column}'
         'h1{margin:0 0 3px;font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.18}'
         f'.sub{{margin:0 0 18px;font-size:12.5px;color:{muted};font-weight:400}}'
         '.card{margin-bottom:18px}'
