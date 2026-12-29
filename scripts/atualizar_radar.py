@@ -2373,6 +2373,11 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
             if len(grp) == 1:
                 v = grp[0]
                 linhas_sec.append(f"{idx}. {nome}{tag_str} · ({v['score']['nota_geral']:.1f}/10)")
+                area_ou_titulo = v.get("area") or v["titulo"]
+                lt = v.get("lado_trabalhista")
+                if isinstance(lt, dict) and lt.get("lado_curto"):
+                    area_ou_titulo = f"{area_ou_titulo} - Trab.: {lt['lado_curto']}"
+                linhas_sec.append(f"- {area_ou_titulo}")
                 linhas_sec.append(f"- {_fmt_local_mod(v)}")
                 bolsa_hor = [
                     x
@@ -2384,11 +2389,6 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                 ]
                 if bolsa_hor:
                     linhas_sec.append(f"- {' · '.join(bolsa_hor)}")
-                area_ou_titulo = v.get("area") or v["titulo"]
-                lt = v.get("lado_trabalhista")
-                if isinstance(lt, dict) and lt.get("lado_curto"):
-                    area_ou_titulo = f"{area_ou_titulo} - Trab.: {lt['lado_curto']}"
-                linhas_sec.append(f"- {area_ou_titulo}")
                 pratica = v.get("pratica") or []
                 if isinstance(pratica, list) and pratica:
                     linhas_sec.append(f"- {'; '.join(str(p) for p in pratica[:3])}")
