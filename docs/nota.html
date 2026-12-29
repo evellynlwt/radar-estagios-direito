@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)" />
+  <title>🌸 Radar Direito</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1c1c1e;
+      --muted: #48484a;
+      --link: #c89200;
+      --sep: #e5e5ea;
+      --chip-bg: #f6f6f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --fg: #f2f2f7;
+        --muted: #c7c7cc;
+        --link: #ffd60a;
+        --sep: #38383a;
+        --chip-bg: #2c2c2e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 48px);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 540px; margin: 0 auto; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+    .sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .card { margin: 22px 0; }
+    .inst {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+    .bullets {
+      padding-left: 16px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bullets div { word-break: break-word; }
+    .link-wrap { margin: 10px 0 0; }
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 500;
+    }
+    .inline-link { font-size: 14px; }
+    .sub-item { margin-bottom: 8px; }
+    .sub-item:last-child { margin-bottom: 0; }
+    .sep {
+      margin: 30px 0 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--sep);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 34px;
+      padding-top: 14px;
+      border-top: 1px solid var(--sep);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <p class="sub">Carregando vagas…</p>
+  </main>
+  <script>
+    const RUIDO = [
+      "para nós, a diversidade",
+      "buscamos profissionais",
+      "oferecemos treinamento",
+      "venha fazer parte",
+      "somos um escritório",
+      "nossa cultura",
+      "trabalhar conosco",
+      "sobre nós",
+      "requisitos:",
+      "benefícios:",
+      "etapas do processo",
+      "se você não encontrou",
+      "banco de talentos",
+      "cadastre-se",
+      "inscreva-se",
+      "você atuará em",
+      "suas responsabilidades"
+    ];
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function dom(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch {
+        return "link-da-vaga";
+      }
+    }
+
+    function fmtLocalMod(v) {
+      let loc = String(v.localizacao || "").trim();
+      const mod = String(v.modalidade || "").trim();
+      if (loc.includes(" - ")) {
+        const i = loc.lastIndexOf(" - ");
+        loc = `${loc.slice(0, i).trim()} (${loc.slice(i + 3).trim()})`;
+      }
+      if (mod && loc.toLowerCase().includes(mod.toLowerCase())) return loc;
+      return [loc, mod].filter(Boolean).join(" · ");
+    }
+
+    function fmtArea(v) {
+      let a = String(v.area || v.titulo || "").trim();
+      const lt = v.lado_trabalhista;
+      if (lt && typeof lt === "object" && lt.lado_curto) {
+        a += a.toLowerCase().includes("trabalh") ? ` · ${lt.lado_curto}` : ` · Trab.: ${lt.lado_curto}`;
+      }
+      return a;
+    }
+
+    function extrairAtividades(v) {
+      const p = v.pratica;
+      const arr = p && typeof p === "object" && Array.isArray(p.atribuicoes_vaga)
+        ? p.atribuicoes_vaga
+        : Array.isArray(p) ? p : [];
+      const out = [];
+      for (const item of arr) {
+        const txt = String(item || "").replace(/\s+/g, " ").replace(/^[\s•\-–;:]+|[\s•\-–;:]+$/g, "");
+        if (txt.length < 12 || txt.endsWith(":")) continue;
+        const low = txt.toLowerCase();
+        if (RUIDO.some((r) => low.includes(r))) continue;
+        out.push(txt);
+        if (out.length >= 2) break;
+      }
+      let joined = out.join("; ");
+      if (joined.length > 130) {
+        joined = joined.slice(0, 129).replace(/\s+\S*$/, "").replace(/[,;.]+$/, "") + "…";
+      }
+      return joined;
+    }
+
+    function agrupar(vagas) {
+      const mapa = new Map();
+      for (const v of vagas) {
+        const nome = (v.instituicao && v.instituicao.nome) || "Instituição";
+        if (!mapa.has(nome)) mapa.set(nome, []);
+        mapa.get(nome).push(v);
+      }
+      return [...mapa.entries()]
+        .map(([nome, grp]) => {
+          grp.sort((a, b) => (b.score?.nota_geral || 0) - (a.score?.nota_geral || 0));
+          return [nome, grp];
+        })
+        .sort((a, b) => {
+          const ma = a[1][0].score?.nota_geral || 0;
+          const mb = b[1][0].score?.nota_geral || 0;
+          if (mb !== ma) return mb - ma;
+          return a[0].localeCompare(b[0], "pt-BR");
+        });
+    }
+
+    function tagsGrupo(grp) {
+      const t = [];
+      if (grp.some((v) => v.destaque_penal)) t.push("★ Penal");
+      if (grp.some((v) => v.destaque_empresa_grande)) t.push("★ Grande");
+      return t.length ? ` · ${t.join(" · ")}` : "";
+    }
+
+    function renderGrupos(subset, detalhado, startIdx) {
+      const grupos = agrupar(subset);
+      return grupos.map(([nome, grp], i) => {
+        const idx = startIdx + i;
+        const tags = tagsGrupo(grp);
+        if (grp.length === 1) {
+          const v = grp[0];
+          const nota = (v.score?.nota_geral || 0).toFixed(1);
+          const u = v.link_candidatura;
+          if (detalhado) {
+            const linhas = [
+              `<div>– ${esc(fmtArea(v))}</div>`,
+              `<div>– ${esc(fmtLocalMod(v))}</div>`
+            ];
+            const bh = [v.remuneracao?.texto, v.horario?.texto].filter(Boolean);
+            if (bh.length) linhas.push(`<div>– ${esc(bh.join(" · "))}</div>`);
+            const ativ = extrairAtividades(v);
+            if (ativ) linhas.push(`<div>– ${esc(ativ)}</div>`);
+            if (v.prazo_label) linhas.push(`<div>– Prazo: ${esc(v.prazo_label)}</div>`);
+            return `<section class="card">
+              <div class="inst">${idx}. ${esc(nome)}${esc(tags)} · ${nota}/10</div>
+              <div class="bullets">${linhas.join("")}</div>
+              <p class="link-wrap"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(dom(u))}</a></p>
+            </section>`;
+          }
+          const partes = [fmtLocalMod(v)];
+          if (v.remuneracao?.texto) partes.push(v.remuneracao.texto);
+          return `<section class="card">
+            <div class="inst">${idx}. ${esc(nome)}${esc(tags)} — ${esc(fmtArea(v))}</div>
+            <div class="bullets"><div>${esc(partes.join(" · "))}</div></div>
+            <p class="link-wrap"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(dom(u))}</a></p>
+          </section>`;
+        }
+        const mx = Math.max(...grp.map((x) => x.score?.nota_geral || 0)).toFixed(1);
+        const itens = grp.map((v) => {
+          const meta = [(v.score?.nota_geral || 0).toFixed(1), v.modalidade];
+          if (v.lado_trabalhista?.lado_curto) meta.push(`Trab.: ${v.lado_trabalhista.lado_curto}`);
+          if (v.remuneracao?.texto) meta.push(v.remuneracao.texto);
+          if (v.prazo_label) meta.push(`Prazo: ${v.prazo_label}`);
+          const u = v.link_candidatura;
+          return `<div class="sub-item">– ${esc(v.titulo)} (${esc(meta.join(" · "))})<br><a class="inline-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(dom(u))}</a></div>`;
+        }).join("");
+        return `<section class="card">
+          <div class="inst">${idx}. ${esc(nome)} (${grp.length} vagas) · até ${mx}/10${esc(tags)}</div>
+          <div class="bullets">${itens}</div>
+        </section>`;
+      }).join("");
+    }
+
+    (async () => {
+      const app = document.getElementById("app");
+      try {
+        const res = await fetch(`data/vagas.json?t=${Date.now()}`);
+        const data = await res.json();
+        const m = data.meta || {};
+        const vagas = data.vagas || [];
+        const totalInst = new Set(vagas.map((v) => v.instituicao?.nome)).size;
+        const dataCurta = (m.atualizado_br || "").split(" ")[0].slice(0, 5);
+        const novas = vagas.filter((v) => v.nova_hoje);
+        const antigas = vagas.filter((v) => !v.nova_hoje);
+
+        let html = `<div class="topbar"><a class="pill" href="./">Ver filtros e favoritos</a></div>`;
+        html += `<h1>🌸 Radar Direito · ${esc(dataCurta)}</h1>`;
+        html += `<p class="sub">${m.novas_hoje || 0} novas hoje · ${m.total_ativas || vagas.length} abertas (${totalInst} inst.)</p>`;
+
+        if (novas.length) {
+          html += renderGrupos(novas, true, 1);
+        } else {
+          html += `<p class="sub">Nenhuma vaga nova hoje — destaques abaixo continuam abertos.</p>`;
+        }
+        if (antigas.length) {
+          const startIdx = agrupar(novas).length + 1;
+          html += `<h2 class="sep">📌 ANTERIORES AINDA ABERTAS (${antigas.length})</h2>`;
+          html += renderGrupos(antigas, false, startIdx);
+        }
+        html += `<footer>🔗 <a href="./">Painel completo</a> · Atualizado: ${esc(m.atualizado_br || "")}</footer>`;
+        app.innerHTML = html;
+      } catch (err) {
+        app.innerHTML = `<p class="sub">Não foi possível carregar as vagas agora. Tente novamente em instantes.</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -2340,6 +2340,89 @@ def gerar_notificacao(payload_completo: dict[str, Any]) -> str:
     return "\n".join(linhas).strip() + "\n"
 
 
+def _extrair_atividades(v: dict[str, Any], max_itens: int = 2, max_chars: int = 120) -> str:
+    p = v.get("pratica")
+    if isinstance(p, dict):
+        brutos = p.get("atribuicoes_vaga") or []
+    elif isinstance(p, list):
+        brutos = p
+    elif isinstance(p, str):
+        brutos = [p]
+    else:
+        brutos = []
+
+    ruido = (
+        "para nós, a diversidade",
+        "buscamos profissionais",
+        "oferecemos treinamento",
+        "venha fazer parte",
+        "somos um escritório",
+        "nossa cultura",
+        "trabalhar conosco",
+        "sobre nós",
+        "se você não encontrou",
+        "banco de talentos",
+        "cadastre-se",
+        "inscreva-se",
+        "requisitos:",
+        "benefícios:",
+        "etapas do processo",
+    )
+    limpos: list[str] = []
+    for item in brutos:
+        txt = re.sub(r"\s+", " ", str(item or "")).strip(" •-–;:")
+        if not txt or len(txt) < 12:
+            continue
+        low = txt.lower()
+        if txt.endswith(":") or any(r in low for r in ruido):
+            continue
+        if "você atuará em" in low or "suas responsabilidades" in low:
+            continue
+        limpos.append(txt)
+        if len(limpos) >= max_itens:
+            break
+
+    if not limpos:
+        return ""
+    junto = "; ".join(limpos)
+    if len(junto) > max_chars:
+        junto = junto[: max_chars - 1].rsplit(" ", 1)[0].rstrip(",;.") + "…"
+    return junto
+
+
+def _dominio_curto(url: str) -> str:
+    from urllib.parse import urlparse
+
+    host = urlparse(url or "").netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host or "link-da-vaga"
+
+
+def _fmt_local_mod(v: dict[str, Any]) -> str:
+    loc = str(v.get("localizacao") or "").strip()
+    mod = str(v.get("modalidade") or "").strip()
+    if " - " in loc:
+        cidade, uf = loc.rsplit(" - ", 1)
+        loc_fmt = f"{cidade.strip()} ({uf.strip()})"
+    else:
+        loc_fmt = loc
+    if mod and mod.lower() in loc_fmt.lower():
+        return loc_fmt
+    return f"{loc_fmt} · {mod}".strip(" ·")
+
+
+def _fmt_area_nota(v: dict[str, Any]) -> str:
+    area = str(v.get("area") or v.get("titulo") or "").strip()
+    lt = v.get("lado_trabalhista")
+    if isinstance(lt, dict) and lt.get("lado_curto"):
+        if "trabalh" in area.lower():
+            area = f"{area} · {lt['lado_curto']}"
+        else:
+            area = f"{area} · Trab.: {lt['lado_curto']}"
+    return area
+
+
 def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
     m = payload_completo["meta"]
     vagas = payload_completo["vagas"]
@@ -2357,15 +2440,6 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
             tags.append("★ Grande")
         return f" · {' · '.join(tags)}" if tags else ""
 
-    def _fmt_local_mod(v: dict[str, Any]) -> str:
-        loc = v.get("localizacao", "")
-        if " - " in loc:
-            cidade, uf = loc.rsplit(" - ", 1)
-            loc_fmt = f"{cidade.strip()} ({uf.strip()})"
-        else:
-            loc_fmt = loc
-        return f"{loc_fmt} · {v.get('modalidade', '')}".strip(" ·")
-
     def _fmt_detalhado(subset: list[dict[str, Any]]) -> list[str]:
         linhas_sec: list[str] = []
         for idx, (nome, grp) in enumerate(agrupar_por_instituicao(subset), start=1):
@@ -2373,12 +2447,8 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
             if len(grp) == 1:
                 v = grp[0]
                 linhas_sec.append(f"{idx}. {nome}{tag_str} · ({v['score']['nota_geral']:.1f}/10)")
-                area_ou_titulo = v.get("area") or v["titulo"]
-                lt = v.get("lado_trabalhista")
-                if isinstance(lt, dict) and lt.get("lado_curto"):
-                    area_ou_titulo = f"{area_ou_titulo} - Trab.: {lt['lado_curto']}"
-                linhas_sec.append(f"- {area_ou_titulo}")
-                linhas_sec.append(f"- {_fmt_local_mod(v)}")
+                linhas_sec.append(f"– {_fmt_area_nota(v)}")
+                linhas_sec.append(f"– {_fmt_local_mod(v)}")
                 bolsa_hor = [
                     x
                     for x in (
@@ -2388,16 +2458,14 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                     if x
                 ]
                 if bolsa_hor:
-                    linhas_sec.append(f"- {' · '.join(bolsa_hor)}")
-                pratica = v.get("pratica") or []
-                if isinstance(pratica, list) and pratica:
-                    linhas_sec.append(f"- {'; '.join(str(p) for p in pratica[:3])}")
-                elif isinstance(pratica, str) and pratica.strip():
-                    linhas_sec.append(f"- {pratica.strip()}")
+                    linhas_sec.append(f"– {' · '.join(bolsa_hor)}")
+                ativ = _extrair_atividades(v)
+                if ativ:
+                    linhas_sec.append(f"– {ativ}")
                 if v.get("prazo_label"):
-                    linhas_sec.append(f"- Prazo: {v['prazo_label']}")
+                    linhas_sec.append(f"– Prazo: {v['prazo_label']}")
                 linhas_sec.append("")
-                linhas_sec.append(f"   {v['link_candidatura']}")
+                linhas_sec.append(f"{v['link_candidatura']}")
                 linhas_sec.append("")
             else:
                 max_nota = max(v["score"]["nota_geral"] for v in grp)
@@ -2411,7 +2479,7 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                         meta.append(v["remuneracao"]["texto"])
                     if v.get("prazo_label"):
                         meta.append(f"Prazo: {v['prazo_label']}")
-                    linhas_sec.append(f"- {v['titulo']} ({' · '.join(meta)})")
+                    linhas_sec.append(f"– {v['titulo']} ({' · '.join(meta)})")
                     linhas_sec.append(f"{v['link_candidatura']}")
                 linhas_sec.append("")
         return linhas_sec
@@ -2423,11 +2491,10 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
             tag_str = _tags(grp)
             if len(grp) == 1:
                 v = grp[0]
-                area_ou_titulo = v.get("area") or v["titulo"]
                 partes = [v["localizacao"], v["modalidade"]]
                 if (v.get("remuneracao") or {}).get("texto"):
                     partes.append(v["remuneracao"]["texto"])
-                linhas_sec.append(f"{idx}. {nome}{tag_str} — {area_ou_titulo}")
+                linhas_sec.append(f"{idx}. {nome}{tag_str} — {_fmt_area_nota(v)}")
                 linhas_sec.append(" · ".join(partes))
                 linhas_sec.append(v["link_candidatura"])
                 linhas_sec.append("")
@@ -2436,9 +2503,8 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                 max_nota = max(v["score"]["nota_geral"] for v in grp)
                 linhas_sec.append(f"{nome} ({len(grp)} vagas) · até {max_nota:.1f}{tag_str}")
                 for v in grp:
-                    area_ou_titulo = v.get("area") or v["titulo"]
                     bolsa = (v.get("remuneracao") or {}).get("texto")
-                    linha_v = f"– {area_ou_titulo} ({v['score']['nota_geral']:.1f} · {v['modalidade']})"
+                    linha_v = f"– {_fmt_area_nota(v)} ({v['score']['nota_geral']:.1f} · {v['modalidade']})"
                     if bolsa:
                         linha_v += f" · {bolsa}"
                     linhas_sec.append(linha_v)
@@ -2473,6 +2539,234 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
     return "\n".join(linhas).strip() + "\n"
 
 
+def gerar_nota_diaria_html(payload_completo: dict[str, Any]) -> str:
+    import html as _html
+
+    m = payload_completo["meta"]
+    vagas = payload_completo["vagas"]
+    grupos_todos = agrupar_por_instituicao(vagas)
+    novas = [v for v in vagas if v.get("nova_hoje")]
+    antigas = [v for v in vagas if not v.get("nova_hoje")]
+    data_curta = m["atualizado_br"].split(" ")[0][:5] if m.get("atualizado_br") else ""
+
+    def esc(s: Any) -> str:
+        return _html.escape(str(s or ""))
+
+    def _tags(grp: list[dict[str, Any]]) -> str:
+        tags = []
+        if any(v.get("destaque_penal") for v in grp):
+            tags.append("★ Penal")
+        if any(v.get("destaque_empresa_grande") for v in grp):
+            tags.append("★ Grande")
+        return f" · {' · '.join(tags)}" if tags else ""
+
+    def _render_grupos(subset: list[dict[str, Any]], detalhado: bool = True, start_idx: int = 1) -> list[str]:
+        blocos: list[str] = []
+        for idx, (nome, grp) in enumerate(agrupar_por_instituicao(subset), start=start_idx):
+            tag_str = _tags(grp)
+            if len(grp) == 1:
+                v = grp[0]
+                u = v["link_candidatura"]
+                if detalhado:
+                    blocos.append(f'<p class="inst"><b>{idx}. {esc(nome)}{esc(tag_str)} · {v["score"]["nota_geral"]:.1f}/10</b></p>')
+                    blocos.append('<div class="bullets">')
+                    blocos.append(f'<div>– {esc(_fmt_area_nota(v))}</div>')
+                    blocos.append(f'<div>– {esc(_fmt_local_mod(v))}</div>')
+                    bh = [x for x in ((v.get("remuneracao") or {}).get("texto"), (v.get("horario") or {}).get("texto")) if x]
+                    if bh:
+                        blocos.append(f'<div>– {esc(" · ".join(bh))}</div>')
+                    ativ = _extrair_atividades(v)
+                    if ativ:
+                        blocos.append(f'<div>– {esc(ativ)}</div>')
+                    if v.get("prazo_label"):
+                        blocos.append(f'<div>– Prazo: {esc(v["prazo_label"])}</div>')
+                    blocos.append('</div>')
+                    blocos.append(f'<p class="link-wrap"><a href="{esc(u)}">{esc(_dominio_curto(u))}</a></p>')
+                else:
+                    partes = [_fmt_local_mod(v)]
+                    if (v.get("remuneracao") or {}).get("texto"):
+                        partes.append(v["remuneracao"]["texto"])
+                    blocos.append(f'<p class="inst"><b>{idx}. {esc(nome)}{esc(tag_str)}</b> — {esc(_fmt_area_nota(v))}</p>')
+                    blocos.append(f'<div class="bullets"><div>{esc(" · ".join(partes))}</div></div>')
+                    blocos.append(f'<p class="link-wrap"><a href="{esc(u)}">{esc(_dominio_curto(u))}</a></p>')
+            else:
+                mx = max(v["score"]["nota_geral"] for v in grp)
+                blocos.append(f'<p class="inst"><b>{idx}. {esc(nome)} ({len(grp)} vagas) · até {mx:.1f}/10{esc(tag_str)}</b></p>')
+                blocos.append('<div class="bullets">')
+                for v in grp:
+                    meta = [f"{v['score']['nota_geral']:.1f}", v["modalidade"]]
+                    if (v.get("remuneracao") or {}).get("texto"):
+                        meta.append(v["remuneracao"]["texto"])
+                    if v.get("prazo_label"):
+                        meta.append(f"Prazo: {v['prazo_label']}")
+                    u = v["link_candidatura"]
+                    blocos.append(
+                        f'<div>– {esc(v["titulo"])} ({esc(" · ".join(meta))})<br>'
+                        f'<a class="inline-link" href="{esc(u)}">{esc(_dominio_curto(u))}</a></div>'
+                    )
+                blocos.append('</div>')
+        return blocos
+
+    corpo: list[str] = []
+    if novas:
+        corpo.extend(_render_grupos(novas, detalhado=True, start_idx=1))
+    else:
+        corpo.append('<p class="sub">Nenhuma vaga nova hoje — destaques abaixo continuam abertos.</p>')
+    if antigas:
+        corpo.append(f'<h3 class="sep">📌 ANTERIORES AINDA ABERTAS ({len(antigas)})</h3>')
+        start_idx = len(agrupar_por_instituicao(novas)) + 1 if novas else 1
+        corpo.extend(_render_grupos(antigas, detalhado=False, start_idx=start_idx))
+
+    return (
+        '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>🌸 Radar Direito</title>'
+        '<style>'
+        ':root{--bg:#fff;--fg:#1c1c1e;--muted:#48484a;--link:#c89200;--sep:#e5e5ea}'
+        '@media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--fg:#f2f2f7;--muted:#c7c7cc;--link:#ffd60a;--sep:#38383a}}'
+        'body{margin:0;padding:24px 20px 48px;background:var(--bg);color:var(--fg);'
+        'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45}'
+        'main{max-width:520px;margin:0 auto}'
+        'h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-0.02em}'
+        '.sub{margin:0 0 22px;color:var(--muted);font-size:14.5px}'
+        '.inst{margin:20px 0 6px;font-size:15.5px;line-height:1.35}'
+        '.bullets{padding-left:16px;color:var(--muted);display:flex;flex-direction:column;gap:3px}'
+        '.link-wrap{margin:10px 0 0}'
+        'a{color:var(--link);text-decoration:underline;text-underline-offset:2px;font-weight:500}'
+        '.inline-link{font-size:13.5px}'
+        '.sep{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--sep);font-size:13px;letter-spacing:.03em;color:var(--muted)}'
+        'footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--sep);color:var(--muted);font-size:13px}'
+        '</style></head><body><main>'
+        f'<h1>🌸 Radar Direito · {esc(data_curta)}</h1>'
+        f'<p class="sub">{m["novas_hoje"]} novas hoje · {m["total_ativas"]} abertas ({len(grupos_todos)} inst.)</p>'
+        + "\n".join(corpo)
+        + f'<footer>🔗 <a href="{esc(SITE_URL)}">Painel completo</a> · Atualizado: {esc(m["atualizado_br"])}</footer>'
+        + "</main></body></html>\n"
+    )
+
+
+def gerar_widget_html(payload_completo: dict[str, Any], dark: bool = False) -> str:
+    import html as _html
+
+    m = payload_completo["meta"]
+    vagas = payload_completo["vagas"]
+    grupos = agrupar_por_instituicao(vagas)
+    data_curta = m["atualizado_br"].split(" ")[0][:5] if m.get("atualizado_br") else ""
+
+    def esc(s: Any) -> str:
+        return _html.escape(str(s or ""))
+
+    def _tags(grp: list[dict[str, Any]]) -> str:
+        tags = []
+        if any(v.get("destaque_penal") for v in grp):
+            tags.append("★ Penal")
+        if any(v.get("destaque_empresa_grande") for v in grp):
+            tags.append("★ Grande")
+        return f" · {' · '.join(tags)}" if tags else ""
+
+    cards: list[str] = []
+    # Mostra os 2 primeiros grupos com o layout exato do print (sem cortar texto no widget)
+    exibidos = grupos[:2]
+    for idx, (nome, grp) in enumerate(exibidos, start=1):
+        tag_str = _tags(grp)
+        v = grp[0]
+        max_nota = max(x["score"]["nota_geral"] for x in grp)
+        if len(grp) == 1:
+            cabecalho = f"{idx}. {nome}{tag_str} · {max_nota:.1f}/10"
+        else:
+            cabecalho = f"{idx}. {nome} ({len(grp)} vagas) · até {max_nota:.1f}/10{tag_str}"
+
+        linhas_b = [
+            f"<div>– {esc(_fmt_area_nota(v))}</div>",
+            f"<div>– {esc(_fmt_local_mod(v))}</div>",
+        ]
+        bh = [x for x in ((v.get("remuneracao") or {}).get("texto"), (v.get("horario") or {}).get("texto")) if x]
+        if bh:
+            linhas_b.append(f"<div>– {esc(' · '.join(bh))}</div>")
+        ativ = _extrair_atividades(v, max_itens=1, max_chars=56)
+        if ativ:
+            linhas_b.append(f"<div>– {esc(ativ)}</div>")
+        if v.get("prazo_label"):
+            linhas_b.append(f"<div>– Prazo: {esc(v['prazo_label'])}</div>")
+
+        dom = _dominio_curto(v["link_candidatura"])
+        cards.append(
+            '<section class="card">'
+            f'<div class="inst">{esc(cabecalho)}</div>'
+            f'<div class="bullets">{"".join(linhas_b)}</div>'
+            f'<div class="link">{esc(dom)}</div>'
+            "</section>"
+        )
+
+    restantes = max(0, len(grupos) - len(exibidos))
+    rodape = f"+{restantes} instituições · toque p/ ver todas" if restantes else "toque p/ ver todas"
+
+    if dark:
+        bg, fg, muted, link, border = "#1c1c1e", "#f2f2f7", "#c7c7cc", "#ffd60a", "#2c2c2e"
+    else:
+        bg, fg, muted, link, border = "#ffffff", "#1c1c1e", "#3a3a3c", "#c89200", "#efeff4"
+
+    return (
+        '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>'
+        f'html,body{{margin:0;padding:0;width:360px;height:380px;overflow:hidden;background:{bg};color:{fg};'
+        'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Liberation Sans","Noto Color Emoji",sans-serif}}'
+        '.wrap{position:fixed;inset:0;box-sizing:border-box;padding:22px 24px 18px;display:flex;flex-direction:column}'
+        'h1{margin:0 0 3px;font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.18}'
+        f'.sub{{margin:0 0 18px;font-size:12.5px;color:{muted};font-weight:400}}'
+        '.card{margin-bottom:18px}'
+        '.inst{font-size:13.5px;font-weight:700;line-height:1.28;margin-bottom:5px}'
+        f'.bullets{{padding-left:14px;font-size:12px;line-height:1.45;color:{muted}}}'
+        '.bullets div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+        f'.link{{margin-top:8px;font-size:12px;font-weight:500;color:{link};text-decoration:underline;text-underline-offset:2px}}'
+        f'footer{{margin-top:auto;padding-top:10px;border-top:1px solid {border};font-size:11px;color:{muted};display:flex;justify-content:space-between}}'
+        '</style></head><body><div class="wrap">'
+        f'<h1>🌸 Radar Direito · {esc(data_curta)}</h1>'
+        f'<p class="sub">{m["novas_hoje"]} novas hoje · {m["total_ativas"]} abertas ({len(grupos)} inst.)</p>'
+        + "".join(cards)
+        + f'<footer><span>{esc(rodape)}</span><span>{esc(m["atualizado_br"].split(" às ")[1].split(" ")[0] if " às " in m["atualizado_br"] else "")}</span></footer>'
+        + "</div></body></html>\n"
+    )
+
+
+def renderizar_widgets_png(payload_completo: dict[str, Any]) -> list[Path]:
+    import shutil
+    import subprocess
+    import tempfile
+
+    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    if not chrome:
+        print("  [Widget PNG] Chrome/Chromium não encontrado — pulando geração de PNG.", file=sys.stderr)
+        return []
+
+    gerados: list[Path] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for dark, nome_arq in [(False, "widget.png"), (True, "widget-dark.png")]:
+            html_path = Path(tmp) / f"{nome_arq}.html"
+            html_path.write_text(gerar_widget_html(payload_completo, dark=dark), encoding="utf-8")
+            out_path = OUT_DIR / nome_arq
+            cmd = [
+                chrome,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+                "--hide-scrollbars",
+                "--force-device-scale-factor=3",
+                "--window-size=360,380",
+                f"--screenshot={out_path}",
+                html_path.resolve().as_uri(),
+            ]
+            try:
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+                if res.returncode == 0 and out_path.exists() and out_path.stat().st_size > 1000:
+                    gerados.append(out_path)
+                else:
+                    print(f"  [Widget PNG] Falha ao renderizar {nome_arq}: {res.stderr[:200]}", file=sys.stderr)
+            except Exception as exc:
+                print(f"  [Widget PNG] Erro ao renderizar {nome_arq}: {exc}", file=sys.stderr)
+    return gerados
+
+
 def gerar_feed_rss(payload_completo: dict[str, Any]) -> str:
     import datetime as _dt
     import html as _html
@@ -2499,7 +2793,7 @@ def gerar_feed_rss(payload_completo: dict[str, Any]) -> str:
         prefixo = f"[{' · '.join(tags)}] " if tags else ""
         titulo = f"{prefixo}{inst} · {v['titulo']} ({nota})"
 
-        detalhes = [f"{v['localizacao']} · {v['modalidade']}"]
+        detalhes = [_fmt_local_mod(v)]
         lt = v.get("lado_trabalhista")
         if isinstance(lt, dict) and lt.get("lado_curto"):
             detalhes.append(f"Trab.: {lt['lado_curto']}")
@@ -2633,10 +2927,16 @@ def executar() -> int:
 
     nota_txt = gerar_nota_diaria(payload)
     NOTA_OUT.write_text(nota_txt, encoding="utf-8")
-    (OUT_DIR / "feed.xml").write_text(gerar_feed_rss(payload_completo), encoding="utf-8")
+
+    nota_html = gerar_nota_diaria_html(payload)
+    (OUT_DIR / "nota-diaria.html").write_text(nota_html, encoding="utf-8")
+
+    (OUT_DIR / "feed.xml").write_text(gerar_feed_rss(payload), encoding="utf-8")
 
     notif_txt = gerar_notificacao(payload)
     NOTIF_OUT.write_text(notif_txt, encoding="utf-8")
+
+    pngs = renderizar_widgets_png(payload)
 
     print(
         f"[Radar Direito] Concluído: {len(finais)} vagas únicas "
@@ -2648,6 +2948,8 @@ def executar() -> int:
     print(f"  -> {WIDGET_OUT} ({WIDGET_OUT.stat().st_size:,} bytes)")
     print(f"  -> {NOTA_OUT} ({NOTA_OUT.stat().st_size:,} bytes)")
     print(f"  -> {NOTIF_OUT} ({NOTIF_OUT.stat().st_size:,} bytes)")
+    for p in pngs:
+        print(f"  -> {p} ({p.stat().st_size:,} bytes)")
     return 0
 
 
