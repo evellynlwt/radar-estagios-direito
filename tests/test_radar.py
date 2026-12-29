@@ -284,7 +284,7 @@ class TestRadarEstagiosDireito(unittest.TestCase):
         self.assertIsNone(widget["top_vagas"][0]["bolsa"])
 
         nota = ar.gerar_nota_diaria(payload)
-        self.assertIn("NOVAS HOJE", nota)
+        self.assertIn("novas hoje", nota)
         self.assertIn("Souto Correa Advogados (2 vagas)", nota)
         self.assertIn("04/01/2027", nota)
         for proibido in ("ESTIM.", "Estimativa", "estimativa", "FATO", "Fato", "A confirmar"):

@@ -2357,30 +2357,40 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
             tags.append("★ Grande")
         return f" · {' · '.join(tags)}" if tags else ""
 
+    def _fmt_local_mod(v: dict[str, Any]) -> str:
+        loc = v.get("localizacao", "")
+        if " - " in loc:
+            cidade, uf = loc.rsplit(" - ", 1)
+            loc_fmt = f"{cidade.strip()} ({uf.strip()})"
+        else:
+            loc_fmt = loc
+        return f"{loc_fmt} · {v.get('modalidade', '')}".strip(" ·")
+
     def _fmt_detalhado(subset: list[dict[str, Any]]) -> list[str]:
         linhas_sec: list[str] = []
-        for nome, grp in agrupar_por_instituicao(subset):
+        for idx, (nome, grp) in enumerate(agrupar_por_instituicao(subset), start=1):
             tag_str = _tags(grp)
             if len(grp) == 1:
                 v = grp[0]
-                linhas_sec.append(f"• {nome}{tag_str} ({v['score']['nota_geral']:.1f}/10)")
-                linhas_sec.append(f"  {v['titulo']}")
-                meta = [f"{v['localizacao']} ({v['modalidade']})"]
+                linhas_sec.append(f"{idx}. {nome}{tag_str} · ({v['score']['nota_geral']:.1f}/10)")
+                linhas_sec.append(f"- {_fmt_local_mod(v)}")
+                area_ou_titulo = v.get("area") or v["titulo"]
                 lt = v.get("lado_trabalhista")
                 if isinstance(lt, dict) and lt.get("lado_curto"):
-                    meta.append(f"Trab.: {lt['lado_curto']}")
+                    area_ou_titulo = f"{area_ou_titulo} - Trab.: {lt['lado_curto']}"
+                linhas_sec.append(f"- {area_ou_titulo}")
                 if (v.get("remuneracao") or {}).get("texto"):
-                    meta.append(v["remuneracao"]["texto"])
+                    linhas_sec.append(f"- {v['remuneracao']['texto']}")
                 if (v.get("horario") or {}).get("texto"):
-                    meta.append(v["horario"]["texto"])
+                    linhas_sec.append(f"- {v['horario']['texto']}")
                 if v.get("prazo_label"):
-                    meta.append(f"Prazo: {v['prazo_label']}")
-                linhas_sec.append(f"  {' · '.join(meta)}")
+                    linhas_sec.append(f"- Prazo: {v['prazo_label']}")
+                linhas_sec.append("")
                 linhas_sec.append(f"  {v['link_candidatura']}")
                 linhas_sec.append("")
             else:
                 max_nota = max(v["score"]["nota_geral"] for v in grp)
-                linhas_sec.append(f"• {nome} ({len(grp)} vagas) · até {max_nota:.1f}/10{tag_str}")
+                linhas_sec.append(f"{idx}. {nome} ({len(grp)} vagas) · até {max_nota:.1f}/10{tag_str}")
                 for v in grp:
                     meta = [f"{v['score']['nota_geral']:.1f}", v["modalidade"]]
                     lt = v.get("lado_trabalhista")
@@ -2390,8 +2400,8 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
                         meta.append(v["remuneracao"]["texto"])
                     if v.get("prazo_label"):
                         meta.append(f"Prazo: {v['prazo_label']}")
-                    linhas_sec.append(f"  – {v['titulo']} ({' · '.join(meta)})")
-                    linhas_sec.append(f"    {v['link_candidatura']}")
+                    linhas_sec.append(f"- {v['titulo']} ({' · '.join(meta)})")
+                    linhas_sec.append(f"{v['link_candidatura']}")
                 linhas_sec.append("")
         return linhas_sec
 
@@ -2401,33 +2411,33 @@ def gerar_nota_diaria(payload_completo: dict[str, Any]) -> str:
             tag_str = _tags(grp)
             if len(grp) == 1:
                 v = grp[0]
-                partes = [f"{v['score']['nota_geral']:.1f}", v["localizacao"], v["modalidade"]]
+                area_ou_titulo = v.get("area") or v["titulo"]
+                partes = [v["localizacao"], v["modalidade"]]
                 if (v.get("remuneracao") or {}).get("texto"):
                     partes.append(v["remuneracao"]["texto"])
-                linhas_sec.append(f"◦ {nome}{tag_str} — {v['titulo']}")
-                linhas_sec.append(f"  {' · '.join(partes)}")
-                linhas_sec.append(f"  {v['link_candidatura']}")
+                linhas_sec.append(f"◦ {nome}{tag_str} — {area_ou_titulo}")
+                linhas_sec.append(" · ".join(partes))
+                linhas_sec.append(v["link_candidatura"])
+                linhas_sec.append("")
             else:
                 max_nota = max(v["score"]["nota_geral"] for v in grp)
                 linhas_sec.append(f"◦ {nome} ({len(grp)} vagas) · até {max_nota:.1f}{tag_str}")
                 for v in grp:
-                    linhas_sec.append(f"  – {v['titulo']} ({v['score']['nota_geral']:.1f} · {v['modalidade']})")
-                    linhas_sec.append(f"    {v['link_candidatura']}")
-        linhas_sec.append("")
+                    area_ou_titulo = v.get("area") or v["titulo"]
+                    linhas_sec.append(f"– {area_ou_titulo} ({v['score']['nota_geral']:.1f} · {v['modalidade']})")
+                    linhas_sec.append(v["link_candidatura"])
+                linhas_sec.append("")
         return linhas_sec
 
     linhas = [
         f"🌸 Radar Direito · {data_curta}",
-        f"{m['novas_hoje']} novas hoje · {m['total_ativas']} abertas ({len(grupos_todos)} inst.) · ★ Penal: {m.get('total_penal', 0)} · ★ Grandes: {m.get('total_empresas_grandes', 0)}",
+        f"{m['novas_hoje']} novas hoje · {m['total_ativas']} abertas ({len(grupos_todos)} inst.)",
         "",
     ]
 
     if novas:
-        linhas.append(f"✨ NOVAS HOJE ({len(novas)})")
-        linhas.append("")
         linhas.extend(_fmt_detalhado(novas))
     else:
-        linhas.append("✨ NOVAS HOJE (0)")
         linhas.append("Nenhuma vaga nova hoje — destaques abaixo continuam abertos.")
         linhas.append("")
 
