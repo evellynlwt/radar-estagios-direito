@@ -1,274 +1,126 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Radar de Estágios em Direito — Porto Alegre &amp; Remoto</title>
-  <meta name="description" content="Radar automático diário de estágios em Direito em Porto Alegre (presencial, híbrido ou remoto) e demais regiões do Brasil (exclusivamente remoto), com reputação, rotina prática, nota 0–10 e widget para iPhone." />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF9FA" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#160D12" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Radar Direito" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <title>🌸 Radar Direito</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <img src="./icon.svg" alt="" class="brand-icon" width="40" height="40" />
-        <div>
-          <h1>Radar de Estágios em Direito</h1>
-          <p class="brand-subtitle">Graduação em Direito &middot; Porto Alegre (todos os formatos) &middot; Demais regiões (100% remoto)</p>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <button id="btn-iphone-setup" type="button" class="btn btn-primary btn-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
-          Widget &amp; Avisos
-        </button>
-        <button id="btn-sources" type="button" class="btn btn-ghost btn-sm">Fontes</button>
-        <button id="btn-theme-toggle" type="button" class="btn btn-ghost btn-sm btn-icon-label" aria-label="Alternar tema">
-          <span id="theme-icon" aria-hidden="true">&#9680;</span>
-          <span id="theme-label">Auto</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container main-content">
-    <section class="summary-strip" aria-label="Resumo do dia">
-      <div class="summary-card">
-        <span class="summary-label">Vagas ativas</span>
-        <strong id="stat-total" class="summary-value">&mdash;</strong>
-      </div>
-      <div class="summary-card summary-card-accent">
-        <span class="summary-label">Novas hoje</span>
-        <strong id="stat-new" class="summary-value">&mdash;</strong>
-      </div>
-      <div class="summary-card">
-        <span class="summary-label">Porto Alegre</span>
-        <strong id="stat-poa" class="summary-value">&mdash;</strong>
-      </div>
-      <div class="summary-card">
-        <span class="summary-label">100% Remoto</span>
-        <strong id="stat-remote" class="summary-value">&mdash;</strong>
-      </div>
-    </section>
-
-    <div class="meta-bar">
-      <p id="last-updated" class="meta-text">Carregando vagas verificadas&hellip;</p>
-      <div class="meta-tools">
-        <button id="btn-export" type="button" class="text-link-btn">Exportar preferências</button>
-        <label class="text-link-btn file-label" for="input-import">
-          Importar
-          <input id="input-import" type="file" accept="application/json" hidden />
-        </label>
-      </div>
+  <main class="page">
+    <div class="topbar">
+      <button type="button" id="theme-btn" class="tool-btn" aria-label="Alternar tema">
+        <span id="theme-icon">◐</span>
+        <span id="theme-label">Auto</span>
+      </button>
+      <button type="button" id="filters-toggle" class="tool-btn" aria-expanded="false" aria-controls="filters-panel">
+        <span>Filtros</span>
+        <span id="filters-count" class="badge-count" hidden>0</span>
+      </button>
     </div>
 
-    <nav class="tabs-bar" aria-label="Listas de vagas">
-      <button type="button" class="tab-btn is-active" data-tab="todas">Todas <span id="count-todas" class="tab-count">0</span></button>
-      <button type="button" class="tab-btn" data-tab="novas">Novas <span id="count-novas" class="tab-count">0</span></button>
-      <button type="button" class="tab-btn" data-tab="favoritas">Favoritas <span id="count-favoritas" class="tab-count">0</span></button>
-      <button type="button" class="tab-btn" data-tab="descartadas">Descartadas <span id="count-descartadas" class="tab-count">0</span></button>
+    <header class="note-header">
+      <h1 id="page-title">🌸 Radar Direito</h1>
+      <p class="subtitle" id="page-subtitle">Carregando vagas…</p>
+    </header>
+
+    <nav class="tabs" aria-label="Visualização">
+      <button type="button" class="tab active" data-tab="todas">Todas</button>
+      <button type="button" class="tab" data-tab="novas">Novas</button>
+      <button type="button" class="tab" data-tab="favoritas">Favoritas <span id="fav-count"></span></button>
+      <button type="button" class="tab" data-tab="descartadas">Descartadas</button>
     </nav>
 
-    <section class="filters-panel" aria-label="Filtros e ordenação">
-      <div class="search-row">
-        <label for="search-input" class="sr-only">Buscar vagas</label>
-        <input id="search-input" type="search" class="search-input" placeholder="Buscar por instituição, área (penal, trabalhista, tributário) ou requisito&hellip;" autocomplete="off" />
-        <label for="sort-select" class="sr-only">Ordenar por</label>
-        <select id="sort-select" class="select-control">
-          <option value="destaques">Destaques primeiro</option>
-          <option value="nota">Melhor nota (0–10)</option>
-          <option value="novas">Novas primeiro</option>
-          <option value="prazo">Prazo mais próximo</option>
-          <option value="bolsa">Maior bolsa informada</option>
-        </select>
+    <section id="filters-panel" class="filters-panel" hidden>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Buscar instituição, vaga, área ou atividade…"
+        autocomplete="off"
+      />
+
+      <div class="chip-row" id="destaque-chips" role="group" aria-label="Destaques">
+        <button type="button" class="chip active" data-destaque="todos">Todos</button>
+        <button type="button" class="chip" data-destaque="penal">★ Penal</button>
+        <button type="button" class="chip" data-destaque="grandes">★ Grandes</button>
+        <button type="button" class="chip" data-destaque="trabalhista">Trabalhista</button>
       </div>
 
-      <div class="chip-groups">
-        <div class="chip-group" role="group" aria-label="Destaques especiais">
-          <button type="button" class="filter-chip is-selected" data-filter="destaque" data-value="todos">Todos destaques</button>
-          <button type="button" class="filter-chip chip-highlight-penal" data-filter="destaque" data-value="penal">&#9733; Direito Penal <span id="chip-count-penal"></span></button>
-          <button type="button" class="filter-chip chip-highlight-grande" data-filter="destaque" data-value="grandes">&#9733; Empresas Grandes <span id="chip-count-grandes"></span></button>
-          <button type="button" class="filter-chip" data-filter="destaque" data-value="empregador">Trabalhista: Empregador</button>
-          <button type="button" class="filter-chip" data-filter="destaque" data-value="empregado">Trabalhista: Empregado</button>
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label for="area-select">Área</label>
+          <select id="area-select" class="filter-select">
+            <option value="todas">Todas as áreas</option>
+          </select>
         </div>
-        <div class="chip-group" role="group" aria-label="Local e modalidade">
-          <button type="button" class="filter-chip is-selected" data-filter="geo" data-value="todos">Todas regiões</button>
-          <button type="button" class="filter-chip" data-filter="geo" data-value="poa">Porto Alegre</button>
-          <button type="button" class="filter-chip" data-filter="geo" data-value="remoto">100% Remoto</button>
+
+        <div class="filter-field">
+          <label for="geo-select">Local / Modalidade</label>
+          <select id="geo-select" class="filter-select">
+            <option value="todos">Todas</option>
+            <option value="poa">Porto Alegre</option>
+            <option value="remoto">Remoto</option>
+          </select>
         </div>
-        <div class="chip-group" role="group" aria-label="Natureza">
-          <button type="button" class="filter-chip is-selected" data-filter="natureza" data-value="todos">Pública e Privada</button>
-          <button type="button" class="filter-chip" data-filter="natureza" data-value="Privada">Privada</button>
-          <button type="button" class="filter-chip" data-filter="natureza" data-value="Pública">Pública</button>
+
+        <div class="filter-field">
+          <label for="natureza-select">Instituição</label>
+          <select id="natureza-select" class="filter-select">
+            <option value="todos">Públicas e privadas</option>
+            <option value="Pública">Públicas</option>
+            <option value="Privada">Privadas</option>
+          </select>
         </div>
+
+        <div class="filter-field">
+          <label for="sort-select">Ordenar por</label>
+          <select id="sort-select" class="filter-select">
+            <option value="nota">Melhor nota</option>
+            <option value="novas">Novas primeiro</option>
+            <option value="prazo">Prazo mais próximo</option>
+            <option value="nome">Instituição (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters-footer">
+        <span id="results-summary"></span>
+        <button type="button" id="clear-filters" class="text-btn">Limpar filtros</button>
       </div>
     </section>
 
-    <section id="jobs-grid" class="jobs-grid" aria-live="polite" aria-label="Lista de vagas">
-      <div class="loading-state">Carregando oportunidades verificadas&hellip;</div>
-    </section>
+    <section id="list-container" aria-live="polite"></section>
+
+    <footer class="footer" id="page-footer"></footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Atualização automática diária às <strong>14h00 (Brasília)</strong> via GitHub Actions, sem consumo de tokens de IA. Vagas agrupadas por instituição, exibindo apenas dados confirmados nos anúncios e editais oficiais.</p>
-      <p class="footer-links">
-        <a href="./data/vagas.json" target="_blank" rel="noopener">vagas.json</a>
-        <a href="./data/widget.json" target="_blank" rel="noopener">widget.json</a>
-        <a href="./data/notificacao.txt" target="_blank" rel="noopener">notificacao.txt</a>
-        <a href="./data/nota-diaria.txt" target="_blank" rel="noopener">nota-diaria.txt</a>
-        <a href="./ios/radar-direito-widget.js" target="_blank" rel="noopener">script do widget</a>
-      </p>
-    </div>
-  </footer>
+  <div id="compare-bar" class="compare-bar" hidden>
+    <span id="compare-count">0 para comparar</span>
+    <button type="button" id="compare-open">Comparar</button>
+    <button type="button" id="compare-clear" class="compare-clear" aria-label="Limpar comparação">✕</button>
+  </div>
 
-  <!-- Barra fixa do comparador -->
-  <div id="compare-tray" class="compare-tray" hidden>
-    <div class="compare-tray-info">
-      <strong id="compare-count">0</strong>
-      <span>selecionadas para comparar (máx. 4)</span>
-    </div>
-    <div class="compare-tray-actions">
-      <button id="btn-clear-compare" type="button" class="btn btn-ghost btn-sm">Limpar</button>
-      <button id="btn-open-compare" type="button" class="btn btn-primary btn-sm">Comparar lado a lado</button>
+  <div id="compare-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <div class="modal-head">
+        <h2 id="compare-title">Comparar vagas</h2>
+        <button type="button" id="compare-close" class="icon-btn" aria-label="Fechar">✕</button>
+      </div>
+      <div id="compare-body"></div>
     </div>
   </div>
 
-  <!-- Modal de detalhes da vaga -->
-  <dialog id="modal-detail" class="modal" aria-labelledby="detail-title">
-    <div class="modal-surface modal-lg">
-      <div class="modal-header">
-        <div>
-          <p id="detail-eyebrow" class="modal-eyebrow"></p>
-          <h2 id="detail-title" class="modal-title"></h2>
-        </div>
-        <button type="button" class="modal-close" data-close="modal-detail" aria-label="Fechar detalhes">&times;</button>
-      </div>
-      <div id="detail-body" class="modal-body"></div>
-      <div id="detail-footer" class="modal-footer"></div>
-    </div>
-  </dialog>
+  <div id="toast" class="toast" hidden></div>
 
-  <!-- Modal comparador -->
-  <dialog id="modal-compare" class="modal" aria-labelledby="compare-title">
-    <div class="modal-surface modal-xl">
-      <div class="modal-header">
-        <div>
-          <p class="modal-eyebrow">Comparação lado a lado</p>
-          <h2 id="compare-title" class="modal-title">Comparar oportunidades</h2>
-        </div>
-        <button type="button" class="modal-close" data-close="modal-compare" aria-label="Fechar comparador">&times;</button>
-      </div>
-      <div id="compare-body" class="modal-body"></div>
-    </div>
-  </dialog>
-
-  <!-- Modal Widget, Lista Rolável & Notificações no iPhone -->
-  <dialog id="modal-iphone" class="modal" aria-labelledby="iphone-title">
-    <div class="modal-surface modal-lg">
-      <div class="modal-header">
-        <div>
-          <p class="modal-eyebrow">iPhone &middot; Atualização diária às 14h00 (Brasília)</p>
-          <h2 id="iphone-title" class="modal-title">Widget rosa, lista rolável &amp; avisos</h2>
-        </div>
-        <button type="button" class="modal-close" data-close="modal-iphone" aria-label="Fechar guia">&times;</button>
-      </div>
-      <div class="modal-body iphone-guide">
-        <div class="widget-preview-wrap">
-          <div class="preview-header-row">
-            <span class="section-label">Prévia do widget (tamanho médio &mdash; penúltimo maior no iPhone)</span>
-            <button id="btn-toggle-preview-theme" type="button" class="text-link-btn">Ver no escuro</button>
-          </div>
-          <div id="widget-preview" class="ios-widget-preview is-light" aria-label="Prévia visual do widget">
-            <div class="w-top">
-              <div class="w-title-row">
-                <span class="w-dot"></span>
-                <span class="w-title">Radar Direito</span>
-              </div>
-              <span id="preview-new-pill" class="w-new-pill">+0 novas</span>
-            </div>
-            <div id="preview-list" class="w-list"></div>
-            <div class="w-foot">
-              <span id="preview-meta">Atualizado às 14h00</span>
-              <span>Ver todas &#8597;</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="guide-section">
-          <h3>Opção 1 &mdash; Widget Rosa + Lista Rolável (Scriptable)</h3>
-          <p class="guide-note"><strong>Como deslizar por todas as vagas:</strong></p>
-          <ul class="guide-steps">
-            <li><strong>Dentro do app Scriptable:</strong> ao abrir o script (ou tocar em <em>Ver todas &#8597;</em> no rodapé do widget), abre uma <strong>lista vertical rolável</strong> em tons de rosa, <strong>agrupada por empresa</strong> e com <strong>apenas dados confirmados</strong>, além de filtros (<em>Todas</em>, <em>&#9733; Penal</em>, <em>&#9733; Grandes</em>, <em>Remoto</em>) e ficha completa ao tocar em cada vaga.</li>
-            <li><strong>Direto na Tela de Início (Conjunto Inteligente / Smart Stack):</strong> empilhe 2 ou 3 widgets do mesmo script usando o campo <em>Parameter</em> = <code>1</code>, <code>2</code>, <code>3</code> (ou <code>penal</code> / <code>grandes</code> / <code>remoto</code>) e deslize para cima e para baixo entre os blocos.</li>
-          </ul>
-          <ol class="guide-steps">
-            <li>Instale o app gratuito <strong>Scriptable</strong> na App Store.</li>
-            <li>Toque em <strong>Copiar código do widget</strong> abaixo, abra o Scriptable &rarr; <strong>+</strong> &rarr; cole e salve como <strong>Radar Direito</strong>.</li>
-            <li>Na Tela de Início: segure &rarr; <strong>+</strong> &rarr; <strong>Scriptable</strong> &rarr; <strong>tamanho Médio</strong> &rarr; segure &rarr; <strong>Editar Widget</strong> &rarr; selecione <strong>Radar Direito</strong>.</li>
-          </ol>
-          <div class="guide-actions">
-            <button id="btn-copy-widget" type="button" class="btn btn-primary">Copiar código do widget</button>
-            <a href="./ios/radar-direito-widget.js" target="_blank" rel="noopener" class="btn btn-ghost">Abrir arquivo .js</a>
-          </div>
-        </div>
-
-        <div class="guide-section">
-          <h3>Opção 2 &mdash; Notificação diária às 14h10 no iPhone (nativo, sem app extra)</h3>
-          <p class="guide-note">Usa apenas 2 blocos no app nativo <strong>Atalhos</strong> (1 leitura minúscula por dia, impacto praticamente zero na bateria):</p>
-          <div class="copy-url-row">
-            <input id="notif-url-input" type="text" readonly class="search-input mono-input" value="" aria-label="URL da notificação diária" />
-            <button id="btn-copy-notif-url" type="button" class="btn btn-ghost btn-sm">Copiar URL</button>
-          </div>
-          <ol class="guide-steps">
-            <li>Abra <strong>Atalhos</strong> &rarr; <strong>Automação</strong> &rarr; <strong>+</strong> &rarr; <strong>Horário</strong> (<strong>14:10</strong>, <em>Diariamente</em>, <em>Executar imediatamente</em>).</li>
-            <li>Ação 1: <strong>Obter conteúdo de URL</strong> &rarr; cole a URL de <code>notificacao.txt</code> acima.</li>
-            <li>Ação 2: <strong>Mostrar Notificação</strong> &rarr; corpo = conteúdo da URL; título = <em>Radar de Estágios em Direito</em>.</li>
-          </ol>
-          <p class="guide-note" style="margin-top:6px"><em>Opcional (push instantâneo direto da nuvem):</em> o GitHub Actions também suporta enviar via <strong>ntfy.sh</strong> assim que terminar de atualizar às 14h00 — basta adicionar o secret <code>NTFY_TOPIC</code> no repositório.</p>
-        </div>
-
-        <div class="guide-section">
-          <h3>Opção 3 &mdash; Nota automática diária no app Notas (14h10)</h3>
-          <div class="copy-url-row">
-            <input id="nota-url-input" type="text" readonly class="search-input mono-input" value="" aria-label="URL da nota diária" />
-            <button id="btn-copy-nota-url" type="button" class="btn btn-ghost btn-sm">Copiar URL</button>
-          </div>
-          <ol class="guide-steps">
-            <li>No mesmo horário (<strong>14:10</strong>) ou nova automação: <strong>Obter conteúdo de URL</strong> (<code>nota-diaria.txt</code>) &rarr; <strong>Criar Nota</strong>.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Modal Fontes & Metodologia -->
-  <dialog id="modal-sources" class="modal" aria-labelledby="sources-title">
-    <div class="modal-surface modal-lg">
-      <div class="modal-header">
-        <div>
-          <p class="modal-eyebrow">Transparência &amp; Verificabilidade</p>
-          <h2 id="sources-title" class="modal-title">Fontes monitoradas &amp; metodologia</h2>
-        </div>
-        <button type="button" class="modal-close" data-close="modal-sources" aria-label="Fechar fontes">&times;</button>
-      </div>
-      <div id="sources-body" class="modal-body"></div>
-    </div>
-  </dialog>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="./app.js" defer></script>
+  <script src="app.js"></script>
 </body>
 </html>
