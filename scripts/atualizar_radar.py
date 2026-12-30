@@ -1850,14 +1850,18 @@ def coletar_linkedin(hoje: dt.date) -> tuple[list[dict[str, Any]], dict[str, Any
                 continue
 
             t_n = norm_text(f"{titulo} {loc_raw}")
-            if force_remote or "remoto" in t_n or "home office" in t_n:
-                modalidade = "Remoto"
-            elif "hibrid" in t_n:
+            if "hibrid" in t_n:
                 modalidade = "Híbrido"
+            elif "presencial" in t_n:
+                modalidade = "Presencial"
+            elif any(k in t_n for k in ("remoto", "home office", "teletrabalho", "100% remoto")):
+                modalidade = "Remoto"
             else:
+                # LinkedIn guest search costuma misturar vagas presenciais/híbridas mesmo com f_WT=2;
+                # sem confirmação explícita de remoto no título/local, não classificar como Remoto.
                 modalidade = "Presencial"
 
-            cidade = loc_raw.split(",")[0].strip() if loc_raw else ("Brasil (Remoto)" if force_remote else "")
+            cidade = loc_raw.split(",")[0].strip() if loc_raw else ""
             if not passa_criterio_geografico(modalidade, cidade, titulo):
                 continue
 

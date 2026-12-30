@@ -2,18 +2,18 @@
   "meta": {
     "titulo": "Radar de Estágios em Direito",
     "escopo": "Estágio de Graduação em Direito • Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
-    "atualizado_em": "2026-12-29T16:48:23-03:00",
-    "atualizado_br": "29/12/2026 às 16:48 (Brasília)",
+    "atualizado_em": "2026-12-30T13:57:16-03:00",
+    "atualizado_br": "30/12/2026 às 13:57 (Brasília)",
     "horario_agendado": "14h00 (horário de Brasília)",
-    "data_referencia": "2026-12-29",
+    "data_referencia": "2026-12-30",
     "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
-    "total_ativas": 45,
-    "total_instituicoes": 23,
-    "novas_hoje": 45,
-    "total_poa": 32,
-    "total_remoto": 13,
+    "total_ativas": 38,
+    "total_instituicoes": 20,
+    "novas_hoje": 14,
+    "total_poa": 30,
+    "total_remoto": 8,
     "total_publicas": 1,
-    "total_privadas": 44,
+    "total_privadas": 37,
     "total_penal": 1,
     "total_empresas_grandes": 2,
     "total_trabalhista": 2,
@@ -23,25 +23,25 @@
         "nome": "Gupy (Busca Global + 44 páginas de carreira)",
         "url": "https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito",
         "status": "ok",
-        "encontradas_brutas": 4591,
+        "encontradas_brutas": 4582,
         "aprovadas": 22,
-        "observacao": "22 vagas válidas de 4591 coletadas (0 falhas parciais)."
+        "observacao": "22 vagas válidas de 4582 coletadas (0 falhas parciais)."
       },
       {
         "nome": "Remotar (API JSON Pública — 100% Remoto)",
         "url": "https://remotar.com.br/",
         "status": "ok",
-        "encontradas_brutas": 273,
-        "aprovadas": 5,
-        "observacao": "5 vagas remotas de estágio em Direito entre 273 verificadas."
+        "encontradas_brutas": 270,
+        "aprovadas": 7,
+        "observacao": "7 vagas remotas de estágio em Direito entre 270 verificadas."
       },
       {
         "nome": "LinkedIn (Busca pública — POA + Remoto BR)",
         "url": "https://www.linkedin.com/jobs/search/?keywords=Est%C3%A1gio%20Direito&location=Porto%20Alegre%2C%20Rio%20Grande%20do%20Sul%2C%20Brasil",
         "status": "ok",
-        "encontradas_brutas": 23,
-        "aprovadas": 20,
-        "observacao": "20 vagas aprovadas entre 23 coletadas no LinkedIn público."
+        "encontradas_brutas": 10,
+        "aprovadas": 9,
+        "observacao": "9 vagas aprovadas entre 10 coletadas no LinkedIn público. (parte das consultas limitada por HTTP 429)."
       },
       {
         "nome": "CIEE-RS (Porto Alegre — 1ª página SSR de maior bolsa)",
@@ -55,9 +55,9 @@
         "nome": "Defensoria Pública do RS (DPE-RS)",
         "url": "https://estagios.defensoria.rs.def.br/site",
         "status": "ok",
-        "encontradas_brutas": 563,
+        "encontradas_brutas": 561,
         "aprovadas": 1,
-        "observacao": "1 editais abertos de Direito em Porto Alegre (entre 563 editais no portal)."
+        "observacao": "1 editais abertos de Direito em Porto Alegre (entre 561 editais no portal)."
       },
       {
         "nome": "TRF4 / Justiça Federal (Porto Alegre)",
@@ -242,7 +242,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "linkedin:4497362904",
@@ -452,7 +452,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos. Banco de talentos sem vaga imediata ou prazo fixo divulgado."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:13083811",
@@ -672,7 +672,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:13044215",
@@ -792,7 +792,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:13024018",
@@ -909,7 +909,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:13015934",
@@ -1020,7 +1020,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12871290",
@@ -1130,7 +1130,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "linkedin:4499523137",
@@ -1589,10 +1589,6 @@
         {
           "nome": "Gupy (Página oficial da vaga)",
           "url": "https://slcagricola.gupy.io/jobs/13011278"
-        },
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-a-jur%C3%ADdico-at-slc-agr%C3%ADcola-4501231550"
         }
       ],
       "possibilidade_efetivacao": null,
@@ -1734,7 +1730,7 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "remotar:171540",
@@ -1817,7 +1813,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:7562896",
@@ -1927,7 +1923,7 @@
         "justificativa": "Banco de talentos sem vaga imediata ou prazo fixo divulgado."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:13031059",
@@ -2017,141 +2013,7 @@
         "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4494590090",
-      "chave_plataforma": "linkedin:4494590090",
-      "titulo": "Estágio em Direito | Direito Público",
-      "instituicao": {
-        "nome": "Queiroz Cavalcanti Advocacia (QCA)",
-        "natureza": "Privada",
-        "segmento": "Escritório de advocacia empresarial",
-        "porte": "Grande (atuação nacional)"
-      },
-      "localizacao": "100% Remoto (Brasil)",
-      "cidade": "Brasil (Remoto)",
-      "modalidade": "Remoto",
-      "escopo_geo": "Remoto (BR/RMPOA)",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-11-30",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-direito-p%C3%BAblico-at-queiroz-cavalcanti-advocacia-4494590090",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-direito-p%C3%BAblico-at-queiroz-cavalcanti-advocacia-4494590090"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Direito / Jurídico Geral",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 7.6,
-        "aprendizado": 7.6,
-        "crescimento": 7.7,
-        "efetivacao": 7.4,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.6 pelo perfil (Escritório de advocacia empresarial (Grande (atuação nacional))); Área: Direito / Jurídico Geral.",
-          "crescimento": "Base 7.5 pela estrutura e porte (Escritório de advocacia empresarial (Grande (atuação nacional))); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
-          "efetivacao": "Base 7.4 pela taxa típica de retenção do perfil (Escritório de advocacia empresarial (Grande (atuação nacional)))."
-        },
-        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4503126906",
-      "chave_plataforma": "linkedin:4503126906",
-      "titulo": "Estágio em Direito | Securitário",
-      "instituicao": {
-        "nome": "Queiroz Cavalcanti Advocacia (QCA)",
-        "natureza": "Privada",
-        "segmento": "Escritório de advocacia empresarial",
-        "porte": "Grande (atuação nacional)"
-      },
-      "localizacao": "100% Remoto (Brasil)",
-      "cidade": "Brasil (Remoto)",
-      "modalidade": "Remoto",
-      "escopo_geo": "Remoto (BR/RMPOA)",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-21",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-securit%C3%A1rio-at-queiroz-cavalcanti-advocacia-4503126906",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-securit%C3%A1rio-at-queiroz-cavalcanti-advocacia-4503126906"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Bancário / Contratos & Seguros",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 7.6,
-        "aprendizado": 7.6,
-        "crescimento": 7.7,
-        "efetivacao": 7.4,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.6 pelo perfil (Escritório de advocacia empresarial (Grande (atuação nacional))); Área: Bancário / Contratos & Seguros.",
-          "crescimento": "Base 7.5 pela estrutura e porte (Escritório de advocacia empresarial (Grande (atuação nacional))); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
-          "efetivacao": "Base 7.4 pela taxa típica de retenção do perfil (Escritório de advocacia empresarial (Grande (atuação nacional)))."
-        },
-        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12976220",
@@ -2234,7 +2096,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Vaga sinaliza explicitamente possibilidade de efetivação."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12805772",
@@ -2318,7 +2180,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Vaga sinaliza explicitamente possibilidade de efetivação."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12976156",
@@ -2399,7 +2261,7 @@
         "justificativa": "Vaga sinaliza explicitamente possibilidade de efetivação."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "remotar:173737",
@@ -2484,7 +2346,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Oferece trilha formal de treinamento, feedbacks ou desenvolvimento. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12976097",
@@ -2566,7 +2428,7 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12976054",
@@ -2647,6 +2509,89 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": false
+    },
+    {
+      "id": "remotar:178432",
+      "chave_plataforma": "remotar:178432",
+      "titulo": "Estágio em Direito",
+      "instituicao": {
+        "nome": "EvoEstágios",
+        "natureza": "Privada",
+        "segmento": "Empresa / Escritório privado",
+        "porte": null
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": null,
+        "valor_num": null
+      },
+      "beneficios": {
+        "itens": []
+      },
+      "horario": {
+        "texto": null
+      },
+      "requisitos": {
+        "resumo": "Você vai auxiliar na pesquisa jurídica.",
+        "lista": [
+          "Você vai auxiliar na pesquisa jurídica.",
+          "No dia a dia, você vai acompanhar processos e apoiar na documentação.",
+          "Vai ser importante você fazer levantamento de legislação.",
+          "É um diferencial se você tiver conhecimento em áreas específicas do direito.",
+          "Irá auxiliar também em demandas Administrativas e atendimentos a clientes."
+        ]
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Você vai auxiliar na pesquisa jurídica.",
+          "No dia a dia, você vai acompanhar processos e apoiar na documentação.",
+          "Vai ser importante você fazer levantamento de legislação.",
+          "É um diferencial se você tiver conhecimento em áreas específicas do direito.",
+          "Irá auxiliar também em demandas Administrativas e atendimentos a clientes."
+        ]
+      },
+      "descricao_resumo": "Você tem uma vocação para o Direito? Venha fazer parte da Evo Estágios em um estágio que vai te transformar!\nVocê vai auxiliar na pesquisa jurídica.\nNo dia a dia, você vai acompanhar processos e apoiar na documentação.\nVai ser importante você fazer levantamento de legislação.\nÉ um diferencial se você tiver conhecimento em áreas específicas do direito.\nIrá auxiliar também em demandas Administrativas e atendimentos a clientes.\nRequisitos\nCursando a partir do 3º ano de Direito.\nBoa redação e vocabulário.\nHabilidade para pesquisas jurídicas.\nIntere",
+      "prazo_iso": "2027-01-15",
+      "prazo_label": "15/01/2027",
+      "publicada_iso": "2026-12-30",
+      "link_candidatura": "https://souzasantosconsultoria.pandape.infojobs.com.br/ApplyCT/3910020?utm_source=remotar",
+      "fontes": [
+        {
+          "nome": "Remotar (API Pública)",
+          "url": "https://remotar.com.br/job/178432"
+        },
+        {
+          "nome": "Link externo de candidatura",
+          "url": "https://souzasantosconsultoria.pandape.infojobs.com.br/ApplyCT/3910020?utm_source=remotar"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": null,
+      "area": "Direito / Jurídico Geral",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
+      "score": {
+        "nota_geral": 7.1,
+        "aprendizado": 7.4,
+        "crescimento": 7.0,
+        "efetivacao": 6.8,
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "por_que": {
+          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Direito / Jurídico Geral; Atividades técnicas na vaga (pesquisa, minutas, audiências, pareceres ou due diligence) (+0,4); Vaga detalha 5 atribuições práticas.",
+          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
+          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
+        },
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-30",
       "nova_hoje": true
     },
     {
@@ -2805,7 +2750,7 @@
         "justificativa": "Bolsa divulgada acima da média regional (R$ 1.973,68)."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12751089",
@@ -2886,6 +2831,85 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres)."
       },
       "primeira_vez_vista": "2026-12-27",
+      "nova_hoje": false
+    },
+    {
+      "id": "remotar:178385",
+      "chave_plataforma": "remotar:178385",
+      "titulo": "Estágio em Direito | Atendimento e relacionamento digital",
+      "instituicao": {
+        "nome": "Althar Consultoria de RH",
+        "natureza": "Privada",
+        "segmento": "Empresa / Escritório privado",
+        "porte": null
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": null,
+        "valor_num": null
+      },
+      "beneficios": {
+        "itens": []
+      },
+      "horario": {
+        "texto": "30h semanais (6h/dia)"
+      },
+      "requisitos": {
+        "resumo": "Escreva uma resposta curta a uma dúvida fictícia e indique em que ponto encaminharia o caso à supervisão.",
+        "lista": [
+          "Escreva uma resposta curta a uma dúvida fictícia e indique em que ponto encaminharia o caso à supervisão.",
+          "Mostre como evitaria a exposição de dados pessoais ao passar de um comentário público para o atendimento individual.",
+          "Descreva como organizaria mensagens em várias redes durante as seis horas de estágio."
+        ]
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Escreva uma resposta curta a uma dúvida fictícia e indique em que ponto encaminharia o caso à supervisão.",
+          "Mostre como evitaria a exposição de dados pessoais ao passar de um comentário público para o atendimento individual.",
+          "Descreva como organizaria mensagens em várias redes durante as seis horas de estágio."
+        ]
+      },
+      "descricao_resumo": "O escritório procura estudante de Direito para atender comentários e mensagens, esclarecer dúvidas iniciais conforme as orientações da equipe e encaminhar pessoas para atendimento pelo WhatsApp. O trabalho exige comunicação acolhedora, organização e familiaridade com redes sociais. Conhecimento de benefícios do INSS, atendimento digital ou social selling são diferenciais. Toda atividade tem supervisão, com respeito à privacidade e aos limites do estágio. São seis horas por dia, 30 horas semanais, em horário a combinar. A pessoa precisa de compu",
+      "prazo_iso": null,
+      "prazo_label": null,
+      "publicada_iso": "2026-12-29",
+      "link_candidatura": "https://alltharconsultoriaderh.pandape.infojobs.com.br/ApplyCT/3947441?utm_source=remotar",
+      "fontes": [
+        {
+          "nome": "Remotar (API Pública)",
+          "url": "https://remotar.com.br/job/178385"
+        },
+        {
+          "nome": "Link externo de candidatura",
+          "url": "https://alltharconsultoriaderh.pandape.infojobs.com.br/ApplyCT/3947441?utm_source=remotar"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": null,
+      "area": "PI, Direito Digital & LGPD",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
+      "score": {
+        "nota_geral": 6.9,
+        "aprendizado": 7.0,
+        "crescimento": 7.0,
+        "efetivacao": 6.8,
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "por_que": {
+          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: PI, Direito Digital & LGPD; Vaga detalha 3 atribuições práticas.",
+          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
+          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
+        },
+        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-30",
       "nova_hoje": true
     },
     {
@@ -2930,10 +2954,6 @@
         {
           "nome": "LinkedIn (Busca pública de vagas)",
           "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-at-jur%C3%ADdico-vagas-4506150592"
-        },
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-at-jur%C3%ADdico-vagas-4506647179"
         }
       ],
       "possibilidade_efetivacao": null,
@@ -3161,475 +3181,6 @@
       "nova_hoje": true
     },
     {
-      "id": "linkedin:4499284349",
-      "chave_plataforma": "linkedin:4499284349",
-      "titulo": "Estagiário na área de Direito",
-      "instituicao": {
-        "nome": "Jobbol",
-        "natureza": "Privada",
-        "segmento": "Empresa / Escritório privado",
-        "porte": null
-      },
-      "localizacao": "Porto Alegre - RS",
-      "cidade": "Porto Alegre",
-      "modalidade": "Presencial",
-      "escopo_geo": "Porto Alegre",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-07",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-na-%C3%A1rea-de-direito-at-jobbol-4499284349",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-na-%C3%A1rea-de-direito-at-jobbol-4499284349"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Direito / Jurídico Geral",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 6.9,
-        "aprendizado": 7.0,
-        "crescimento": 6.8,
-        "efetivacao": 6.8,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Direito / Jurídico Geral.",
-          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado).",
-          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
-        },
-        "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4506340428",
-      "chave_plataforma": "linkedin:4506340428",
-      "titulo": "Estágio Em Direito Societário",
-      "instituicao": {
-        "nome": "Jurídico Vagas",
-        "natureza": "Privada",
-        "segmento": "Empresa / Escritório privado",
-        "porte": null
-      },
-      "localizacao": "Porto Alegre - RS",
-      "cidade": "Porto Alegre",
-      "modalidade": "Presencial",
-      "escopo_geo": "Porto Alegre",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-25",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-societ%C3%A1rio-at-jur%C3%ADdico-vagas-4506340428",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-societ%C3%A1rio-at-jur%C3%ADdico-vagas-4506340428"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Empresarial / Societário & M&A",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 6.9,
-        "aprendizado": 7.0,
-        "crescimento": 6.8,
-        "efetivacao": 6.8,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Empresarial / Societário & M&A.",
-          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado).",
-          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
-        },
-        "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4496496430",
-      "chave_plataforma": "linkedin:4496496430",
-      "titulo": "ESTAGIÁRIO DE DIREITO PARA CAMPINA GRANDE",
-      "instituicao": {
-        "nome": "Redepharma",
-        "natureza": "Privada",
-        "segmento": "Empresa / Escritório privado",
-        "porte": null
-      },
-      "localizacao": "100% Remoto (Brasil)",
-      "cidade": "Brasil (Remoto)",
-      "modalidade": "Remoto",
-      "escopo_geo": "Remoto (BR/RMPOA)",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-07",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-de-direito-para-campina-grande-at-redepharma-4496496430",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-de-direito-para-campina-grande-at-redepharma-4496496430"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Direito / Jurídico Geral",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 6.9,
-        "aprendizado": 7.0,
-        "crescimento": 7.0,
-        "efetivacao": 6.8,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Direito / Jurídico Geral.",
-          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
-          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
-        },
-        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4503877070",
-      "chave_plataforma": "linkedin:4503877070",
-      "titulo": "Estágio - Superior em Direito",
-      "instituicao": {
-        "nome": "IEL Vagas PE",
-        "natureza": "Privada",
-        "segmento": "Empresa / Escritório privado",
-        "porte": null
-      },
-      "localizacao": "100% Remoto (Brasil)",
-      "cidade": "Brasil (Remoto)",
-      "modalidade": "Remoto",
-      "escopo_geo": "Remoto (BR/RMPOA)",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-24",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/est%C3%A1gio-superior-em-direito-at-iel-vagas-pe-4503877070",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-superior-em-direito-at-iel-vagas-pe-4503877070"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Direito / Jurídico Geral",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 6.9,
-        "aprendizado": 7.0,
-        "crescimento": 7.0,
-        "efetivacao": 6.8,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Direito / Jurídico Geral.",
-          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
-          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
-        },
-        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4496562490",
-      "chave_plataforma": "linkedin:4496562490",
-      "titulo": "Estagiário de Direito",
-      "instituicao": {
-        "nome": "Silva & Freitas - Sociedade de Advogados",
-        "natureza": "Privada",
-        "segmento": "Empresa / Escritório privado",
-        "porte": null
-      },
-      "localizacao": "100% Remoto (Brasil)",
-      "cidade": "Brasil (Remoto)",
-      "modalidade": "Remoto",
-      "escopo_geo": "Remoto (BR/RMPOA)",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-01",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-de-direito-at-silva-freitas-sociedade-de-advogados-4496562490",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-de-direito-at-silva-freitas-sociedade-de-advogados-4496562490"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Direito / Jurídico Geral",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 6.9,
-        "aprendizado": 7.0,
-        "crescimento": 7.0,
-        "efetivacao": 6.8,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Direito / Jurídico Geral.",
-          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
-          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
-        },
-        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4506601143",
-      "chave_plataforma": "linkedin:4506601143",
-      "titulo": "Estágio Em Direito",
-      "instituicao": {
-        "nome": "Jurídico Vagas",
-        "natureza": "Privada",
-        "segmento": "Empresa / Escritório privado",
-        "porte": null
-      },
-      "localizacao": "100% Remoto (Brasil)",
-      "cidade": "Brasil (Remoto)",
-      "modalidade": "Remoto",
-      "escopo_geo": "Remoto (BR/RMPOA)",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-26",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-at-jur%C3%ADdico-vagas-4506601143",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-at-jur%C3%ADdico-vagas-4506601143"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Direito / Jurídico Geral",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 6.9,
-        "aprendizado": 7.0,
-        "crescimento": 7.0,
-        "efetivacao": 6.8,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Direito / Jurídico Geral.",
-          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
-          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
-        },
-        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
-      "id": "linkedin:4506153592",
-      "chave_plataforma": "linkedin:4506153592",
-      "titulo": "Estágio Em Direito Cível",
-      "instituicao": {
-        "nome": "Jurídico Vagas",
-        "natureza": "Privada",
-        "segmento": "Empresa / Escritório privado",
-        "porte": null
-      },
-      "localizacao": "100% Remoto (Brasil)",
-      "cidade": "Brasil (Remoto)",
-      "modalidade": "Remoto",
-      "escopo_geo": "Remoto (BR/RMPOA)",
-      "nivel": "Graduação",
-      "banco_talentos": false,
-      "remuneracao": {
-        "texto": null,
-        "valor_num": null
-      },
-      "beneficios": {
-        "itens": []
-      },
-      "horario": {
-        "texto": null
-      },
-      "requisitos": {
-        "resumo": null,
-        "lista": []
-      },
-      "pratica": {
-        "atribuicoes_vaga": []
-      },
-      "descricao_resumo": "",
-      "prazo_iso": null,
-      "prazo_label": null,
-      "publicada_iso": "2026-12-24",
-      "link_candidatura": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-c%C3%ADvel-at-jur%C3%ADdico-vagas-4506153592",
-      "fontes": [
-        {
-          "nome": "LinkedIn (Busca pública de vagas)",
-          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-c%C3%ADvel-at-jur%C3%ADdico-vagas-4506153592"
-        }
-      ],
-      "possibilidade_efetivacao": null,
-      "reputacao": null,
-      "area": "Contencioso Cível / Consumidor",
-      "destaque_penal": false,
-      "destaque_empresa_grande": false,
-      "lado_trabalhista": null,
-      "destaques": [],
-      "score": {
-        "nota_geral": 6.9,
-        "aprendizado": 7.0,
-        "crescimento": 7.0,
-        "efetivacao": 6.8,
-        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
-        "por_que": {
-          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Contencioso Cível / Consumidor.",
-          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
-          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
-        },
-        "justificativa": "Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
-      },
-      "primeira_vez_vista": "2026-12-29",
-      "nova_hoje": true
-    },
-    {
       "id": "gupy:1000020929",
       "chave_plataforma": "gupy:1000020929",
       "titulo": "Estagiário(a) de Direito",
@@ -3694,7 +3245,7 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "gupy:12805790",
@@ -3774,7 +3325,7 @@
         "justificativa": "Foco em contencioso de volume/controladoria tende a ser mais repetitivo."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "remotar:174778",
@@ -3855,7 +3406,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Foco em contencioso de volume/controladoria tende a ser mais repetitivo. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "remotar:174777",
@@ -3936,7 +3487,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Foco em contencioso de volume/controladoria tende a ser mais repetitivo. Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     },
     {
       "id": "dpers:22342",
@@ -4053,7 +3604,7 @@
         "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Órgão público: efetivação direta não se aplica (ingresso via concurso); alto peso curricular."
       },
       "primeira_vez_vista": "2026-12-27",
-      "nova_hoje": true
+      "nova_hoje": false
     }
   ]
 }
