@@ -3,6 +3,8 @@
 
   const STORAGE_KEY = "radar_direito_prefs_v1";
   const THEME_KEY = "radar_direito_theme_v1";
+  const SYNC_KEY = "radar_direito_sync_v1";
+  const SYNC_FILENAME = "radar-direito-sync.json";
   const MAX_COMPARE = 4;
 
   const RUIDO = [
@@ -40,8 +42,10 @@
     filtersOpen: false,
     favorites: new Set(),
     discarded: new Set(),
+    itemPrefs: {},
     expandedDetails: new Set(),
     compare: [],
+    sync: { token: "", gistId: "", lastSync: "", syncing: false, error: "" },
   };
 
   const $ = (id) => document.getElementById(id);
@@ -81,13 +85,35 @@
   }
 
   // --- Preferências locais ---
+  function rebuildSetsFromItemPrefs() {
+    state.favorites = new Set();
+    state.discarded = new Set();
+    for (const [id, entry] of Object.entries(state.itemPrefs)) {
+      if (entry && entry.fav) state.favorites.add(id);
+      if (entry && entry.disc) state.discarded.add(id);
+    }
+  }
+
   function loadPrefs() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.favorites)) state.favorites = new Set(parsed.favorites);
-      if (Array.isArray(parsed.discarded)) state.discarded = new Set(parsed.discarded);
+      if (parsed.items && typeof parsed.items === "object") {
+        state.itemPrefs = parsed.items;
+        rebuildSetsFromItemPrefs();
+        return;
+      }
+      const now = Date.now();
+      const items = {};
+      if (Array.isArray(parsed.favorites)) {
+        for (const id of parsed.favorites) items[id] = { ...(items[id] || {}), fav: true, ts: now };
+      }
+      if (Array.isArray(parsed.discarded)) {
+        for (const id of parsed.discarded) items[id] = { ...(items[id] || {}), disc: true, ts: now };
+      }
+      state.itemPrefs = items;
+      rebuildSetsFromItemPrefs();
     } catch {}
   }
 
@@ -98,9 +124,263 @@
         JSON.stringify({
           favorites: [...state.favorites],
           discarded: [...state.discarded],
+          items: state.itemPrefs,
         })
       );
     } catch {}
+  }
+
+  function setItemPref(id, patch) {
+    const prev = state.itemPrefs[id] || {};
+    state.itemPrefs[id] = {
+      fav: patch.fav !== undefined ? Boolean(patch.fav) : Boolean(prev.fav),
+      disc: patch.disc !== undefined ? Boolean(patch.disc) : Boolean(prev.disc),
+      ts: Date.now(),
+    };
+    rebuildSetsFromItemPrefs();
+    savePrefs();
+    schedulePushSync();
+  }
+
+  // --- Sincronização entre dispositivos (GitHub Gist privado) ---
+  function loadSyncConfig() {
+    try {
+      const raw = localStorage.getItem(SYNC_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.token) state.sync.token = parsed.token;
+        if (parsed.gistId) state.sync.gistId = parsed.gistId;
+        if (parsed.lastSync) state.sync.lastSync = parsed.lastSync;
+      }
+    } catch {}
+  }
+
+  function saveSyncConfig() {
+    try {
+      localStorage.setItem(
+        SYNC_KEY,
+        JSON.stringify({
+          token: state.sync.token,
+          gistId: state.sync.gistId,
+          lastSync: state.sync.lastSync,
+        })
+      );
+    } catch {}
+  }
+
+  function updateSyncButton() {
+    const btn = $("sync-btn");
+    const lbl = $("sync-label");
+    if (!btn || !lbl) return;
+    if (state.sync.syncing) {
+      lbl.textContent = "Sync…";
+      btn.classList.add("active");
+    } else if (state.sync.token && state.sync.gistId) {
+      lbl.textContent = "Sync ✓";
+      btn.classList.add("active");
+    } else {
+      lbl.textContent = "Sync";
+      btn.classList.remove("active");
+    }
+  }
+
+  function mergeItems(localItems, remoteItems) {
+    const merged = { ...(localItems || {}) };
+    let localChanged = false;
+    let remoteNeedsUpdate = false;
+
+    for (const [id, rEntry] of Object.entries(remoteItems || {})) {
+      const lEntry = merged[id];
+      const rTs = Number(rEntry?.ts || 0);
+      const lTs = Number(lEntry?.ts || 0);
+      if (!lEntry || rTs > lTs) {
+        merged[id] = { fav: Boolean(rEntry?.fav), disc: Boolean(rEntry?.disc), ts: rTs };
+        localChanged = true;
+      }
+    }
+    for (const [id, lEntry] of Object.entries(merged)) {
+      const rEntry = (remoteItems || {})[id];
+      if (!rEntry || Number(lEntry?.ts || 0) > Number(rEntry?.ts || 0)) {
+        remoteNeedsUpdate = true;
+      }
+    }
+    return { merged, localChanged, remoteNeedsUpdate };
+  }
+
+  async function syncWithGist({ pushIfLocalNewer = true, silent = false } = {}) {
+    if (!state.sync.token) return false;
+    state.sync.syncing = true;
+    state.sync.error = "";
+    updateSyncButton();
+
+    const headers = {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${state.sync.token}`,
+      "Content-Type": "application/json",
+    };
+
+    try {
+      if (!state.sync.gistId) {
+        const createRes = await fetch("https://api.github.com/gists", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            description: "Radar de Estágios em Direito — Sincronização",
+            public: false,
+            files: {
+              [SYNC_FILENAME]: {
+                content: JSON.stringify({ items: state.itemPrefs, updatedAt: new Date().toISOString() }, null, 2),
+              },
+            },
+          }),
+        });
+        if (!createRes.ok) throw new Error(`GitHub HTTP ${createRes.status}`);
+        const created = await createRes.json();
+        state.sync.gistId = created.id;
+        state.sync.lastSync = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        saveSyncConfig();
+        if (!silent) showToast("Sincronização criada ✓");
+        return true;
+      }
+
+      const getRes = await fetch(`https://api.github.com/gists/${state.sync.gistId}?t=${Date.now()}`, {
+        headers,
+        cache: "no-store",
+      });
+      if (!getRes.ok) throw new Error(`GitHub HTTP ${getRes.status}`);
+      const gist = await getRes.json();
+      const rawContent = gist.files?.[SYNC_FILENAME]?.content || "{}";
+      const remoteData = JSON.parse(rawContent);
+      const { merged, localChanged, remoteNeedsUpdate } = mergeItems(state.itemPrefs, remoteData.items || {});
+
+      if (localChanged) {
+        state.itemPrefs = merged;
+        rebuildSetsFromItemPrefs();
+        savePrefs();
+        render();
+      }
+
+      if (pushIfLocalNewer && remoteNeedsUpdate) {
+        const patchRes = await fetch(`https://api.github.com/gists/${state.sync.gistId}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({
+            files: {
+              [SYNC_FILENAME]: {
+                content: JSON.stringify({ items: state.itemPrefs, updatedAt: new Date().toISOString() }, null, 2),
+              },
+            },
+          }),
+        });
+        if (!patchRes.ok) throw new Error(`GitHub HTTP ${patchRes.status}`);
+      }
+
+      state.sync.lastSync = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      saveSyncConfig();
+      if (!silent) showToast("Sincronizado ✓");
+      return true;
+    } catch (err) {
+      state.sync.error = "Não foi possível sincronizar. Verifique o token.";
+      if (!silent) showToast("Erro ao sincronizar");
+      return false;
+    } finally {
+      state.sync.syncing = false;
+      updateSyncButton();
+      if (!$("sync-modal").hidden) renderSyncModal();
+    }
+  }
+
+  function schedulePushSync() {
+    if (!state.sync.token || !state.sync.gistId) return;
+    clearTimeout(schedulePushSync._timer);
+    schedulePushSync._timer = setTimeout(() => {
+      syncWithGist({ pushIfLocalNewer: true, silent: true });
+    }, 450);
+  }
+
+  function consumePairingHash() {
+    const h = location.hash || "";
+    if (!h.startsWith("#sync=")) return false;
+    const raw = decodeURIComponent(h.slice(6));
+    const idx = raw.indexOf(":");
+    if (idx <= 0) return false;
+    const token = raw.slice(0, idx).trim();
+    const gistId = raw.slice(idx + 1).trim();
+    if (!token || !gistId) return false;
+    state.sync.token = token;
+    state.sync.gistId = gistId;
+    saveSyncConfig();
+    history.replaceState(null, "", location.pathname + location.search);
+    return true;
+  }
+
+  function renderSyncModal() {
+    const body = $("sync-body");
+    if (state.sync.token && state.sync.gistId) {
+      const pairingUrl = `${location.origin}${location.pathname}#sync=${encodeURIComponent(`${state.sync.token}:${state.sync.gistId}`)}`;
+      body.innerHTML = `
+        <div class="sync-status">
+          <strong>Conectado ✓</strong>${state.sync.lastSync ? ` · Última sincronização às ${esc(state.sync.lastSync)}` : ""}
+        </div>
+        <p>Tudo que você favoritar ou descartar no celular aparece automaticamente no PC (e vice-versa).</p>
+        <div class="sync-actions">
+          <button type="button" id="sync-now-btn" class="primary-btn">Sincronizar agora</button>
+          <button type="button" id="sync-pair-btn" class="secondary-btn">Copiar link p/ outro aparelho</button>
+          <button type="button" id="sync-disconnect-btn" class="danger-btn">Desconectar</button>
+        </div>
+        <p style="font-size:12.5px">Para parear o outro aparelho (PC ou iPhone), copie o link acima, mande para você mesma e abra uma única vez.</p>
+      `;
+      $("sync-now-btn").addEventListener("click", () => syncWithGist({ pushIfLocalNewer: true, silent: false }));
+      $("sync-pair-btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pairingUrl);
+          showToast("Link de pareamento copiado!");
+        } catch {
+          prompt("Copie este link e abra no outro aparelho:", pairingUrl);
+        }
+      });
+      $("sync-disconnect-btn").addEventListener("click", () => {
+        state.sync = { token: "", gistId: "", lastSync: "", syncing: false, error: "" };
+        try { localStorage.removeItem(SYNC_KEY); } catch {}
+        updateSyncButton();
+        renderSyncModal();
+        showToast("Sincronização desconectada");
+      });
+      return;
+    }
+
+    body.innerHTML = `
+      <p>Conecte uma única vez com seu GitHub para manter favoritos e descartes sincronizados entre iPhone e PC.</p>
+      <p style="font-size:13px">
+        1. <a href="https://github.com/settings/tokens/new?scopes=gist&description=Radar+Direito+Sync" target="_blank" rel="noopener">Gerar token do GitHub (só permissão <code>gist</code>)</a><br>
+        2. Cole o token abaixo e toque em <strong>Conectar</strong>.
+      </p>
+      <div class="sync-field">
+        <label for="sync-token-input">Token do GitHub (Gist)</label>
+        <input type="password" id="sync-token-input" class="search-input" placeholder="ghp_..." value="${esc(state.sync.token)}" autocomplete="off" />
+      </div>
+      <div class="sync-field">
+        <label for="sync-gist-input">ID do Gist (deixe em branco no 1º aparelho)</label>
+        <input type="text" id="sync-gist-input" class="search-input" placeholder="Opcional" value="${esc(state.sync.gistId)}" autocomplete="off" />
+      </div>
+      ${state.sync.error ? `<p style="color:var(--danger);font-size:13px">${esc(state.sync.error)}</p>` : ""}
+      <div class="sync-actions">
+        <button type="button" id="sync-connect-btn" class="primary-btn">Conectar e sincronizar</button>
+      </div>
+    `;
+    $("sync-connect-btn").addEventListener("click", async () => {
+      const token = $("sync-token-input").value.trim();
+      const gistId = $("sync-gist-input").value.trim();
+      if (!token) {
+        showToast("Cole o token do GitHub");
+        return;
+      }
+      state.sync.token = token;
+      state.sync.gistId = gistId;
+      saveSyncConfig();
+      const ok = await syncWithGist({ pushIfLocalNewer: true, silent: false });
+      if (ok) renderSyncModal();
+    });
   }
 
   // --- Tema Auto / Claro / Escuro ---
@@ -653,25 +933,15 @@
       const id = btn.dataset.id;
 
       if (action === "fav") {
-        if (state.favorites.has(id)) {
-          state.favorites.delete(id);
-          showToast("Removida dos favoritos");
-        } else {
-          state.favorites.add(id);
-          showToast("Salva nos favoritos ★");
-        }
-        savePrefs();
+        const nextFav = !state.favorites.has(id);
+        setItemPref(id, { fav: nextFav });
+        showToast(nextFav ? "Salva nos favoritos ★" : "Removida dos favoritos");
         render();
       } else if (action === "discard") {
-        if (state.discarded.has(id)) {
-          state.discarded.delete(id);
-          showToast("Vaga restaurada");
-        } else {
-          state.discarded.add(id);
-          state.compare = state.compare.filter((x) => x !== id);
-          showToast("Vaga descartada");
-        }
-        savePrefs();
+        const nextDisc = !state.discarded.has(id);
+        setItemPref(id, { disc: nextDisc });
+        if (nextDisc) state.compare = state.compare.filter((x) => x !== id);
+        showToast(nextDisc ? "Vaga descartada" : "Vaga restaurada");
         render();
       } else if (action === "details") {
         if (state.expandedDetails.has(id)) state.expandedDetails.delete(id);
@@ -700,10 +970,30 @@
     $("compare-modal").addEventListener("click", (e) => {
       if (e.target === $("compare-modal")) $("compare-modal").hidden = true;
     });
+
+    $("sync-btn").addEventListener("click", () => {
+      renderSyncModal();
+      $("sync-modal").hidden = false;
+    });
+    $("sync-close").addEventListener("click", () => {
+      $("sync-modal").hidden = true;
+    });
+    $("sync-modal").addEventListener("click", (e) => {
+      if (e.target === $("sync-modal")) $("sync-modal").hidden = true;
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && state.sync.token && state.sync.gistId) {
+        syncWithGist({ pushIfLocalNewer: false, silent: true });
+      }
+    });
   }
 
   async function init() {
     loadPrefs();
+    loadSyncConfig();
+    const pairedNow = consumePairingHash();
+    updateSyncButton();
     applyTheme(localStorage.getItem(THEME_KEY) || "auto");
     bindEvents();
 
@@ -715,6 +1005,9 @@
       state.vagas = Array.isArray(data.vagas) ? data.vagas : [];
       populateAreas();
       render();
+      if (state.sync.token && state.sync.gistId) {
+        syncWithGist({ pushIfLocalNewer: true, silent: !pairedNow });
+      }
     } catch {
       $("page-subtitle").textContent = "Não foi possível carregar as vagas agora.";
       $("list-container").innerHTML =
