@@ -2,18 +2,18 @@
   "meta": {
     "titulo": "Radar de Estágios em Direito",
     "escopo": "Estágio de Graduação em Direito • Porto Alegre (Presencial, Híbrido ou Remoto) • RMPOA e demais localidades (Exclusivamente Remoto)",
-    "atualizado_em": "2026-12-30T13:57:16-03:00",
-    "atualizado_br": "30/12/2026 às 13:57 (Brasília)",
+    "atualizado_em": "2026-12-30T19:30:40-03:00",
+    "atualizado_br": "30/12/2026 às 19:30 (Brasília)",
     "horario_agendado": "14h00 (horário de Brasília)",
     "data_referencia": "2026-12-30",
     "site_url": "https://evellynlwt.github.io/radar-estagios-direito/",
-    "total_ativas": 38,
-    "total_instituicoes": 20,
-    "novas_hoje": 14,
-    "total_poa": 30,
-    "total_remoto": 8,
+    "total_ativas": 41,
+    "total_instituicoes": 21,
+    "novas_hoje": 17,
+    "total_poa": 32,
+    "total_remoto": 9,
     "total_publicas": 1,
-    "total_privadas": 37,
+    "total_privadas": 40,
     "total_penal": 1,
     "total_empresas_grandes": 2,
     "total_trabalhista": 2,
@@ -23,25 +23,25 @@
         "nome": "Gupy (Busca Global + 44 páginas de carreira)",
         "url": "https://portal.gupy.io/job-search/term=Est%C3%A1gio%20Direito",
         "status": "ok",
-        "encontradas_brutas": 4582,
-        "aprovadas": 22,
-        "observacao": "22 vagas válidas de 4582 coletadas (0 falhas parciais)."
+        "encontradas_brutas": 4656,
+        "aprovadas": 23,
+        "observacao": "23 vagas válidas de 4656 coletadas (0 falhas parciais)."
       },
       {
         "nome": "Remotar (API JSON Pública — 100% Remoto)",
         "url": "https://remotar.com.br/",
         "status": "ok",
-        "encontradas_brutas": 270,
+        "encontradas_brutas": 271,
         "aprovadas": 7,
-        "observacao": "7 vagas remotas de estágio em Direito entre 270 verificadas."
+        "observacao": "7 vagas remotas de estágio em Direito entre 271 verificadas."
       },
       {
         "nome": "LinkedIn (Busca pública — POA + Remoto BR)",
         "url": "https://www.linkedin.com/jobs/search/?keywords=Est%C3%A1gio%20Direito&location=Porto%20Alegre%2C%20Rio%20Grande%20do%20Sul%2C%20Brasil",
         "status": "ok",
-        "encontradas_brutas": 10,
-        "aprovadas": 9,
-        "observacao": "9 vagas aprovadas entre 10 coletadas no LinkedIn público. (parte das consultas limitada por HTTP 429)."
+        "encontradas_brutas": 25,
+        "aprovadas": 13,
+        "observacao": "13 vagas aprovadas entre 25 coletadas no LinkedIn público."
       },
       {
         "nome": "CIEE-RS (Porto Alegre — 1ª página SSR de maior bolsa)",
@@ -1531,6 +1531,104 @@
       "nova_hoje": true
     },
     {
+      "id": "linkedin:4505319637",
+      "chave_plataforma": "linkedin:4505319637",
+      "titulo": "Estagiário(a) de Direito | Trabalhista | POA",
+      "instituicao": {
+        "nome": "Silveiro Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório full-service",
+        "porte": "Grande (sede tradicional em Porto Alegre, 66+ anos)"
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": null,
+        "valor_num": null
+      },
+      "beneficios": {
+        "itens": []
+      },
+      "horario": {
+        "texto": null
+      },
+      "requisitos": {
+        "resumo": null,
+        "lista": []
+      },
+      "pratica": {
+        "atribuicoes_vaga": []
+      },
+      "descricao_resumo": "",
+      "prazo_iso": null,
+      "prazo_label": null,
+      "publicada_iso": "2026-12-29",
+      "link_candidatura": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-a-de-direito-trabalhista-poa-at-silveiro-advogados-4505319637",
+      "fontes": [
+        {
+          "nome": "LinkedIn (Busca pública de vagas)",
+          "url": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-a-de-direito-trabalhista-poa-at-silveiro-advogados-4505319637"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": {
+        "glassdoor_disponivel": false,
+        "glassdoor_nota": null,
+        "glassdoor_resumo": null,
+        "glassdoor_url": null,
+        "destaques_verificados": [
+          "Eleito escritório Mais Admirado no Análise Advocacia em diversas especialidades e setores econômicos.",
+          "2º lugar no Prêmio Lumen CESA em Boas Práticas de Gestão (iniciativa de desenvolvimento intelectual, profissional e pessoal da equipe).",
+          "Estrutura de governança modernizada com Comitê de Compliance, Comitê de Diversidade, Ouvidoria e DPO."
+        ],
+        "relatos_funcionarios": [
+          {
+            "autor": "Registro institucional — Migalhas (2023)",
+            "texto": "Gestão enfatiza atuação colaborativa, ética e capacitação contínua da equipe em modelo lockstep de performance.",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao"
+          }
+        ],
+        "fontes": [
+          {
+            "titulo": "Página oficial de carreiras — Silveiro (Gupy)",
+            "url": "https://silveiroadvogados.gupy.io/"
+          },
+          {
+            "titulo": "Prêmio Lumen CESA — Boas Práticas de Gestão (Análise Editorial)",
+            "url": "https://analise.com/mercado-em-movimento/escritorios-mais-admirados-recebem-premiacao-por-boas-praticas-de-gestao"
+          },
+          {
+            "titulo": "Migalhas — Governança e expansão Silveiro Advogados",
+            "url": "https://www.migalhas.com.br/quentes/381311/silveiro-advogados-troca-socio-gestor-em-projeto-de-expansao"
+          }
+        ]
+      },
+      "area": "Direito do Trabalho",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
+      "score": {
+        "nota_geral": 8.5,
+        "aprendizado": 8.9,
+        "crescimento": 8.6,
+        "efetivacao": 8.0,
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "por_que": {
+          "aprendizado": "Base 8.9 pelo perfil (Escritório full-service (Grande (sede tradicional em Porto Alegre, 66+ anos))); Área: Direito do Trabalho.",
+          "crescimento": "Base 8.6 pela estrutura e porte (Escritório full-service (Grande (sede tradicional em Porto Alegre, 66+ anos))).",
+          "efetivacao": "Base 8.0 pela taxa típica de retenção do perfil (Escritório full-service (Grande (sede tradicional em Porto Alegre, 66+ anos)))."
+        },
+        "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
+      },
+      "primeira_vez_vista": "2026-12-30",
+      "nova_hoje": true
+    },
+    {
       "id": "gupy:13011278",
       "chave_plataforma": "gupy:13011278",
       "titulo": "Estagiário(a) Jurídico",
@@ -1589,6 +1687,10 @@
         {
           "nome": "Gupy (Página oficial da vaga)",
           "url": "https://slcagricola.gupy.io/jobs/13011278"
+        },
+        {
+          "nome": "LinkedIn (Busca pública de vagas)",
+          "url": "https://br.linkedin.com/jobs/view/estagi%C3%A1rio-a-jur%C3%ADdico-at-slc-agr%C3%ADcola-4501231550"
         }
       ],
       "possibilidade_efetivacao": null,
@@ -1924,6 +2026,86 @@
       },
       "primeira_vez_vista": "2026-12-27",
       "nova_hoje": false
+    },
+    {
+      "id": "gupy:13088673",
+      "chave_plataforma": "gupy:13088673",
+      "titulo": "Estágio em Direito - Contencioso Cível (3° ao 5° Semestre)",
+      "instituicao": {
+        "nome": "LBCA — Lee, Brock, Camargo Advogados",
+        "natureza": "Privada",
+        "segmento": "Escritório de advocacia full-service",
+        "porte": "Grande (atuação nacional e vagas remotas)"
+      },
+      "localizacao": "100% Remoto (Brasil)",
+      "cidade": "Brasil (Remoto)",
+      "modalidade": "Remoto",
+      "escopo_geo": "Remoto (BR/RMPOA)",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": null,
+        "valor_num": null
+      },
+      "beneficios": {
+        "itens": [
+          "Vale-refeição (VR)",
+          "Auxílio home office",
+          "Plano de saúde"
+        ]
+      },
+      "horario": {
+        "texto": "09H AS 15H15"
+      },
+      "requisitos": {
+        "resumo": "Direito do 3º ao 5º semestre",
+        "lista": [
+          "Estar cursando Direito no período noturno",
+          "Estar entre o 3º e o 5º semestre da graduação.",
+          "Experiência profissional prévia, ainda que em área diferente da jurídica",
+          "Será considerado um diferencial se você   já cursou ou está cursando a disciplina de Direito Processual Civil",
+          "Idiomas e nível de fluência:",
+          "Não é exigência que tenha inglês avançado. mas será um diferencial"
+        ]
+      },
+      "pratica": {
+        "atribuicoes_vaga": [
+          "Realização de cadastros, solicitações de pagamento, consulta processual e análise de andamentos de processos."
+        ]
+      },
+      "descricao_resumo": "A LBCA é um escritório full service, formado por profissionais com atuação multidisciplinar, presente nas mais diversas áreas de atividade jurídica empresarial no Brasil.\nVocê já pensou em fazer parte de uma equipe que conta com uma plataforma de tecnologia pioneira desenvolvida pela própria banca, que auxilia na administração de carteiras jurídicas e de todos os tipos de dados e documentos das empresas, possibilitando a avaliação de riscos, a tomada de decisões e a gestão estratégica de negócios?\nSe respondeu sim para todas estas perguntas, sa",
+      "prazo_iso": "2027-01-08",
+      "prazo_label": "08/01/2027",
+      "publicada_iso": "2026-12-30",
+      "link_candidatura": "https://lbca.gupy.io/jobs/13088673",
+      "fontes": [
+        {
+          "nome": "Gupy (Página oficial da vaga)",
+          "url": "https://lbca.gupy.io/jobs/13088673"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": null,
+      "area": "Contencioso Cível / Consumidor",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
+      "score": {
+        "nota_geral": 8.0,
+        "aprendizado": 8.3,
+        "crescimento": 8.0,
+        "efetivacao": 7.6,
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "por_que": {
+          "aprendizado": "Base 7.9 pelo perfil (Escritório de advocacia full-service (Grande (atuação nacional e vagas remotas))); Área: Contencioso Cível / Consumidor; Atividades técnicas na vaga (pesquisa, minutas, audiências, pareceres ou due diligence) (+0,4).",
+          "crescimento": "Base 7.8 pela estrutura e porte (Escritório de advocacia full-service (Grande (atuação nacional e vagas remotas))); Modelo 100% remoto amplia acesso a equipes e mercados de outros polos (+0,2).",
+          "efetivacao": "Base 7.6 pela taxa típica de retenção do perfil (Escritório de advocacia full-service (Grande (atuação nacional e vagas remotas)))."
+        },
+        "justificativa": "Atividades substantivas (pesquisa, minutas complexas, audiências ou pareceres). Modelo 100% remoto amplia acesso a bancas e empresas de outros polos."
+      },
+      "primeira_vez_vista": "2026-12-30",
+      "nova_hoje": true
     },
     {
       "id": "gupy:13031059",
@@ -2954,6 +3136,10 @@
         {
           "nome": "LinkedIn (Busca pública de vagas)",
           "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-at-jur%C3%ADdico-vagas-4506150592"
+        },
+        {
+          "nome": "LinkedIn (Busca pública de vagas)",
+          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-at-jur%C3%ADdico-vagas-4506647179"
         }
       ],
       "possibilidade_efetivacao": null,
@@ -3178,6 +3364,73 @@
         "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
       },
       "primeira_vez_vista": "2026-12-29",
+      "nova_hoje": true
+    },
+    {
+      "id": "linkedin:4506340428",
+      "chave_plataforma": "linkedin:4506340428",
+      "titulo": "Estágio Em Direito Societário",
+      "instituicao": {
+        "nome": "Jurídico Vagas",
+        "natureza": "Privada",
+        "segmento": "Empresa / Escritório privado",
+        "porte": null
+      },
+      "localizacao": "Porto Alegre - RS",
+      "cidade": "Porto Alegre",
+      "modalidade": "Presencial",
+      "escopo_geo": "Porto Alegre",
+      "nivel": "Graduação",
+      "banco_talentos": false,
+      "remuneracao": {
+        "texto": null,
+        "valor_num": null
+      },
+      "beneficios": {
+        "itens": []
+      },
+      "horario": {
+        "texto": null
+      },
+      "requisitos": {
+        "resumo": null,
+        "lista": []
+      },
+      "pratica": {
+        "atribuicoes_vaga": []
+      },
+      "descricao_resumo": "",
+      "prazo_iso": null,
+      "prazo_label": null,
+      "publicada_iso": "2026-12-25",
+      "link_candidatura": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-societ%C3%A1rio-at-jur%C3%ADdico-vagas-4506340428",
+      "fontes": [
+        {
+          "nome": "LinkedIn (Busca pública de vagas)",
+          "url": "https://br.linkedin.com/jobs/view/est%C3%A1gio-em-direito-societ%C3%A1rio-at-jur%C3%ADdico-vagas-4506340428"
+        }
+      ],
+      "possibilidade_efetivacao": null,
+      "reputacao": null,
+      "area": "Empresarial / Societário & M&A",
+      "destaque_penal": false,
+      "destaque_empresa_grande": false,
+      "lado_trabalhista": null,
+      "destaques": [],
+      "score": {
+        "nota_geral": 6.9,
+        "aprendizado": 7.0,
+        "crescimento": 6.8,
+        "efetivacao": 6.8,
+        "formula": "40% Aprendizado + 30% Crescimento + 30% Efetivação",
+        "por_que": {
+          "aprendizado": "Base 7.0 pelo perfil (Empresa/escritório privado sem histórico detalhado publicado); Área: Empresarial / Societário & M&A.",
+          "crescimento": "Base 6.8 pela estrutura e porte (Empresa/escritório privado sem histórico detalhado publicado).",
+          "efetivacao": "Base 6.8 pela taxa típica de retenção do perfil (Empresa/escritório privado sem histórico detalhado publicado)."
+        },
+        "justificativa": "Classificação baseada no perfil da instituição, área de atuação e informações publicadas."
+      },
+      "primeira_vez_vista": "2026-12-30",
       "nova_hoje": true
     },
     {
