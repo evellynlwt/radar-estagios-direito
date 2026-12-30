@@ -2667,27 +2667,25 @@ def gerar_widget_html(payload_completo: dict[str, Any], dark: bool = False) -> s
         return f" · {' · '.join(tags)}" if tags else ""
 
     cards: list[str] = []
-    # Mostra os 2 primeiros grupos com o layout exato do print (sem cortar texto no widget)
+    # Mostra os 2 primeiros grupos lado a lado no formato exato do widget Médio do iPhone (360x170 @3x)
     exibidos = grupos[:2]
     for idx, (nome, grp) in enumerate(exibidos, start=1):
         tag_str = _tags(grp)
         v = grp[0]
         max_nota = max(x["score"]["nota_geral"] for x in grp)
         if len(grp) == 1:
-            cabecalho = f"{idx}. {nome}{tag_str} · {max_nota:.1f}/10"
+            cabecalho = f"{idx}. {nome}{tag_str} · {max_nota:.1f}"
         else:
-            cabecalho = f"{idx}. {nome} ({len(grp)} vagas) · até {max_nota:.1f}/10{tag_str}"
+            cabecalho = f"{idx}. {nome} ({len(grp)}) · até {max_nota:.1f}{tag_str}"
 
+        area_curta = _fmt_area_nota(v).replace("Direito do Trabalho", "Trabalhista")
         linhas_b = [
-            f"<div>– {esc(_fmt_area_nota(v))}</div>",
+            f"<div>– {esc(area_curta)}</div>",
             f"<div>– {esc(_fmt_local_mod(v))}</div>",
         ]
         bh = [x for x in ((v.get("remuneracao") or {}).get("texto"), (v.get("horario") or {}).get("texto")) if x]
         if bh:
             linhas_b.append(f"<div>– {esc(' · '.join(bh))}</div>")
-        ativ = _extrair_atividades(v, max_itens=1, max_chars=56)
-        if ativ:
-            linhas_b.append(f"<div>– {esc(ativ)}</div>")
         if v.get("prazo_label"):
             linhas_b.append(f"<div>– Prazo: {esc(v['prazo_label'])}</div>")
 
@@ -2701,32 +2699,36 @@ def gerar_widget_html(payload_completo: dict[str, Any], dark: bool = False) -> s
         )
 
     restantes = max(0, len(grupos) - len(exibidos))
-    rodape = f"+{restantes} instituições · toque p/ ver todas" if restantes else "toque p/ ver todas"
+    rodape = f"+{restantes} inst. · toque p/ ver todas" if restantes else "toque p/ ver todas"
+    hora = m["atualizado_br"].split(" às ")[1].split(" ")[0] if " às " in m["atualizado_br"] else ""
 
     if dark:
         bg, fg, muted, link, border = "#1c1c1e", "#f2f2f7", "#c7c7cc", "#ffd60a", "#2c2c2e"
     else:
-        bg, fg, muted, link, border = "#ffffff", "#1c1c1e", "#3a3a3c", "#c89200", "#efeff4"
+        bg, fg, muted, link, border = "#ffffff", "#1c1c1e", "#3a3a3c", "#c89200", "#e5e5ea"
 
     return (
         '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>'
-        f'html,body{{margin:0;padding:0;width:360px;height:380px;overflow:hidden;background:{bg};color:{fg};'
+        f'html,body{{margin:0;padding:0;width:360px;height:170px;overflow:hidden;background:{bg};color:{fg};'
         'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Liberation Sans","Noto Color Emoji",sans-serif}'
-        '.wrap{position:fixed;inset:0;box-sizing:border-box;padding:24px 26px 20px;display:flex;flex-direction:column}'
-        'h1{margin:0 0 3px;font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.18}'
-        f'.sub{{margin:0 0 18px;font-size:12.5px;color:{muted};font-weight:400}}'
-        '.card{margin-bottom:18px}'
-        '.inst{font-size:13.5px;font-weight:700;line-height:1.28;margin-bottom:5px}'
-        f'.bullets{{padding-left:14px;font-size:12px;line-height:1.45;color:{muted}}}'
+        '.wrap{position:fixed;inset:0;box-sizing:border-box;padding:13px 16px 10px;display:flex;flex-direction:column}'
+        'header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}'
+        'h1{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}'
+        f'.sub{{margin:0;font-size:10px;color:{muted};white-space:nowrap}}'
+        '.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;min-height:0}'
+        '.card{display:flex;flex-direction:column;min-width:0;padding-right:10px}'
+        f'.card+.card{{padding-left:10px;padding-right:0;border-left:1px solid {border}}}'
+        '.inst{font-size:11px;font-weight:700;line-height:1.25;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+        f'.bullets{{padding-left:8px;font-size:10px;line-height:1.38;color:{muted}}}'
         '.bullets div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-        f'.link{{margin-top:8px;font-size:12px;font-weight:500;color:{link};text-decoration:underline;text-underline-offset:2px}}'
-        f'footer{{margin-top:auto;padding-top:10px;border-top:1px solid {border};font-size:11px;color:{muted};display:flex;justify-content:space-between}}'
+        f'.link{{margin-top:auto;padding-top:4px;font-size:10px;font-weight:500;color:{link};text-decoration:underline;text-underline-offset:1.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}'
+        f'footer{{margin-top:7px;padding-top:5px;border-top:1px solid {border};font-size:9.5px;color:{muted};display:flex;justify-content:space-between}}'
         '</style></head><body><div class="wrap">'
-        f'<h1>🌸 Radar Direito · {esc(data_curta)}</h1>'
-        f'<p class="sub">{m["novas_hoje"]} novas hoje · {m["total_ativas"]} abertas ({len(grupos)} inst.)</p>'
-        + "".join(cards)
-        + f'<footer><span>{esc(rodape)}</span><span>{esc(m["atualizado_br"].split(" às ")[1].split(" ")[0] if " às " in m["atualizado_br"] else "")}</span></footer>'
-        + "</div></body></html>\n"
+        f'<header><h1>🌸 Radar Direito · {esc(data_curta)}</h1>'
+        f'<p class="sub">{m["novas_hoje"]} novas · {m["total_ativas"]} abertas</p></header>'
+        f'<div class="grid">{"".join(cards)}</div>'
+        f'<footer><span>{esc(rodape)}</span><span>{esc(hora)}</span></footer>'
+        "</div></body></html>\n"
     )
 
 
@@ -2754,7 +2756,7 @@ def renderizar_widgets_png(payload_completo: dict[str, Any]) -> list[Path]:
                 "--disable-dev-shm-usage",
                 "--hide-scrollbars",
                 "--force-device-scale-factor=3",
-                "--window-size=360,380",
+                "--window-size=360,170",
                 f"--screenshot={out_path}",
                 html_path.resolve().as_uri(),
             ]
